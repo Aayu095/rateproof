@@ -1,0 +1,141 @@
+question_id,item,hsn,invoice_date,period,change_type,gold_rate,question
+GST-Q001,UHT milk,0401,2025-08-14,pre_2025-09-22,fall,5,What GST rate applies to UHT milk on an invoice dated 2025-08-14?
+GST-Q002,Pre-packaged and labelled chena or paneer,0406,2025-09-22,post_2025-09-22,fall,0,What GST rate applies to Pre-packaged and labelled chena or paneer on an invoice dated 2025-09-22?
+GST-Q003,"Butter, ghee, butter oil and dairy spreads",0405,2025-09-01,pre_2025-09-22,fall,12,"What GST rate applies to Butter, ghee, butter oil and dairy spreads on an invoice dated 2025-09-01?"
+GST-Q004,Cheese,0406,2025-09-25,post_2025-09-22,fall,5,What GST rate applies to Cheese on an invoice dated 2025-09-25?
+GST-Q005,"Brazil nuts, dried",0801,2025-09-10,pre_2025-09-22,fall,12,"What GST rate applies to Brazil nuts, dried on an invoice dated 2025-09-10?"
+GST-Q006,"Dates, figs, pineapples, avocados, guavas and dried mangoes",0804,2025-10-03,post_2025-09-22,fall,5,"What GST rate applies to Dates, figs, pineapples, avocados, guavas and dried mangoes on an invoice dated 2025-10-03?"
+GST-Q007,"Dried citrus fruit (oranges, lemons, limes)",0805,2025-09-21,pre_2025-09-22,fall,12,"What GST rate applies to Dried citrus fruit (oranges, lemons, limes) on an invoice dated 2025-09-21?"
+GST-Q008,"Malt, whether or not roasted",1107,2025-11-18,post_2025-09-22,fall,5,"What GST rate applies to Malt, whether or not roasted on an invoice dated 2025-11-18?"
+GST-Q009,Starches and inulin,1108,2025-06-15,pre_2025-09-22,fall,12,What GST rate applies to Starches and inulin on an invoice dated 2025-06-15?
+GST-Q010,Sausages and similar meat products,1601,2025-12-01,post_2025-09-22,fall,5,What GST rate applies to Sausages and similar meat products on an invoice dated 2025-12-01?
+GST-Q011,Prepared or preserved fish,1604,2025-03-20,pre_2025-09-22,fall,12,What GST rate applies to Prepared or preserved fish on an invoice dated 2025-03-20?
+GST-Q012,Refined sugar and sugar cubes,"1701 91, 1701 99",2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Refined sugar and sugar cubes on an invoice dated 2026-01-10?
+GST-Q013,Sugar boiled confectionery,1704,2025-08-14,pre_2025-09-22,fall,12,What GST rate applies to Sugar boiled confectionery on an invoice dated 2025-08-14?
+GST-Q014,"Cocoa butter, fat and oil",1804,2025-09-22,post_2025-09-22,fall,5,"What GST rate applies to Cocoa butter, fat and oil on an invoice dated 2025-09-22?"
+GST-Q015,Cocoa powder (unsweetened),1805,2025-09-01,pre_2025-09-22,fall,18,What GST rate applies to Cocoa powder (unsweetened) on an invoice dated 2025-09-01?
+GST-Q016,"Pasta, spaghetti, macaroni and noodles",1902,2025-09-25,post_2025-09-22,fall,5,"What GST rate applies to Pasta, spaghetti, macaroni and noodles on an invoice dated 2025-09-25?"
+GST-Q017,Corn flakes and prepared cereal flakes,1904,2025-09-10,pre_2025-09-22,fall,18,What GST rate applies to Corn flakes and prepared cereal flakes on an invoice dated 2025-09-10?
+GST-Q018,"Pastry, cakes and biscuits",1905,2025-10-03,post_2025-09-22,fall,5,"What GST rate applies to Pastry, cakes and biscuits on an invoice dated 2025-10-03?"
+GST-Q019,Pizza bread,1905,2025-09-21,pre_2025-09-22,fall,5,What GST rate applies to Pizza bread on an invoice dated 2025-09-21?
+GST-Q020,"Khakhra, chapathi or roti",1905 or 2106,2025-11-18,post_2025-09-22,fall,0,"What GST rate applies to Khakhra, chapathi or roti on an invoice dated 2025-11-18?"
+GST-Q021,"Pickled vegetables, fruit and nuts (in vinegar)",2001,2025-06-15,pre_2025-09-22,fall,12,"What GST rate applies to Pickled vegetables, fruit and nuts (in vinegar) on an invoice dated 2025-06-15?"
+GST-Q022,Prepared or preserved mushrooms and truffles,2003,2025-12-01,post_2025-09-22,fall,5,What GST rate applies to Prepared or preserved mushrooms and truffles on an invoice dated 2025-12-01?
+GST-Q023,"Jams, fruit jellies and marmalades",2007,2025-03-20,pre_2025-09-22,fall,12,"What GST rate applies to Jams, fruit jellies and marmalades on an invoice dated 2025-03-20?"
+GST-Q024,Fruit and vegetable juices,2009,2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Fruit and vegetable juices on an invoice dated 2026-01-10?
+GST-Q025,"Tender coconut water, pre-packaged and labelled",2009 89 90,2025-08-14,pre_2025-09-22,fall,12,"What GST rate applies to Tender coconut water, pre-packaged and labelled on an invoice dated 2025-08-14?"
+GST-Q026,"Coffee extracts, essences and concentrates (instant coffee)","2101 11, 2101 12 00",2025-09-22,post_2025-09-22,fall,5,"What GST rate applies to Coffee extracts, essences and concentrates (instant coffee) on an invoice dated 2025-09-22?"
+GST-Q027,Yeasts and prepared baking powders,2102,2025-09-01,pre_2025-09-22,fall,12,What GST rate applies to Yeasts and prepared baking powders on an invoice dated 2025-09-01?
+GST-Q028,"Sauces, curry paste, mayonnaise and salad dressings",2103,2025-09-25,post_2025-09-22,fall,5,"What GST rate applies to Sauces, curry paste, mayonnaise and salad dressings on an invoice dated 2025-09-25?"
+GST-Q029,Soups and broths,2104,2025-09-10,pre_2025-09-22,fall,18,What GST rate applies to Soups and broths on an invoice dated 2025-09-10?
+GST-Q030,"Paratha, parotta and other Indian breads",2106,2025-10-03,post_2025-09-22,fall,0,"What GST rate applies to Paratha, parotta and other Indian breads on an invoice dated 2025-10-03?"
+GST-Q031,Soya bari (texturised vegetable protein) and pulse bari,2106,2025-09-21,pre_2025-09-22,fall,12,What GST rate applies to Soya bari (texturised vegetable protein) and pulse bari on an invoice dated 2025-09-21?
+GST-Q032,Diabetic foods,2106 90 91,2025-11-18,post_2025-09-22,fall,5,What GST rate applies to Diabetic foods on an invoice dated 2025-11-18?
+GST-Q033,Drinking water packed in 20 litre bottles,2201,2025-06-15,pre_2025-09-22,fall,12,What GST rate applies to Drinking water packed in 20 litre bottles on an invoice dated 2025-06-15?
+GST-Q034,"Mineral and aerated waters, unsweetened and unflavoured",2201,2025-12-01,post_2025-09-22,fall,5,"What GST rate applies to Mineral and aerated waters, unsweetened and unflavoured on an invoice dated 2025-12-01?"
+GST-Q035,Soya milk drinks,2202 99 10,2025-03-20,pre_2025-09-22,fall,12,What GST rate applies to Soya milk drinks on an invoice dated 2025-03-20?
+GST-Q036,Fruit pulp or fruit juice based drinks (non-carbonated),2202 99 20,2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Fruit pulp or fruit juice based drinks (non-carbonated) on an invoice dated 2026-01-10?
+GST-Q037,Beverages containing milk,2202 99 30,2025-08-14,pre_2025-09-22,fall,12,What GST rate applies to Beverages containing milk on an invoice dated 2025-08-14?
+GST-Q038,Talcum powder and face powder,3304,2025-09-22,post_2025-09-22,fall,5,What GST rate applies to Talcum powder and face powder on an invoice dated 2025-09-22?
+GST-Q039,Hair oil and shampoo,3305,2025-09-01,pre_2025-09-22,fall,18,What GST rate applies to Hair oil and shampoo on an invoice dated 2025-09-01?
+GST-Q040,Tooth powder,3306 10 10,2025-09-25,post_2025-09-22,fall,5,What GST rate applies to Tooth powder on an invoice dated 2025-09-25?
+GST-Q041,"Shaving cream, shaving lotion and aftershave lotion",3307,2025-09-10,pre_2025-09-22,fall,18,"What GST rate applies to Shaving cream, shaving lotion and aftershave lotion on an invoice dated 2025-09-10?"
+GST-Q042,Toilet soap bars and cakes,3401,2025-10-03,post_2025-09-22,fall,5,What GST rate applies to Toilet soap bars and cakes on an invoice dated 2025-10-03?
+GST-Q043,Safety matches,3605 00 10,2025-09-21,pre_2025-09-22,fall,12,What GST rate applies to Safety matches on an invoice dated 2025-09-21?
+GST-Q044,Feeding bottles and plastic beads,3926,2025-11-18,post_2025-09-22,fall,5,What GST rate applies to Feeding bottles and plastic beads on an invoice dated 2025-11-18?
+GST-Q045,Rubber bands,4016,2025-06-15,pre_2025-09-22,fall,12,What GST rate applies to Rubber bands on an invoice dated 2025-06-15?
+GST-Q046,Hand bags and shopping bags of jute,4202 22 30,2025-12-01,post_2025-09-22,fall,5,What GST rate applies to Hand bags and shopping bags of jute on an invoice dated 2025-12-01?
+GST-Q047,Tableware and kitchenware of wood,4419,2025-03-20,pre_2025-09-22,fall,12,What GST rate applies to Tableware and kitchenware of wood on an invoice dated 2025-03-20?
+GST-Q048,Porcelain/china tableware and kitchenware,6911,2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Porcelain/china tableware and kitchenware on an invoice dated 2026-01-10?
+GST-Q049,Ceramic tableware and kitchenware (other than porcelain/china),6912,2025-08-14,pre_2025-09-22,fall,12,What GST rate applies to Ceramic tableware and kitchenware (other than porcelain/china) on an invoice dated 2025-08-14?
+GST-Q050,"Geometry boxes, mathematical boxes and colour boxes",7310 or 7326,2025-09-22,post_2025-09-22,fall,5,"What GST rate applies to Geometry boxes, mathematical boxes and colour boxes on an invoice dated 2025-09-22?"
+GST-Q051,Iron and steel table/kitchen articles and utensils,7323,2025-09-01,pre_2025-09-22,fall,12,What GST rate applies to Iron and steel table/kitchen articles and utensils on an invoice dated 2025-09-01?
+GST-Q052,Copper table/kitchen articles and utensils,7418,2025-09-25,post_2025-09-22,fall,5,What GST rate applies to Copper table/kitchen articles and utensils on an invoice dated 2025-09-25?
+GST-Q053,Aluminium table/kitchen articles and utensils,7615,2025-09-10,pre_2025-09-22,fall,12,What GST rate applies to Aluminium table/kitchen articles and utensils on an invoice dated 2025-09-10?
+GST-Q054,"Combs, hair-slides and hairpins",9615,2025-10-03,post_2025-09-22,fall,5,"What GST rate applies to Combs, hair-slides and hairpins on an invoice dated 2025-10-03?"
+GST-Q055,"Baby napkins, napkin liners and clinical diapers",9619 00 30/40/90,2025-09-21,pre_2025-09-22,fall,12,"What GST rate applies to Baby napkins, napkin liners and clinical diapers on an invoice dated 2025-09-21?"
+GST-Q056,"Exercise books, graph books and notebooks",4820,2025-11-18,post_2025-09-22,fall,0,"What GST rate applies to Exercise books, graph books and notebooks on an invoice dated 2025-11-18?"
+GST-Q057,Pencil sharpeners,8214,2025-06-15,pre_2025-09-22,fall,12,What GST rate applies to Pencil sharpeners on an invoice dated 2025-06-15?
+GST-Q058,Erasers,4016,2025-12-01,post_2025-09-22,fall,0,What GST rate applies to Erasers on an invoice dated 2025-12-01?
+GST-Q059,"Cartons, boxes and cases of corrugated/non-corrugated paperboard","4819 10, 4819 20",2025-03-20,pre_2025-09-22,fall,12,"What GST rate applies to Cartons, boxes and cases of corrugated/non-corrugated paperboard on an invoice dated 2025-03-20?"
+GST-Q060,Paper sacks/bags and biodegradable bags,48,2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Paper sacks/bags and biodegradable bags on an invoice dated 2026-01-10?
+GST-Q061,Bicycles and other non-motorised cycles,8712,2025-08-14,pre_2025-09-22,fall,12,What GST rate applies to Bicycles and other non-motorised cycles on an invoice dated 2025-08-14?
+GST-Q062,"Toys such as tricycles, scooters and pedal cars (non-electronic)",9503,2025-09-22,post_2025-09-22,fall,5,"What GST rate applies to Toys such as tricycles, scooters and pedal cars (non-electronic) on an invoice dated 2025-09-22?"
+GST-Q063,"Playing cards, chess, carom and board games",9504,2025-09-01,pre_2025-09-22,fall,12,"What GST rate applies to Playing cards, chess, carom and board games on an invoice dated 2025-09-01?"
+GST-Q064,Sports goods (other than general physical exercise equipment),9506,2025-09-25,post_2025-09-22,fall,5,What GST rate applies to Sports goods (other than general physical exercise equipment) on an invoice dated 2025-09-25?
+GST-Q065,Anaesthetics,28,2025-09-10,pre_2025-09-22,fall,12,What GST rate applies to Anaesthetics on an invoice dated 2025-09-10?
+GST-Q066,Medical grade oxygen,2804 40 10,2025-10-03,post_2025-09-22,fall,5,What GST rate applies to Medical grade oxygen on an invoice dated 2025-10-03?
+GST-Q067,Medicaments put up in measured doses or retail packings,3004,2025-09-21,pre_2025-09-22,fall,12,What GST rate applies to Medicaments put up in measured doses or retail packings on an invoice dated 2025-09-21?
+GST-Q068,"Wadding, gauze and bandages",3005,2025-11-18,post_2025-09-22,fall,5,"What GST rate applies to Wadding, gauze and bandages on an invoice dated 2025-11-18?"
+GST-Q069,Diagnostic kits and reagents,3822,2025-06-15,pre_2025-09-22,fall,12,What GST rate applies to Diagnostic kits and reagents on an invoice dated 2025-06-15?
+GST-Q070,Glucometer (blood glucose monitoring system) and test strips,90 or any chapter,2025-12-01,post_2025-09-22,fall,5,What GST rate applies to Glucometer (blood glucose monitoring system) and test strips on an invoice dated 2025-12-01?
+GST-Q071,Contact lenses and spectacle lenses,9001,2025-03-20,pre_2025-09-22,fall,12,What GST rate applies to Contact lenses and spectacle lenses on an invoice dated 2025-03-20?
+GST-Q072,Frames and mountings for spectacles,9003,2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Frames and mountings for spectacles on an invoice dated 2026-01-10?
+GST-Q073,"Medical, surgical, dental and veterinary instruments (heading 9018)",9018,2025-08-14,pre_2025-09-22,fall,12,"What GST rate applies to Medical, surgical, dental and veterinary instruments (heading 9018) on an invoice dated 2025-08-14?"
+GST-Q074,Thermometers for medical/surgical/dental/veterinary use,9025,2025-09-22,post_2025-09-22,fall,5,What GST rate applies to Thermometers for medical/surgical/dental/veterinary use on an invoice dated 2025-09-22?
+GST-Q075,Portland and other hydraulic cement,2523,2025-09-01,pre_2025-09-22,fall,28,What GST rate applies to Portland and other hydraulic cement on an invoice dated 2025-09-01?
+GST-Q076,Air-conditioning machines,8415,2025-09-25,post_2025-09-22,fall,18,What GST rate applies to Air-conditioning machines on an invoice dated 2025-09-25?
+GST-Q077,Dish washing machines,8422,2025-09-10,pre_2025-09-22,fall,28,What GST rate applies to Dish washing machines on an invoice dated 2025-09-10?
+GST-Q078,Electric accumulators other than lithium-ion (lead-acid batteries),8507,2025-10-03,post_2025-09-22,fall,18,What GST rate applies to Electric accumulators other than lithium-ion (lead-acid batteries) on an invoice dated 2025-10-03?
+GST-Q079,New pneumatic rubber tyres (other than bicycle/tractor-rear/aircraft),4011,2025-09-21,pre_2025-09-22,fall,28,What GST rate applies to New pneumatic rubber tyres (other than bicycle/tractor-rear/aircraft) on an invoice dated 2025-09-21?
+GST-Q080,Small petrol/LPG/CNG cars up to 1200cc and 4000mm,8703,2025-11-18,post_2025-09-22,fall,18,What GST rate applies to Small petrol/LPG/CNG cars up to 1200cc and 4000mm on an invoice dated 2025-11-18?
+GST-Q081,Three-wheeled vehicles,8703,2025-06-15,pre_2025-09-22,fall,28,What GST rate applies to Three-wheeled vehicles on an invoice dated 2025-06-15?
+GST-Q082,Small hybrid petrol cars up to 1200cc and 4000mm,"8703 40, 8703 60",2025-12-01,post_2025-09-22,fall,18,What GST rate applies to Small hybrid petrol cars up to 1200cc and 4000mm on an invoice dated 2025-12-01?
+GST-Q083,Buses and vehicles for transport of ten or more persons,8702,2025-03-20,pre_2025-09-22,fall,28,What GST rate applies to Buses and vehicles for transport of ten or more persons on an invoice dated 2025-03-20?
+GST-Q084,Goods vehicles (trucks),8704,2026-01-10,post_2025-09-22,fall,18,What GST rate applies to Goods vehicles (trucks) on an invoice dated 2026-01-10?
+GST-Q085,Ambulances fitted at factory,8702 or 8703,2025-08-14,pre_2025-09-22,fall,28,What GST rate applies to Ambulances fitted at factory on an invoice dated 2025-08-14?
+GST-Q086,Motorcycles and mopeds up to 350cc,8711,2025-09-22,post_2025-09-22,fall,18,What GST rate applies to Motorcycles and mopeds up to 350cc on an invoice dated 2025-09-22?
+GST-Q087,Motorcycle parts and accessories,8714,2025-09-01,pre_2025-09-22,fall,28,What GST rate applies to Motorcycle parts and accessories on an invoice dated 2025-09-01?
+GST-Q088,Seats of a kind used for motor vehicles,9401 20 00,2025-09-25,post_2025-09-22,fall,18,What GST rate applies to Seats of a kind used for motor vehicles on an invoice dated 2025-09-25?
+GST-Q089,Compression-ignition (diesel) engines,8408,2025-09-10,pre_2025-09-22,fall,28,What GST rate applies to Compression-ignition (diesel) engines on an invoice dated 2025-09-10?
+GST-Q090,Tractors (except road tractors for semi-trailers over 1800cc),8701,2025-10-03,post_2025-09-22,fall,5,What GST rate applies to Tractors (except road tractors for semi-trailers over 1800cc) on an invoice dated 2025-10-03?
+GST-Q091,Harvesting and threshing machinery,8433,2025-09-21,pre_2025-09-22,fall,12,What GST rate applies to Harvesting and threshing machinery on an invoice dated 2025-09-21?
+GST-Q092,Soil preparation and cultivation machinery,8432,2025-11-18,post_2025-09-22,fall,5,What GST rate applies to Soil preparation and cultivation machinery on an invoice dated 2025-11-18?
+GST-Q093,"Sprinklers, drip irrigation systems and mechanical sprayers",8424,2025-06-15,pre_2025-09-22,fall,12,"What GST rate applies to Sprinklers, drip irrigation systems and mechanical sprayers on an invoice dated 2025-06-15?"
+GST-Q094,Solar water heaters and systems,8419 12,2025-12-01,post_2025-09-22,fall,5,What GST rate applies to Solar water heaters and systems on an invoice dated 2025-12-01?
+GST-Q095,Solar cookers,7321 or 8516,2025-03-20,pre_2025-09-22,fall,12,What GST rate applies to Solar cookers on an invoice dated 2025-03-20?
+GST-Q096,Sulphuric acid,2807,2026-01-10,post_2025-09-22,fall,5,What GST rate applies to Sulphuric acid on an invoice dated 2026-01-10?
+GST-Q097,Ammonia,2814,2025-08-14,pre_2025-09-22,fall,18,What GST rate applies to Ammonia on an invoice dated 2025-08-14?
+GST-Q098,Bio-pesticides (listed),3808,2025-09-22,post_2025-09-22,fall,5,What GST rate applies to Bio-pesticides (listed) on an invoice dated 2025-09-22?
+GST-Q099,Yarn of man-made staple fibres,"5509, 5510, 5511",2025-09-01,pre_2025-09-22,fall,12,What GST rate applies to Yarn of man-made staple fibres on an invoice dated 2025-09-01?
+GST-Q100,"Carpets and textile floor coverings, knotted",5701,2025-09-25,post_2025-09-22,fall,5,"What GST rate applies to Carpets and textile floor coverings, knotted on an invoice dated 2025-09-25?"
+GST-Q101,"Footwear of sale value not exceeding Rs 2,500 per pair",64,2025-09-10,pre_2025-09-22,fall,12,"What GST rate applies to Footwear of sale value not exceeding Rs 2,500 per pair on an invoice dated 2025-09-10?"
+GST-Q102,Marble and travertine blocks,2515 12 10,2025-10-03,post_2025-09-22,fall,5,What GST rate applies to Marble and travertine blocks on an invoice dated 2025-10-03?
+GST-Q103,Granite blocks,2516,2025-09-21,pre_2025-09-22,fall,12,What GST rate applies to Granite blocks on an invoice dated 2025-09-21?
+GST-Q104,Aerated/sugared or flavoured waters and soft drinks with added sugar,2202 10,2025-11-18,post_2025-09-22,rise,40,What GST rate applies to Aerated/sugared or flavoured waters and soft drinks with added sugar on an invoice dated 2025-11-18?
+GST-Q105,Other non-alcoholic beverages (other than Schedule I entries),"2202 91 00, 2202 99 90",2025-06-15,pre_2025-09-22,rise,18,What GST rate applies to Other non-alcoholic beverages (other than Schedule I entries) on an invoice dated 2025-06-15?
+GST-Q106,Carbonated beverages of fruit drink or with fruit juice,2202,2025-12-01,post_2025-09-22,rise,40,What GST rate applies to Carbonated beverages of fruit drink or with fruit juice on an invoice dated 2025-12-01?
+GST-Q107,Caffeinated beverages,2202 99 90,2025-03-20,pre_2025-09-22,rise,28,What GST rate applies to Caffeinated beverages on an invoice dated 2025-03-20?
+GST-Q108,Motor cars other than small cars (large cars),8703,2026-01-10,post_2025-09-22,rise,40,What GST rate applies to Motor cars other than small cars (large cars) on an invoice dated 2026-01-10?
+GST-Q109,Hybrid petrol cars exceeding 1200cc or 4000mm,"8703 40, 8703 60",2025-08-14,pre_2025-09-22,rise,28,What GST rate applies to Hybrid petrol cars exceeding 1200cc or 4000mm on an invoice dated 2025-08-14?
+GST-Q110,Hybrid diesel cars exceeding 1500cc or 4000mm,"8703 50, 8703 70",2025-09-22,post_2025-09-22,rise,40,What GST rate applies to Hybrid diesel cars exceeding 1500cc or 4000mm on an invoice dated 2025-09-22?
+GST-Q111,Motorcycles exceeding 350cc,8711,2025-09-01,pre_2025-09-22,rise,28,What GST rate applies to Motorcycles exceeding 350cc on an invoice dated 2025-09-01?
+GST-Q112,Aircraft for personal use,8802,2025-09-25,post_2025-09-22,rise,40,What GST rate applies to Aircraft for personal use on an invoice dated 2025-09-25?
+GST-Q113,Yachts and other vessels for pleasure or sports,8903,2025-09-10,pre_2025-09-22,rise,28,What GST rate applies to Yachts and other vessels for pleasure or sports on an invoice dated 2025-09-10?
+GST-Q114,Revolvers and pistols,9302,2025-10-03,post_2025-09-22,rise,40,What GST rate applies to Revolvers and pistols on an invoice dated 2025-10-03?
+GST-Q115,Smoking pipes and cigar/cigarette holders,9614,2025-09-21,pre_2025-09-22,rise,28,What GST rate applies to Smoking pipes and cigar/cigarette holders on an invoice dated 2025-09-21?
+GST-Q116,Coal and solid fuels manufactured from coal,2701,2025-11-18,post_2025-09-22,rise,18,What GST rate applies to Coal and solid fuels manufactured from coal on an invoice dated 2025-11-18?
+GST-Q117,Lignite,2702,2025-06-15,pre_2025-09-22,rise,5,What GST rate applies to Lignite on an invoice dated 2025-06-15?
+GST-Q118,Peat,2703,2025-12-01,post_2025-09-22,rise,18,What GST rate applies to Peat on an invoice dated 2025-12-01?
+GST-Q119,Biodiesel (other than supply to OMCs for blending with HSD),3826,2025-03-20,pre_2025-09-22,rise,12,What GST rate applies to Biodiesel (other than supply to OMCs for blending with HSD) on an invoice dated 2025-03-20?
+GST-Q120,Uncoated writing/printing paper and paperboard,4802,2026-01-10,post_2025-09-22,rise,18,What GST rate applies to Uncoated writing/printing paper and paperboard on an invoice dated 2026-01-10?
+GST-Q121,Uncoated kraft paper and paperboard,4804,2025-08-14,pre_2025-09-22,rise,12,What GST rate applies to Uncoated kraft paper and paperboard on an invoice dated 2025-08-14?
+GST-Q122,Greaseproof papers,4806 20 00,2025-09-22,post_2025-09-22,rise,18,What GST rate applies to Greaseproof papers on an invoice dated 2025-09-22?
+GST-Q123,Glassine papers,4806 40 10,2025-09-01,pre_2025-09-22,rise,12,What GST rate applies to Glassine papers on an invoice dated 2025-09-01?
+GST-Q124,Corrugated/creped/crinkled paper and paperboard,4808,2025-09-25,post_2025-09-22,rise,18,What GST rate applies to Corrugated/creped/crinkled paper and paperboard on an invoice dated 2025-09-25?
+GST-Q125,Kaolin-coated paper and paperboard,4810,2025-09-10,pre_2025-09-22,rise,12,What GST rate applies to Kaolin-coated paper and paperboard on an invoice dated 2025-09-10?
+GST-Q126,Odoriferous preparations operating by burning (other than agarbattis etc.),3307 41 00,2025-10-03,post_2025-09-22,rise,18,What GST rate applies to Odoriferous preparations operating by burning (other than agarbattis etc.) on an invoice dated 2025-10-03?
+GST-Q127,"Footwear of sale value exceeding Rs 2,500 per pair",64,2025-09-21,pre_2025-09-22,unchanged,18,"What GST rate applies to Footwear of sale value exceeding Rs 2,500 per pair on an invoice dated 2025-09-21?"
+GST-Q128,Mobile phones and smartphones,8517,2025-11-18,post_2025-09-22,unchanged,18,What GST rate applies to Mobile phones and smartphones on an invoice dated 2025-11-18?
+GST-Q129,"Laptops, desktops and computers",8471,2025-06-15,pre_2025-09-22,unchanged,18,"What GST rate applies to Laptops, desktops and computers on an invoice dated 2025-06-15?"
+GST-Q130,Refrigerators and freezers,8418,2025-12-01,post_2025-09-22,unchanged,18,What GST rate applies to Refrigerators and freezers on an invoice dated 2025-12-01?
+GST-Q131,Washing machines,8450,2025-03-20,pre_2025-09-22,unchanged,18,What GST rate applies to Washing machines on an invoice dated 2025-03-20?
+GST-Q132,Tea,0902,2026-01-10,post_2025-09-22,unchanged,5,What GST rate applies to Tea on an invoice dated 2026-01-10?
+GST-Q133,Sugar (plain),1701,2025-08-14,pre_2025-09-22,unchanged,5,What GST rate applies to Sugar (plain) on an invoice dated 2025-08-14?
+GST-Q134,"Edible oils (mustard, groundnut, soybean, sunflower)",1507-1515,2025-09-22,post_2025-09-22,unchanged,5,"What GST rate applies to Edible oils (mustard, groundnut, soybean, sunflower) on an invoice dated 2025-09-22?"
+GST-Q135,"Rice, pre-packaged and labelled (up to 25 kg)",1006,2025-09-01,pre_2025-09-22,unchanged,5,"What GST rate applies to Rice, pre-packaged and labelled (up to 25 kg) on an invoice dated 2025-09-01?"
+GST-Q136,"Atta/wheat flour, pre-packaged and labelled (up to 25 kg)",1101,2025-09-25,post_2025-09-22,unchanged,5,"What GST rate applies to Atta/wheat flour, pre-packaged and labelled (up to 25 kg) on an invoice dated 2025-09-25?"
+GST-Q137,"Gold, silver and jewellery",71,2025-09-10,pre_2025-09-22,unchanged,3,"What GST rate applies to Gold, silver and jewellery on an invoice dated 2025-09-10?"
+GST-Q138,"Apparel and clothing accessories, knitted or crocheted",61,2025-10-03,post_2025-09-22,depends,"depends: 5% up to Rs 2,500/piece, 18% above","What GST rate applies to Apparel and clothing accessories, knitted or crocheted on an invoice dated 2025-10-03?"
+GST-Q139,"Apparel and clothing accessories, not knitted or crocheted",62,2025-09-21,pre_2025-09-22,depends,"depends: 5% up to Rs 1,000/piece, 12% above","What GST rate applies to Apparel and clothing accessories, not knitted or crocheted on an invoice dated 2025-09-21?"
+GST-Q140,Other made-up textile articles and sets,63,2025-11-18,post_2025-09-22,depends,"depends: 5% up to Rs 2,500/piece, 18% above",What GST rate applies to Other made-up textile articles and sets on an invoice dated 2025-11-18?

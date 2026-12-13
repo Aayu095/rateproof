@@ -1,0 +1,9 @@
+annotated-types==0.8.0
+kuzu==0.11.3
+neo4j==6.4.1
+pydantic==2.14.4
+pydantic_core==2.50.5
+pytz==2026.6
+selfgraph==0.3.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0

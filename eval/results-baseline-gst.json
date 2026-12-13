@@ -1,0 +1,24 @@
+{
+  "plain": {
+    "n": 137,
+    "correct": 70,
+    "accuracy": 0.5109,
+    "stale_doc_answers": 35,
+    "stale_rate": 0.2555,
+    "wrong_other": 32,
+    "depends_skipped": 3,
+    "latency_s_per_question": 0.0006,
+    "cost_per_question": 0
+  },
+  "date_visible": {
+    "n": 137,
+    "correct": 75,
+    "accuracy": 0.5474,
+    "stale_doc_answers": 58,
+    "stale_rate": 0.4234,
+    "wrong_other": 4,
+    "depends_skipped": 3,
+    "latency_s_per_question": 0.0004,
+    "cost_per_question": 0
+  }
+}
