@@ -43,6 +43,11 @@ h1 .lie::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.0
 .try input{flex:1;min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 15px;font:400 14px "Space Mono",monospace}
 .try button{background:var(--lime);border:0;color:#14102e;font:900 14px Archivo;padding:13px 22px;border-radius:12px;cursor:pointer}
 .try button.ghost{background:transparent;border:1px solid var(--line);color:var(--dim)}
+.drop{border:2px dashed rgba(198,245,63,.45);border-radius:16px;padding:20px;text-align:center;cursor:pointer;background:rgba(198,245,63,.05);margin-top:16px}
+.drop:hover,.drop.over{background:rgba(198,245,63,.12)}
+.drop b{font-size:19px}.drop span{display:block;color:var(--dim);font:400 12px "Space Mono",monospace;margin-top:5px}
+textarea{width:100%;min-height:86px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 15px;font:400 13px/1.6 "Space Mono",monospace;margin-top:12px;resize:vertical}
+.summary{font:700 13px "Space Mono",monospace;margin-top:14px;color:var(--dim)}.summary b{color:var(--coral)}.summary i{color:var(--lime);font-style:normal}
 .hint{font:400 11px "Space Mono",monospace;color:var(--dim);margin-top:9px}
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:44px 0 8px}
 .who div{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -84,12 +89,16 @@ footer{margin:70px 0 34px;color:var(--dim);font-size:12px;line-height:1.7;font-f
     <div class="dial" id="dial"><button data-d="pre">BILL: 10 SEP 2025</button><button data-d="post" class="on">BILL: TODAY</button></div>
   </div>
   <div class="rows" id="rows"></div>
-  <div class="try">
-    <input id="inp" placeholder="Try yours:  Amul Cheese 500g, 12%   ·   Hair oil, 18   ·   Yacht, 28">
-    <button id="check">CHECK IT →</button>
-    <button class="ghost" id="replay">↻ REPLAY</button>
-  </div>
-  <p class="hint">Demo runs on 178 real GST items from Notification 9/2025-Central Tax (Rate). Full audit = CSV in, flagged lines out.</p>
+  <div class="drop" id="drop"><b>⬆ Drop your item list here</b><span>CSV file — item, rate, date &nbsp;·&nbsp; or click to choose &nbsp;·&nbsp; nothing leaves your browser</span>
+<input type="file" id="file" accept=".csv,text/csv,text/plain" hidden></div>
+<textarea id="paste" placeholder="…or paste your list, one line each:&#10;Cheese, 12&#10;Amul Cheese 500g, 12%&#10;Hair oil, 18, 2025-10-05&#10;Yachts, 28"></textarea>
+<div class="try">
+  <button id="check">AUDIT MY LIST →</button>
+  <button class="ghost" id="sample">▶ SAMPLE LIST</button>
+  <button class="ghost" id="replay">↻ REPLAY</button>
+</div>
+<p class="summary" id="summary"></p>
+<p class="hint">Matching runs in your browser against 178 real GST items (Notification 9/2025-Central Tax (Rate)). Full product audits the whole master via CSV.</p>
 </section>
 <div class="chain">Wrong rate <span>→</span> wrong bill <span>→</span> <b>tax notice</b></div>
 <section class="who">
@@ -138,50 +147,78 @@ Caveats, plainly: Supersede-Bench is single-author (Nov 2026, not peer-reviewed)
 <br>RateProof · github.com/Aayu095/rateproof</footer>
 </div>
 <script>
-const CAT=[
- {k:["cheese","paneer"],name:"Cheese",hsn:"0406",old:12,new:5},
- {k:["hair oil","shampoo"],name:"Hair oil & shampoo",hsn:"3305",old:18,new:5},
- {k:["yacht","vessel"],name:"Yachts",hsn:"8903",old:28,new:40},
- {k:["condensed milk"],name:"Condensed milk",hsn:"0402",old:12,new:5},
- {k:["uht","milk"],name:"UHT milk",hsn:"0401",old:5,new:0},
- {k:["mobile","smartphone","phone"],name:"Mobile phones",hsn:"8517",old:18,new:18},
- {k:["tea"],name:"Tea",hsn:"0902",old:5,new:5},
- {k:["apparel","clothing","shirt","kurta"],name:"Apparel",hsn:"61/62",old:12,new:null,dep:"5% ≤ ₹2,500 · 18% above"},
- {k:["butter","ghee"],name:"Butter & ghee",hsn:"0405",old:12,new:5},
- {k:["chocolate"],name:"Chocolate",hsn:"1806",old:18,new:5},
- {k:["cement"],name:"Cement",hsn:"2523",old:28,new:18},
- {k:["car","automobile"],name:"Large cars",hsn:"8703",old:28,new:40}];
-const SAMPLE=[["Cheese",12],["Hair oil & shampoo",18],["Yachts",28],["UHT milk",5],["Mobile phones",18],["Apparel",12]];
-let when="post";
-const rows=document.getElementById("rows");
-function verdict(item,listed){
-  const correct = when==="pre" ? item.old : item.new;
-  if(when==="post" && item.new===null) return {cls:"dep",v:"v-dep",label:"DEPENDS",tile:item.dep,proof:"Notification 9/2025 · price decides"};
-  if(listed===correct) return {cls:"ok",v:"v-ok",label:"✓ CORRECT",tile:correct+"%",proof:when==="pre"?"old rate was right then":"matches notified rate"};
-  return {cls:"new",v:"v-bad",label:"⚠ WRONG RATE",tile:correct+"%",proof:"Notification 9/2025-Central Tax (Rate) · retired 22 Sep 2025"};
+const SLICE=[["UHT milk","0401",5.0,0.0,"10/2025-Central Tax (Rate)",""],["Pre-packaged and labelled chena or paneer","0406",5.0,0.0,"10/2025-Central Tax (Rate)",""],["Condensed milk","0402 91 10, 0402 99 20",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Butter, ghee, butter oil and dairy spreads","0405",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Cheese","0406",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Brazil nuts, dried","0801",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Almonds, pistachios and other dried nuts","0802",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Dates, figs, pineapples, avocados, guavas and dried mangoes","0804",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Dried citrus fruit (oranges, lemons, limes)","0805",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Dried fruit and mixtures of nuts or dried fruits","0813",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Malt, whether or not roasted","1107",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Starches and inulin","1108",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sausages and similar meat products","1601",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Prepared or preserved meat","1602",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Prepared or preserved fish","1604",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Refined sugar and sugar cubes","1701 91, 1701 99",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sugar boiled confectionery","1704",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sugar confectionery","1704",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Cocoa butter, fat and oil","1804",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Cocoa powder (unsweetened)","1805",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Chocolates and other food preparations containing cocoa","1806",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Pasta, spaghetti, macaroni and noodles","1902",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Corn flakes and prepared cereal flakes","1904",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Pastry, cakes and biscuits","1905",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Extruded or expanded savoury/salted products","1905 90 30",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Pizza bread","1905",5.0,0.0,"10/2025-Central Tax (Rate)",""],["Khakhra, chapathi or roti","1905 or 2106",5.0,0.0,"10/2025-Central Tax (Rate)",""],["Pickled vegetables, fruit and nuts (in vinegar)","2001",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Prepared or preserved tomatoes","2002",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Prepared or preserved mushrooms and truffles","2003",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Jams, fruit jellies and marmalades","2007",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Roasted/salted cashew nuts, groundnuts and fruit squashes","2008",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Fruit and vegetable juices","2009",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Tender coconut water, pre-packaged and labelled","2009 89 90",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Coffee extracts, essences and concentrates (instant coffee)","2101 11, 2101 12 00",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Tea extracts, essences and concentrates","2101 20",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Yeasts and prepared baking powders","2102",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sauces, curry paste, mayonnaise and salad dressings","2103",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Soups and broths","2104",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Ice cream and other edible ice","2105 00 00",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Paratha, parotta and other Indian breads","2106",18.0,0.0,"10/2025-Central Tax (Rate)",""],["Soya bari (texturised vegetable protein) and pulse bari","2106",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Namkeens, bhujia and mixtures, pre-packaged and labelled","2106 90",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Diabetic foods","2106 90 91",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Drinking water packed in 20 litre bottles","2201",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Mineral and aerated waters, unsweetened and unflavoured","2201",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Plant-based milk drinks","2202 99",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Soya milk drinks","2202 99 10",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Fruit pulp or fruit juice based drinks (non-carbonated)","2202 99 20",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Beverages containing milk","2202 99 30",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Margarine","1517 10",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Talcum powder and face powder","3304",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Hair oil and shampoo","3305",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Dental floss and toothpaste","3306",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Tooth powder","3306 10 10",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Shaving cream, shaving lotion and aftershave lotion","3307",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Toilet soap bars and cakes","3401",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Candles and tapers","3406",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Safety matches","3605 00 10",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Feeding bottles and plastic beads","3926",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Rubber bands","4016",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Hand bags and shopping bags of cotton","4202 22 20",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Hand bags and shopping bags of jute","4202 22 30",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Tableware and kitchenware of wood","4419",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Umbrellas and sun umbrellas","6601",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Porcelain/china tableware and kitchenware","6911",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Ceramic tableware and kitchenware (other than porcelain/china)","6912",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Geometry boxes, mathematical boxes and colour boxes","7310 or 7326",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Milk cans of iron, steel or aluminium","7310, 7323, 7612, 7615",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Iron and steel table/kitchen articles and utensils","7323",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Copper table/kitchen articles and utensils","7418",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Aluminium table/kitchen articles and utensils","7615",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Tooth brushes","9603 21 00",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Combs, hair-slides and hairpins","9615",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Baby napkins, napkin liners and clinical diapers","9619 00 30/40/90",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Exercise books, graph books and notebooks","4820",12.0,0.0,"10/2025-Central Tax (Rate)",""],["Maps, atlases, wall maps and globes (printed)","4905",12.0,0.0,"10/2025-Central Tax (Rate)",""],["Pencil sharpeners","8214",12.0,0.0,"10/2025-Central Tax (Rate)",""],["Erasers","4016",5.0,0.0,"10/2025-Central Tax (Rate)",""],["Pencils, crayons, pastels and chalk","9608, 9609",12.0,0.0,"10/2025-Central Tax (Rate)",""],["Cartons, boxes and cases of corrugated/non-corrugated paperboard","4819 10, 4819 20",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Paper sacks/bags and biodegradable bags","48",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Bicycles and other non-motorised cycles","8712",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Bicycle parts and accessories","8714",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Toys such as tricycles, scooters and pedal cars (non-electronic)","9503",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Playing cards, chess, carom and board games","9504",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sports goods (other than general physical exercise equipment)","9506",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Fishing rods and line fishing tackle","9507",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Anaesthetics","28",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Medical grade oxygen","2804 40 10",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Medicinal grade hydrogen peroxide","2847",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Medicaments put up in measured doses or retail packings","3004",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Wadding, gauze and bandages","3005",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Diagnostic kits and reagents","3822",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Surgical and medical examination rubber gloves","4015",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Glucometer (blood glucose monitoring system) and test strips","90 or any chapter",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Contact lenses and spectacle lenses","9001",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Frames and mountings for spectacles","9003",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Corrective spectacles and goggles","9004",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Medical, surgical, dental and veterinary instruments (heading 9018)","9018",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Thermometers for medical/surgical/dental/veterinary use","9025",18.0,5.0,"9/2025-Central Tax (Rate)",""],["X-ray apparatus for medical/surgical/dental/veterinary use","9022",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Portland and other hydraulic cement","2523",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Air-conditioning machines","8415",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Dish washing machines","8422",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Television sets including LCD and LED TVs","8528",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Electric accumulators other than lithium-ion (lead-acid batteries)","8507",28.0,18.0,"9/2025-Central Tax (Rate)",""],["New pneumatic rubber tyres (other than bicycle/tractor-rear/aircraft)","4011",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Small petrol/LPG/CNG cars up to 1200cc and 4000mm","8703",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Small diesel cars up to 1500cc and 4000mm","8703",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Three-wheeled vehicles","8703",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Small hybrid petrol cars up to 1200cc and 4000mm","8703 40, 8703 60",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Small hybrid diesel cars up to 1500cc and 4000mm","8703 50, 8703 70",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Buses and vehicles for transport of ten or more persons","8702",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Goods vehicles (trucks)","8704",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Ambulances fitted at factory","8702 or 8703",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Motor vehicle parts and accessories (other than specified tractor parts)","8708",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Motorcycles and mopeds up to 350cc","8711",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Motorcycle parts and accessories","8714",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Seats of a kind used for motor vehicles","9401 20 00",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Spark-ignition internal combustion engines (other than aircraft)","8407",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Compression-ignition (diesel) engines","8408",28.0,18.0,"9/2025-Central Tax (Rate)",""],["Tractors (except road tractors for semi-trailers over 1800cc)","8701",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Rear tractor tyres and tubes","4011",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Harvesting and threshing machinery","8433",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Soil preparation and cultivation machinery","8432",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sprinklers, drip irrigation systems and mechanical sprayers","8424",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sewing machines and parts","8452",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Solar water heaters and systems","8419 12",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Solar cookers","7321 or 8516",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Sulphuric acid","2807",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Nitric acid","2808",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Ammonia","2814",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Bio-pesticides (listed)","3808",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Man-made fibre (synthetic/artificial staple fibres)","5503, 5504, 5506, 5507",18.0,5.0,"9/2025-Central Tax (Rate)",""],["Yarn of man-made staple fibres","5509, 5510, 5511",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Carpets and textile floor coverings, knotted","5701",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Footwear of sale value not exceeding Rs 2,500 per pair","64",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Handmade/hand-embroidered shawls","6117, 6214",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Marble and travertine blocks","2515 12 10",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Granite blocks","2516",12.0,5.0,"9/2025-Central Tax (Rate)",""],["Aerated/sugared or flavoured waters and soft drinks with added sugar","2202 10",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Other non-alcoholic beverages (other than Schedule I entries)","2202 91 00, 2202 99 90",18.0,40.0,"9/2025-Central Tax (Rate)",""],["Carbonated beverages of fruit drink or with fruit juice","2202",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Caffeinated beverages","2202 99 90",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Motor cars other than small cars (large cars)","8703",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Hybrid petrol cars exceeding 1200cc or 4000mm","8703 40, 8703 60",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Hybrid diesel cars exceeding 1500cc or 4000mm","8703 50, 8703 70",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Motorcycles exceeding 350cc","8711",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Aircraft for personal use","8802",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Yachts and other vessels for pleasure or sports","8903",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Revolvers and pistols","9302",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Smoking pipes and cigar/cigarette holders","9614",28.0,40.0,"9/2025-Central Tax (Rate)",""],["Coal and solid fuels manufactured from coal","2701",5.0,18.0,"9/2025-Central Tax (Rate)",""],["Lignite","2702",5.0,18.0,"9/2025-Central Tax (Rate)",""],["Peat","2703",5.0,18.0,"9/2025-Central Tax (Rate)",""],["Biodiesel (other than supply to OMCs for blending with HSD)","3826",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Uncoated writing/printing paper and paperboard","4802",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Uncoated kraft paper and paperboard","4804",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Greaseproof papers","4806 20 00",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Glassine papers","4806 40 10",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Corrugated/creped/crinkled paper and paperboard","4808",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Kaolin-coated paper and paperboard","4810",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Odoriferous preparations operating by burning (other than agarbattis etc.)","3307 41 00",12.0,18.0,"9/2025-Central Tax (Rate)",""],["Footwear of sale value exceeding Rs 2,500 per pair","64",18.0,18.0,"9/2025-Central Tax (Rate)",""],["Mobile phones and smartphones","8517",18.0,18.0,"9/2025-Central Tax (Rate)",""],["Laptops, desktops and computers","8471",18.0,18.0,"9/2025-Central Tax (Rate)",""],["Refrigerators and freezers","8418",18.0,18.0,"9/2025-Central Tax (Rate)",""],["Washing machines","8450",18.0,18.0,"9/2025-Central Tax (Rate)",""],["Tea","0902",5.0,5.0,"9/2025-Central Tax (Rate)",""],["Sugar (plain)","1701",5.0,5.0,"9/2025-Central Tax (Rate)",""],["Edible oils (mustard, groundnut, soybean, sunflower)","1507-1515",5.0,5.0,"9/2025-Central Tax (Rate)",""],["Rice, pre-packaged and labelled (up to 25 kg)","1006",5.0,5.0,"9/2025-Central Tax (Rate)",""],["Atta/wheat flour, pre-packaged and labelled (up to 25 kg)","1101",5.0,5.0,"9/2025-Central Tax (Rate)",""],["Gold, silver and jewellery","71",3.0,3.0,"9/2025-Central Tax (Rate)",""],["Apparel and clothing accessories, knitted or crocheted","61",null,null,"9/2025-Central Tax (Rate)","depends: 5% up to Rs 1,000/piece, 12% above -> depends: 5% up to Rs 2,500/piece, 18% above"],["Apparel and clothing accessories, not knitted or crocheted","62",null,null,"9/2025-Central Tax (Rate)","depends: 5% up to Rs 1,000/piece, 12% above -> depends: 5% up to Rs 2,500/piece, 18% above"],["Other made-up textile articles and sets","63",null,null,"9/2025-Central Tax (Rate)","depends: 5% up to Rs 1,000/piece, 12% above -> depends: 5% up to Rs 2,500/piece, 18% above"]];
+const SYN={paneer:"cheese",shampoo:"hair oil",kurta:"apparel",shirt:"apparel",clothing:"apparel",smartphone:"mobile phones",phone:"mobile phones",car:"motor cars",yacht:"yachts"};
+const norm=s=>s.toLowerCase().replace(/\b(amul|nestle|britannia|parle|tata|dabur|himalaya|\d+(\.\d+)?\s*(g|kg|ml|l|gm|pcs?|pack))\b/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function matchItem(name){
+  let n=norm(name); for(const k in SYN) if(n.includes(k)) n=n.replace(k,SYN[k]);
+  const toks=new Set(n.split(" ").filter(w=>w.length>2));
+  let best=null,bs=0;
+  for(const s of SLICE){
+    const sn=norm(s[0]); let sc=0;
+    if(sn===n) sc=100; else if(sn.includes(n)||n.includes(sn)) sc=80;
+    else {const st=new Set(sn.split(" ").filter(w=>w.length>2));let hit=0;toks.forEach(t=>{if(st.has(t))hit++});sc=toks.size?hit/Math.max(toks.size,st.size)*70:0;}
+    if(sc>bs){bs=sc;best=s;}
+  }
+  return bs>=34?best:null;
 }
-function addRow(name,listed,delay){
-  const item=CAT.find(c=>c.k.some(k=>name.toLowerCase().includes(k)));
+const SAMPLE=[["Cheese",12],["Hair oil & shampoo",18],["Yachts",28],["UHT milk",5],["Mobile phones",18],["Apparel",12]];
+let when="post",lastLines=SAMPLE;
+const rows=document.getElementById("rows");
+function verdict(s,listed,dateStr){
+  const pre=dateStr?dateStr<"2025-09-22":when==="pre";
+  const correct=pre?s[2]:s[3];
+  if(correct===null) return {cls:"dep",v:"v-dep",label:"DEPENDS",tile:s[5].split(" -> ")[pre?0:1].replace("depends: ",""),proof:s[4]+" · price decides"};
+  if(listed===correct) return {cls:"ok",v:"v-ok",label:"✓ CORRECT",tile:correct+"%",proof:pre?"old rate was right then":"matches notified rate"};
+  return {cls:"new",v:"v-bad",label:"⚠ WRONG RATE",tile:correct+"%",proof:s[4]+" · retired 22 Sep 2025"};
+}
+function addRow(name,listed,delay,dateStr){
+  const s=matchItem(name);
   const d=document.createElement("div");d.className="row";
-  if(!item){d.innerHTML='<div class="item">'+name+'<small>not in the 178-item demo slice — full audit checks the whole master</small></div><div class="tile old">'+listed+'%</div><span class="verdict v-dep">NOT IN DEMO</span>';}
-  else{const v=verdict(item,listed);
-  d.innerHTML='<div class="item">'+item.name+'<small>HSN '+item.hsn+' · '+v.proof+'</small></div>'
+  if(!s){d.innerHTML='<div class="item">'+name+'<small>not in the 178-item slice — full audit checks the whole master</small></div><div class="tile old">'+listed+'%</div><span class="verdict v-dep">UNKNOWN</span>';d.dataset.v="unknown";}
+  else{const v=verdict(s,listed,dateStr);d.dataset.v=v.cls==="ok"?"ok":(v.cls==="dep"?"dep":"bad");
+  d.innerHTML='<div class="item">'+s[0]+'<small>HSN '+s[1]+' · '+v.proof+'</small></div>'
     +'<div class="tile '+(v.cls==="ok"?"ok":"old")+'">'+listed+'%</div>'
     +'<div style="display:flex;gap:9px;align-items:center">'+(v.cls!=="ok"?'<div class="tile '+v.cls+'">'+v.tile+'</div>':"")+'<span class="verdict '+v.v+'">'+v.label+'</span></div>';}
   rows.appendChild(d);setTimeout(()=>d.classList.add("in"),delay);
 }
-function play(){rows.innerHTML="";SAMPLE.forEach((s,i)=>addRow(s[0],s[1],350+i*420));}
+function summarize(){
+  const r=[...rows.children];const bad=r.filter(x=>x.dataset.v==="bad").length,ok=r.filter(x=>x.dataset.v==="ok").length,dep=r.filter(x=>x.dataset.v==="dep").length,unk=r.filter(x=>x.dataset.v==="unknown").length;
+  document.getElementById("summary").innerHTML=r.length?("Checked <i>"+r.length+" lines</i> · <b>"+bad+" wrong rate</b> · "+ok+" correct"+(dep?" · "+dep+" depends":"")+(unk?" · "+unk+" unknown":"")):"";
+}
+function play(lines){lastLines=lines||lastLines;rows.innerHTML="";lastLines.forEach((s,i)=>addRow(s[0],s[1],300+i*380,s[2]));setTimeout(summarize,350+lastLines.length*380);}
+function parseList(text){
+  const out=[];
+  for(const line of text.split(/\r?\n/)){
+    const t=line.trim();if(!t||/^item\b/i.test(t))continue;
+    const parts=t.split(/[,;\t]/).map(x=>x.trim()).filter(Boolean);
+    let rate=null,date=null,nameParts=[];
+    for(const p of parts){
+      if(/^\d{4}-\d{2}-\d{2}$/.test(p))date=p;
+      else if(/^(gst\s*)?\d+(\.\d+)?\s*%?$/i.test(p)&&rate===null)rate=parseFloat(p.replace(/[^0-9.]/g,""));
+      else nameParts.push(p);
+    }
+    if(rate===null){const m=t.match(/(\d+(?:\.\d+)?)\s*%\s*$/);if(m){rate=parseFloat(m[1]);nameParts=[t.replace(/[, ]*\d+(?:\.\d+)?\s*%\s*$/,"")];}}
+    if(nameParts.length&&rate!==null)out.push([nameParts.join(" "),rate,date]);
+  }
+  return out;
+}
 document.getElementById("dial").addEventListener("click",e=>{
   if(e.target.tagName!=="BUTTON")return;
   document.querySelectorAll("#dial button").forEach(b=>b.classList.remove("on"));
   e.target.classList.add("on");when=e.target.dataset.d;play();});
-document.getElementById("replay").onclick=play;
+document.getElementById("replay").onclick=()=>play();
+document.getElementById("sample").onclick=()=>play(SAMPLE);
 document.getElementById("check").onclick=()=>{
-  const t=document.getElementById("inp").value.trim();if(!t)return;
-  const m=t.match(/(\d+(?:\.\d+)?)\s*%?$/);const listed=m?parseFloat(m[1]):0;
-  const name=t.replace(/[, ]*\d+(?:\.\d+)?\s*%?$/,"");
-  addRow(name,listed,60);document.getElementById("inp").value="";};
-document.getElementById("inp").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("check").click();});
+  const lines=parseList(document.getElementById("paste").value);
+  if(lines.length)play(lines);else document.getElementById("summary").textContent="Paste at least one line like: Cheese, 12";};
+const drop=document.getElementById("drop"),file=document.getElementById("file");
+drop.onclick=()=>file.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("over");};
+drop.ondragleave=()=>drop.classList.remove("over");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");readFile(e.dataTransfer.files[0]);};
+file.onchange=()=>readFile(file.files[0]);
+function readFile(f){if(!f)return;f.text().then(t=>{document.getElementById("paste").value=t;const lines=parseList(t);if(lines.length)play(lines);});}
 play();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target);}}),{threshold:.4});
 document.querySelectorAll(".fill").forEach(f=>io.observe(f));
