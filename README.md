@@ -10,7 +10,9 @@ vector-RAG tool searching that corpus cannot tell which fact stopped being
 true, so it can bill the retired rate with full confidence.
 
 RateProof ingests the notification documents into a versioned knowledge graph
-(SelfGraph on HydraDB). When a new notification supersedes an old rate, the old
+built with SelfGraph. The graph store is configurable: HydraDB is the target
+backend, and the same SelfGraph code runs against an embedded store for local
+evaluation (see `docs/backend-notes.md`). When a new notification supersedes an old rate, the old
 rate is retired in the graph — not deleted, because an invoice dated before
 22 September 2025 still needs the old rate. Every answer is date-correct and
 shows its path and its source notification.
