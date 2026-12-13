@@ -4,5 +4,5 @@ fastembed==0.9.1
 onnxruntime==1.32.0
 tokenizers==0.23.3
 numpy==2.5.5
-# dataset download only (not needed to rerun the baseline on shipped data)
-huggingface-hub==2.7.0
+# NOTE: huggingface-hub was only for the one-time dataset download and
+# conflicts with fastembed's pinned deps; it is not needed to rerun eval.

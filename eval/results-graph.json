@@ -1,0 +1,266 @@
+{
+  "supersede": {
+    "alpha": 0.7,
+    "alpha_sweep_dev": {
+      "0.0": {
+        "n": 735,
+        "stale_first_count": 435,
+        "stale_first_pct": 59.18,
+        "current_first_count": 221,
+        "current_first_pct": 30.07,
+        "other_first_count": 79,
+        "other_first_pct": 10.75,
+        "current_at_5_count": 586,
+        "current_at_5_pct": 79.73
+      },
+      "0.1": {
+        "n": 735,
+        "stale_first_count": 393,
+        "stale_first_pct": 53.47,
+        "current_first_count": 257,
+        "current_first_pct": 34.97,
+        "other_first_count": 85,
+        "other_first_pct": 11.56,
+        "current_at_5_count": 597,
+        "current_at_5_pct": 81.22
+      },
+      "0.2": {
+        "n": 735,
+        "stale_first_count": 368,
+        "stale_first_pct": 50.07,
+        "current_first_count": 271,
+        "current_first_pct": 36.87,
+        "other_first_count": 96,
+        "other_first_pct": 13.06,
+        "current_at_5_count": 596,
+        "current_at_5_pct": 81.09
+      },
+      "0.3": {
+        "n": 735,
+        "stale_first_count": 336,
+        "stale_first_pct": 45.71,
+        "current_first_count": 296,
+        "current_first_pct": 40.27,
+        "other_first_count": 103,
+        "other_first_pct": 14.01,
+        "current_at_5_count": 597,
+        "current_at_5_pct": 81.22
+      },
+      "0.4": {
+        "n": 735,
+        "stale_first_count": 310,
+        "stale_first_pct": 42.18,
+        "current_first_count": 307,
+        "current_first_pct": 41.77,
+        "other_first_count": 118,
+        "other_first_pct": 16.05,
+        "current_at_5_count": 592,
+        "current_at_5_pct": 80.54
+      },
+      "0.5": {
+        "n": 735,
+        "stale_first_count": 277,
+        "stale_first_pct": 37.69,
+        "current_first_count": 326,
+        "current_first_pct": 44.35,
+        "other_first_count": 132,
+        "other_first_pct": 17.96,
+        "current_at_5_count": 590,
+        "current_at_5_pct": 80.27
+      },
+      "0.6": {
+        "n": 735,
+        "stale_first_count": 251,
+        "stale_first_pct": 34.15,
+        "current_first_count": 345,
+        "current_first_pct": 46.94,
+        "other_first_count": 139,
+        "other_first_pct": 18.91,
+        "current_at_5_count": 576,
+        "current_at_5_pct": 78.37
+      },
+      "0.7": {
+        "n": 735,
+        "stale_first_count": 233,
+        "stale_first_pct": 31.7,
+        "current_first_count": 346,
+        "current_first_pct": 47.07,
+        "other_first_count": 156,
+        "other_first_pct": 21.22,
+        "current_at_5_count": 571,
+        "current_at_5_pct": 77.69
+      },
+      "0.8": {
+        "n": 735,
+        "stale_first_count": 203,
+        "stale_first_pct": 27.62,
+        "current_first_count": 341,
+        "current_first_pct": 46.39,
+        "other_first_count": 191,
+        "other_first_pct": 25.99,
+        "current_at_5_count": 554,
+        "current_at_5_pct": 75.37
+      },
+      "0.9": {
+        "n": 735,
+        "stale_first_count": 174,
+        "stale_first_pct": 23.67,
+        "current_first_count": 339,
+        "current_first_pct": 46.12,
+        "other_first_count": 222,
+        "other_first_pct": 30.2,
+        "current_at_5_count": 546,
+        "current_at_5_pct": 74.29
+      },
+      "1.0": {
+        "n": 735,
+        "stale_first_count": 146,
+        "stale_first_pct": 19.86,
+        "current_first_count": 334,
+        "current_first_pct": 45.44,
+        "other_first_count": 255,
+        "other_first_pct": 34.69,
+        "current_at_5_count": 525,
+        "current_at_5_pct": 71.43
+      }
+    },
+    "graph_build_s": 19.08,
+    "lineage_edges_ingested": 1039,
+    "title_queries_test": {
+      "bm25": {
+        "n": 1511,
+        "stale_first_count": 901,
+        "stale_first_pct": 59.63,
+        "current_first_count": 402,
+        "current_first_pct": 26.6,
+        "other_first_count": 208,
+        "other_first_pct": 13.77,
+        "current_at_5_count": 1162,
+        "current_at_5_pct": 76.9,
+        "latency_s_per_question": 0.0176,
+        "cost_per_question": 0
+      },
+      "blended_relevance_recency": {
+        "n": 1511,
+        "stale_first_count": 507,
+        "stale_first_pct": 33.55,
+        "current_first_count": 645,
+        "current_first_pct": 42.69,
+        "other_first_count": 359,
+        "other_first_pct": 23.76,
+        "current_at_5_count": 1161,
+        "current_at_5_pct": 76.84,
+        "latency_s_per_question": 0.0185,
+        "cost_per_question": 0
+      },
+      "graph_promotion": {
+        "n": 1511,
+        "stale_first_count": 0,
+        "stale_first_pct": 0.0,
+        "current_first_count": 1302,
+        "current_first_pct": 86.17,
+        "other_first_count": 209,
+        "other_first_pct": 13.83,
+        "current_at_5_count": 1465,
+        "current_at_5_pct": 96.96,
+        "latency_s_per_question": 0.0177,
+        "cost_per_question": 0
+      }
+    },
+    "change_aware_questions_test": {
+      "bm25": {
+        "n": 49,
+        "stale_first_count": 23,
+        "stale_first_pct": 46.94,
+        "current_first_count": 19,
+        "current_first_pct": 38.78,
+        "other_first_count": 7,
+        "other_first_pct": 14.29,
+        "current_at_5_count": 42,
+        "current_at_5_pct": 85.71,
+        "latency_s_per_question": 0.0606,
+        "cost_per_question": 0
+      },
+      "blended_relevance_recency": {
+        "n": 49,
+        "stale_first_count": 8,
+        "stale_first_pct": 16.33,
+        "current_first_count": 31,
+        "current_first_pct": 63.27,
+        "other_first_count": 10,
+        "other_first_pct": 20.41,
+        "current_at_5_count": 40,
+        "current_at_5_pct": 81.63,
+        "latency_s_per_question": 0.0619,
+        "cost_per_question": 0
+      },
+      "graph_promotion": {
+        "n": 49,
+        "stale_first_count": 0,
+        "stale_first_pct": 0.0,
+        "current_first_count": 42,
+        "current_first_pct": 85.71,
+        "other_first_count": 7,
+        "other_first_pct": 14.29,
+        "current_at_5_count": 47,
+        "current_at_5_pct": 95.92,
+        "latency_s_per_question": 0.0607,
+        "cost_per_question": 0
+      }
+    }
+  },
+  "gst": {
+    "blended_relevance_recency": {
+      "n": 137,
+      "correct": 70,
+      "accuracy": 0.5109,
+      "stale_doc_answers": 29,
+      "stale_rate": 0.2117,
+      "wrong_other": 38,
+      "depends_skipped": 3,
+      "latency_s_per_question": 0.0008,
+      "cost_per_question": 0
+    },
+    "graph": {
+      "n": 140,
+      "correct": 140,
+      "accuracy": 1.0,
+      "stale_answers": 0,
+      "stale_rate": 0.0,
+      "wrong_other": 0,
+      "depends_correct": 3,
+      "depends_n": 3,
+      "latency_s_per_question": 0.708,
+      "cost_per_question": 0,
+      "graph_build_s": 44.74
+    },
+    "extraction": {
+      "deterministic_parser": {
+        "predicted_new_rate_relations": 178,
+        "gold_new_rate_relations": 178,
+        "correct": 178,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "selfgraph_regex_insert_text": {
+        "extracted_has_rate_relations": 0,
+        "gold_rate_relations": 345,
+        "recall": 0.0,
+        "note": "no-LLM regex extraction yields no HAS_RATE relations; passages are stored, rate facts come from the parser"
+      },
+      "ingestion": {
+        "notification_passages": 178,
+        "poisoned_passages_quarantined": 40,
+        "parsed_notification_passages": 178,
+        "extracted_has_rate_relations": 0,
+        "structured_rate_relations": 345
+      }
+    }
+  },
+  "caveats": [
+    "Supersede-Bench: single-author, not peer-reviewed, title/abstract only",
+    "GST gold questions are held out from the notification chain, not an official benchmark split",
+    "No LLM in any arm: cost per question 0, latency is local wall time",
+    "Graph backend is embedded Kuzu behind the SelfGraph API; HydraDB backend status in docs/backend-notes.md"
+  ]
+}
