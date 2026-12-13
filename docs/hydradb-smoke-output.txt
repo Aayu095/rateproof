@@ -1,0 +1,46 @@
+HydraDB backend proof — 13 Dec 2026 (IST)
+
+Binary provenance
+  Image:      ghcr.io/hydra-db/hydradb:0.5.0 (official hydra-db org)
+  Manifest:   sha256:9d946e9ff1cbd77bba85a1927a724afb7d4e52a605cd3dc23ac3b39e189a920d
+              (linux/amd64; all 5 layer digests verified on download)
+  Binary:     /usr/local/bin/graph-node from the image, run directly
+              (this machine has no Docker; layers were extracted and
+              the binary started with LD_LIBRARY_PATH pointing at the
+              image's own libraries, incl. libgraphblas.so.7)
+  Build info: graph-node v0.5.0, commit 58390740c6d7f0b2f572b5c0c0170ef59da4a3c5,
+              built 2026-11-20, rustc 1.99.0
+
+Node start (loopback, local storage)
+  CLOUD_PROVIDER=local LOCAL_PATH=<data dir> GRAPH_ALLOW_PLAINTEXT=true \
+  GRAPH_BOLT_ADDR=127.0.0.1:7687 GRAPH_HTTP_ADDR=127.0.0.1:9090 \
+  GRAPH_ADMIN_ADDR=127.0.0.1:9091 GRAPH_AUTH_TOKEN_FILE=<token file> \
+  GRAPH_USAGE_REPORT_ENABLED=false graph-node
+  Log: "graph node listeners started" bolt 127.0.0.1:7687,
+       http 127.0.0.1:9090, admin 127.0.0.1:9091;
+       "object store passed the create-only probe: writers allowed"
+
+Supersede smoke test (src/hydradb_smoke_test.py, SelfGraph HydraDBStore)
+  == supersede smoke test on HydraDB (bolt://127.0.0.1:7687, namespace smoke-20261213182307) ==
+  PASS  as_of 2025-09-10 (pre-change invoice): got rate:18, expected rate:18
+  PASS  as_of 2025-10-01 (post-change invoice): got rate:5, expected rate:5
+  PASS  current: got rate:5, expected rate:5
+  HYDRADB SMOKE TEST: PASS
+
+Full GST graph on HydraDB (RATEPROOF_STORE=hydradb, fresh namespace
+rateproof-hydra-20261213181742; LLM extraction responses from the
+committed cache, 0 new LLM calls)
+  build_s: 28.4  stats: notification_passages 178,
+  poisoned_passages_quarantined 40,
+  llm_extracted_has_rate_old_phase 176,
+  llm_extracted_has_rate_new_phase 176, llm_calls_cached 180
+  [gst-hydradb] graph retrieval: 133/140 = 95.0%, stale 0, wrong 7,
+  depends 3/3, latency 1.857s/q
+  Identical to the embedded-store result (133/140, stale 0, depends
+  3/3); the 7 misses are the same unanswered items. Retrieval latency
+  is higher on the local node (1.86s/q vs ~0.7s/q embedded).
+  Demo audit lines flag correctly through the HydraDB-backed graph,
+  e.g. Cheese listed 12% -> correct 5%, Notification 9/2025-Central
+  Tax (Rate), superseded 12% retired 2025-09-22; pre-change Cheese
+  invoice (2025-09-10) correctly stays 12% under Notification
+  01/2017-Central Tax (Rate).

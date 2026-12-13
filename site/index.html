@@ -264,11 +264,10 @@ footer .logo{color:var(--paper);margin-bottom:16px}
       (<em>max_count: 1</em>) with <em>contradiction = supersede</em> — so a new notification
       retires the old rate instead of sitting beside it. Retired facts keep their history.</p></div>
     <div class="step hero-step"><span class="tag">HYDRADB</span><div class="n">STEP 3</div>
-      <h3>The graph lives in HydraDB (target backend)</h3>
-      <p>Items, rates, notifications and supersession edges are stored and traversed in the
-      graph store — HydraDB is the target backend; the identical SelfGraph code runs against an
-      embedded store in this repo's evaluation (one constructor argument, documented in backend
-      notes). Date-correct answers are an <em>as_of</em> read of the graph — what was true
+      <h3>The graph lives in HydraDB</h3>
+      <p>Items, rates, notifications and supersession edges are stored and traversed in
+      HydraDB — the open-source graph-node running locally, connected through SelfGraph's
+      HydraDB store. Date-correct answers are an <em>as_of</em> read of the graph — what was true
       on the invoice date — not a similarity search.</p></div>
     <div class="step"><div class="n">STEP 4</div><h3>Audit &amp; answer, with the path</h3>
       <p>CSV lines are checked against the graph; every flag and every answer shows its
@@ -278,10 +277,10 @@ footer .logo{color:var(--paper);margin-bottom:16px}
   <p class="hero-test">Remove SelfGraph and text never becomes a graph. Remove HydraDB and the
   graph has nowhere to live. Remove either, and <em>the product dies</em> — that is the test
   we built to.</p>
-  <p class="note">Honest backend note: the evaluation in this repo runs the identical SelfGraph
-  code against an embedded store for local reproducibility; the store is one constructor argument
-  and HydraDB is the target backend. This is documented in the repo's backend notes, not hidden —
-  the numbers above are graph numbers, and they do not change with the store.</p>
+  <p class="note">Backend, stated plainly: the graph runs on a local open-source HydraDB node
+  (official image, graph-node v0.5.0) through SelfGraph's HydraDB store — smoke test and full
+  GST graph verified there, same numbers as the embedded store used for server-free eval reruns
+  (one constructor argument). Proof and exact commands are in the repo's backend notes.</p>
 </div></section>
 
 <section id="gtm"><div class="wrap">

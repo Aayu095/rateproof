@@ -16,8 +16,9 @@ notification text (dated passages, source ids)
   -> SelfGraph insert.text with LLM extraction (gemini-2.5-flash, temp 0)
      strict schema: Item -HAS_RATE(max_count=1)-> Rate,
      contradiction="supersede", ingested in effective-date order
-  -> versioned knowledge graph (HydraDB target store; embedded Kuzu interim
-     behind the same SelfGraph API - see docs/backend-notes.md)
+  -> versioned knowledge graph in HydraDB (open-source graph-node run
+     locally; embedded Kuzu behind the same SelfGraph API for
+     server-free eval reruns - see docs/backend-notes.md)
   -> CSV audit + date-correct answers via retrieve(as_of=invoice_date),
      showing graph path, source notification and source passage
   -> same LLM answers from graph context (product path and eval arm)

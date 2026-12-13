@@ -6,8 +6,9 @@ System shape (sponsor tech is the load-bearing part):
       -> SelfGraph insert.text with an LLM extractor (Gemini, temp 0)
          under a strict schema: Item -HAS_RATE(max_count=1)-> Rate,
          contradiction="supersede"
-      -> versioned knowledge graph (HydraDB target store; embedded Kuzu
-         interim behind the same SelfGraph API, see docs/backend-notes.md)
+      -> versioned knowledge graph in HydraDB (local open-source node;
+         embedded Kuzu behind the same SelfGraph API for server-free
+         eval reruns, see docs/backend-notes.md)
       -> audit / answer via retrieve(as_of=invoice_date), showing the
          graph path and the source notification passage
 
@@ -32,8 +33,9 @@ Document preparation, stated plainly:
   only as an extraction audit: eval compares LLM-extracted relations
   and parser output against the gold rate table.
 
-Backend: embedded Kuzu today behind the same SelfGraph API; the store is
-one constructor argument (see docs/backend-notes.md for HydraDB status).
+Backend: HydraDB (local open-source graph-node) via RATEPROOF_STORE=hydradb,
+or embedded Kuzu for server-free reruns; the store is one constructor
+argument (see docs/backend-notes.md).
 """
 
 from __future__ import annotations
@@ -41,6 +43,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import re
 import contextlib
 import difflib
@@ -48,7 +51,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from selfgraph import KuzuStore, SyncSelfGraph
+from selfgraph import HydraDBStore, KuzuStore, SyncSelfGraph
 
 from llm_client import GeminiClient
 
@@ -821,7 +824,30 @@ class RateProof:
 
 
 
-def build_graph(root: Path = ROOT, llm: GeminiClient | None = None) -> RateProof:
+def make_store():
+    """Graph store from the environment.
+
+    RATEPROOF_STORE=hydradb connects SelfGraph to a HydraDB node
+    (HYDRADB_URI, default bolt://127.0.0.1:7687; auth token from
+    SELFGRAPH_AUTH or the file named by GRAPH_AUTH_TOKEN_FILE).
+    Anything else uses embedded Kuzu, so a clean checkout still runs
+    `make eval` with no server. Schema, ingestion and retrieval code
+    are identical either way; only this constructor argument changes.
+    """
+    if os.environ.get("RATEPROOF_STORE", "").lower() == "hydradb":
+        token = os.environ.get("SELFGRAPH_AUTH", "")
+        token_file = os.environ.get("GRAPH_AUTH_TOKEN_FILE", "")
+        if not token and token_file:
+            token = Path(token_file).read_text().strip()
+        return HydraDBStore(
+            os.environ.get("HYDRADB_URI", "bolt://127.0.0.1:7687"),
+            auth=token or None,
+        )
+    return KuzuStore(":memory:")
+
+
+def build_graph(root: Path = ROOT, llm: GeminiClient | None = None,
+                store=None, namespace: str | None = None) -> RateProof:
     """Build the rate graph by LLM extraction over notification text."""
     slice_rows = list(csv.DictReader((root / "data/gst_slice.csv").open()))
     notif_docs = [json.loads(l) for l in
@@ -835,7 +861,8 @@ def build_graph(root: Path = ROOT, llm: GeminiClient | None = None) -> RateProof
 
     llm = llm or GeminiClient()
     graph = SyncSelfGraph(
-        store=KuzuStore(":memory:"),
+        store=store if store is not None else make_store(),
+        namespace=namespace or os.environ.get("RATEPROOF_NAMESPACE", "rateproof"),
         schema=SCHEMA,
         schema_mode="strict",
         contradiction="supersede",

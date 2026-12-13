@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data smoke eval audit demo matching
+.PHONY: setup data smoke hydra-smoke eval audit demo matching
 setup:
 	python3 -m venv .venv
 	.venv/bin/pip install -r requirements.txt -r eval/requirements-eval.txt
@@ -10,6 +10,9 @@ data:
 
 smoke:
 	$(PY) src/smoke_test.py
+
+hydra-smoke:
+	$(PY) src/hydradb_smoke_test.py
 
 eval:
 	$(PY) eval/run_eval.py

@@ -396,8 +396,10 @@ def main() -> int:
         "GST gold questions held out from the notification chain, not an "
         "official benchmark split; extraction measured on prepared "
         "notification passages, not raw CBIC PDFs",
-        "Graph backend is embedded Kuzu behind the SelfGraph API; "
-        "HydraDB backend status in docs/backend-notes.md",
+        "Eval reruns use embedded Kuzu behind the SelfGraph API so no "
+        "server is needed; the identical code runs on a local HydraDB "
+        "node (RATEPROOF_STORE=hydradb) with identical GST numbers — "
+        "see docs/backend-notes.md",
     ]
     out = ROOT / "eval/results-llm.json"
     out.write_text(json.dumps(results, indent=2) + "\n")
