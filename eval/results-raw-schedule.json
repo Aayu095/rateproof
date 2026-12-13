@@ -1,0 +1,71 @@
+{
+  "items": 21,
+  "per_phase": {
+    "old": {
+      "predicted": 16,
+      "gold": 21,
+      "correct": 16,
+      "precision": 1.0,
+      "recall": 0.7619,
+      "misses": [
+        {
+          "item": "Washing machines",
+          "got": null,
+          "gold": "18"
+        },
+        {
+          "item": "Tea",
+          "got": null,
+          "gold": "5"
+        },
+        {
+          "item": "Apparel and clothing accessories, knitted or crocheted",
+          "got": null,
+          "gold": "depends: 5% up to Rs 1,000/piece, 12% above"
+        },
+        {
+          "item": "Apparel and clothing accessories, not knitted or crocheted",
+          "got": null,
+          "gold": "depends: 5% up to Rs 1,000/piece, 12% above"
+        },
+        {
+          "item": "Other made-up textile articles and sets",
+          "got": null,
+          "gold": "depends: 5% up to Rs 1,000/piece, 12% above"
+        }
+      ]
+    },
+    "new": {
+      "predicted": 17,
+      "gold": 21,
+      "correct": 17,
+      "precision": 1.0,
+      "recall": 0.8095,
+      "misses": [
+        {
+          "item": "Washing machines",
+          "got": null,
+          "gold": "18"
+        },
+        {
+          "item": "Tea",
+          "got": null,
+          "gold": "5"
+        },
+        {
+          "item": "Apparel and clothing accessories, knitted or crocheted",
+          "got": null,
+          "gold": "depends: 5% up to Rs 2,500/piece, 18% above"
+        },
+        {
+          "item": "Apparel and clothing accessories, not knitted or crocheted",
+          "got": null,
+          "gold": "depends: 5% up to Rs 2,500/piece, 18% above"
+        }
+      ]
+    }
+  },
+  "caveat": "rows rendered from verified slice rates in raw schedule format (CGST half-rate column), not OCR of the CBIC PDF; prepared-passage extraction is reported in results-llm.json",
+  "llm_calls_made": 2,
+  "llm_calls_cached": 22
+}

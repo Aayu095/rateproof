@@ -1,0 +1,18 @@
+Live amendment demo on HydraDB backend — 14 Dec 2026 (IST)
+RATEPROOF_STORE=hydradb .venv/bin/python src/demo_amendment.py
+(hypothetical demo amendment, labelled as such in the passage)
+
+== before amendment ==
+invoice 2027-05-01: Cheese -> 5% (Notification 9/2025-Central Tax (Rate), effective 2025-09-22)
+invoice 2025-09-10: Cheese -> 12% (Notification 01/2017-Central Tax (Rate), effective 2017-07-01)
+
+== ingesting amendment passage (insert.text, LLM extraction) ==
+Notification No. 3/2027-Central Tax (Rate) dated 20 March 2027, effective 1 April 2027: 0406 Cheese attracts 18% total GST from 1 April 2027. Before 1 April 2027 it attracted 5% total GST under Notification No. 9/2025-Central Tax (Rate). [Demo amendment passage - hypothetical, for demonstration only.]
+extracted: ['item:0406-cheese -HAS_RATE-> rate:gst-18']
+
+== after amendment ==
+invoice 2027-05-01: Cheese -> 18% (Notification 3/2027-Central Tax (Rate) [demo], effective 2027-04-01)
+invoice 2026-06-01: Cheese -> 5% (Notification 9/2025-Central Tax (Rate), effective 2025-09-22)
+invoice 2025-09-10: Cheese -> 12% (Notification 01/2017-Central Tax (Rate), effective 2017-07-01)
+
+The retired rate still answers for old invoices; it never answers for new ones.
