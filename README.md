@@ -44,12 +44,50 @@ shows its path and its source notification.
 > the full HSN schedule. RateProof is an audit aid, not tax advice — verify
 > against the current notification and your CA before changing billing.
 
+## Results (rerun with `make eval`)
+
+Headline: **plain hybrid RAG puts the retired version first in 69.2% of
+1,511 benchmark queries; the supersede graph puts it first in 0%.**
+
+Supersede-Bench test split — title queries (n=1,511), stale-first /
+current-first:
+
+| Arm | Stale first | Current first | Latency/q | Cost/q |
+|---|---:|---:|---:|---:|
+| Hybrid RAG (BM25 + dense, RRF) | 69.2% (1,046) | 23.8% (359) | — | 0 |
+| BM25 RAG | 59.6% (901) | 26.6% (402) | 0.018s | 0 |
+| Blended relevance+recency (alpha=0.7, chosen on dev) | 33.6% (507) | 42.7% (645) | 0.019s | 0 |
+| Recency re-rank (newest first) | 1.7% (26) | 20.4% (308) | — | 0 |
+| **Supersede graph promotion** | **0.0% (0)** | **86.2% (1,302)** | 0.018s | 0 |
+
+Change-aware questions (n=49): BM25 stale-first 46.9% (23), blended
+16.3% (8), graph **0.0% (0)** with current-first 85.7% (42).
+
+GST gold questions (n=140 incl. 3 depends; baselines n=137 excl. depends):
+
+| Arm | Accuracy | Stale answers | Latency/q | Cost/q |
+|---|---:|---:|---:|---:|
+| Plain BM25 RAG | 51.1% (70/137) | 25.6% (35/137) | 0.001s | 0 |
+| Date-visible BM25 | 54.7% (75/137) | 42.3% (58/137) | 0.001s | 0 |
+| Blended relevance+recency | 51.1% (70/137) | 21.2% (29/137) | 0.001s | 0 |
+| **RateProof graph** | **100% (140/140)** | **0% (0/140)** | 0.71s | 0 |
+
+Extraction, honestly: the deterministic notification parser scores
+precision/recall 1.0 on the prepared passages (not raw CBIC PDFs);
+SelfGraph's no-LLM regex `insert.text` extracts 0 HAS_RATE relations
+(recall 0/345) — passages are stored with source ids, rate facts come
+from the parser, and non-notification passages are quarantined so they
+can never set a rate. No LLM in any arm, so cost per question is 0;
+latency is local wall time. Graph build: ~45s (GST) / ~19s (lineage).
+
 ## Run
 
 ```bash
 make setup   # create venv, install pinned deps
 make smoke   # supersede smoke test: old rate before, new rate after
-make eval    # rerun baseline + graph numbers
+make eval    # rerun baseline + blended + graph numbers
+make audit   # CSV audit demo (data/demo_item_master.csv, demo data)
+make demo    # live amendment ingest demo (hypothetical amendment)
 ```
 
 ## Layout

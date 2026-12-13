@@ -67,3 +67,9 @@ an empty abstract (title only), mean abstract length ~62 words.
   shipped `masking.py` produces leakage-free views for lineage inference;
   our retrieval baseline indexes title+abstract as-is (that is what plain
   RAG over this corpus would see) and does not use the lineage fields.
+
+## Demo item master — `demo_item_master.csv`
+
+Demo data only: 10 lines with 5 planted stale-rate mismatches, 1 depends
+case, and correct lines including a pre-change invoice at the old rate.
+Used by `make audit`. Not a real business's price list.
