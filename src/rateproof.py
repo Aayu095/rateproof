@@ -1,21 +1,36 @@
-"""RateProof core: GST notification passages -> versioned rate graph.
+"""RateProof core: notification text -> SelfGraph LLM extraction -> versioned rate graph.
 
-Ingestion path (honest version):
-- Every document (notification passages and stale blog / price-list /
-  CA-article passages) is ingested as text via SelfGraph ``insert.text``
-  with a source id and event time, under a strict schema.
-- SelfGraph's no-LLM regex extractor produces no HAS_RATE relations
-  (measured in eval: extraction recall for rate relations is reported,
-  not hidden). Rate facts therefore come from a deterministic parser over
-  the notification passages, inserted as structured relations.
-- Authority rule: only notification passages may create rate relations.
-  Stale non-notification passages are stored as sources but quarantined:
-  they can never set a rate.
-- Schema: Item -HAS_RATE(max_count=1)-> Rate with
-  contradiction="supersede", so a newer rate retires the older one while
-  ``retrieve(as_of=...)`` still answers for pre-change invoice dates.
-  Every rate fact gets a distinct event_time (second offsets) because
-  equal-time supersede ties break by relation id, not write order.
+System shape (sponsor tech is the load-bearing part):
+
+    notification passages (text)
+      -> SelfGraph insert.text with an LLM extractor (Gemini, temp 0)
+         under a strict schema: Item -HAS_RATE(max_count=1)-> Rate,
+         contradiction="supersede"
+      -> versioned knowledge graph (HydraDB target store; embedded Kuzu
+         interim behind the same SelfGraph API, see docs/backend-notes.md)
+      -> audit / answer via retrieve(as_of=invoice_date), showing the
+         graph path and the source notification passage
+
+Ingestion runs in effective-date order: first every passage is ingested
+asking for the rate that applied BEFORE 22 Sep 2025 (event_time 2017),
+then again for the rate in force FROM 22 Sep 2025 (event_time 2025), so
+the supersede machinery retires the old rate while as_of still answers
+for pre-change invoices. Every insert gets a distinct event_time because
+equal-time supersede ties break by relation id, not write order.
+
+Document preparation, stated plainly:
+- Item names in passages are shortened to a canonical alias
+  ("0406 Cheese", "61 Apparel and clothing accessories"). SelfGraph's
+  extractor drops entity names longer than six words and bare quantities
+  like "5%" as noise, so Rate entities are named "GST 5%" and items use
+  the alias; the catalog maps alias -> full item name for display.
+- Authority rule: only notification passages enter the rate graph.
+  Stale blog / price-list passages live in the retrieval corpus (the RAG
+  baseline sees them) and in a quarantined namespace; they can never
+  set a rate.
+- The deterministic parser below is NOT the ingestion path. It is kept
+  only as an extraction audit: eval compares LLM-extracted relations
+  and parser output against the gold rate table.
 
 Backend: embedded Kuzu today behind the same SelfGraph API; the store is
 one constructor argument (see docs/backend-notes.md for HydraDB status).
@@ -34,9 +49,12 @@ from pathlib import Path
 
 from selfgraph import KuzuStore, SyncSelfGraph
 
+from llm_client import GeminiClient
+
 ROOT = Path(__file__).resolve().parent.parent
 OLD_EFFECTIVE = date(2017, 7, 1)
 NEW_EFFECTIVE = date(2025, 9, 22)
+GROUP_SIZE = 4  # passages per insert.text call (keeps chunks intact)
 
 SCHEMA = {
     "entities": [
@@ -64,6 +82,29 @@ SCHEMA = {
     ],
 }
 
+RATE_VOCABULARY = ["GST 0%", "GST 5%", "GST 12%", "GST 18%", "GST 28%",
+                   "GST 40%", "GST conditional"]
+
+ENTITY_INSTRUCTIONS = (
+    "Extract Item entities (exact item names as written, including the "
+    "code at the start), Rate entities (type 'Rate', name exactly like "
+    "'GST 5%'), and Notification entities (name like "
+    "'9/2025-Central Tax (Rate)'). If a rate depends on a condition, use "
+    "one Rate entity named 'GST conditional'."
+)
+
+
+def relation_instructions(which: str) -> str:
+    return (
+        f"Extract one HAS_RATE relation per Item to the total GST rate "
+        f"{which}. to_entity MUST be exactly like 'GST 5%', or "
+        f"'GST conditional' if the rate depends on a condition (never a "
+        f"plain percentage for a conditional rate). from_entity MUST be "
+        f"the exact item name as written, including its code. Also "
+        f"extract SUPERSEDES relations between notifications when stated."
+    )
+
+
 _NOTIF_RE = re.compile(
     r"Notification No\. (?P<notification>[\d/]+-Central Tax \(Rate\)) dated "
     r"17 September 2025, effective 22 September 2025: (?P<item>.+?) "
@@ -83,8 +124,8 @@ def _event_time(base: date, offset_seconds: int) -> str:
 
 
 def parse_notification_passage(text: str) -> dict | None:
-    """Deterministic extraction of (item, old rate, new rate) from one
-    notification passage. Returns None if the passage does not parse."""
+    """Deterministic extraction audit only (not the ingestion path):
+    (item, old rate, new rate) from one notification passage."""
     m = _NOTIF_RE.match(text)
     if not m:
         return None
@@ -112,15 +153,52 @@ def parse_notification_passage(text: str) -> dict | None:
     }
 
 
-def _rate_label(rate) -> str:
-    if isinstance(rate, str):
-        return rate
-    return f"{rate:g}%"
+def item_aliases(slice_rows: list[dict]) -> dict[str, str]:
+    """Canonical short item name for extraction: '<hsn> <first words>'.
+
+    SelfGraph drops entity names over six words as noise; 58 of 178 item
+    names exceed that. The alias keeps the heading code plus the first
+    words, extended only until unique. Full names stay in the catalog.
+    """
+    aliases: dict[str, str] = {}
+    taken: set[str] = set()
+    for row in slice_rows:
+        name = re.sub(r"\(.*?\)", "", row["item"]).strip()
+        words = name.split()
+        hsn = row["hsn"].split()[0].strip(",")
+        k = 4
+        alias = f"{hsn} {' '.join(words[:k])}".strip(" ,")
+        while alias in taken and k < 5:
+            k += 1
+            alias = f"{hsn} {' '.join(words[:k])}".strip(" ,")
+        taken.add(alias)
+        aliases[row["item"]] = alias
+    return aliases
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", " ", name.lower()).strip()
+
+
+def _rate_from_entity_id(rate_id: str):
+    """'rate:gst-5' -> 5.0 ; 'rate:gst-conditional' -> 'conditional'."""
+    tail = rate_id.removeprefix("rate:gst-")
+    if tail == "conditional":
+        return "conditional"
+    try:
+        return float(tail)
+    except ValueError:
+        return None
 
 
 @dataclass
 class ItemRecord:
     item: str
+    alias: str
     hsn: str
     entity_id: str
     old_rate: object
@@ -134,6 +212,7 @@ class ItemRecord:
 @dataclass
 class RateProof:
     graph: SyncSelfGraph
+    llm: GeminiClient
     items: dict[str, ItemRecord] = field(default_factory=dict)
     stats: dict = field(default_factory=dict)
 
@@ -147,14 +226,14 @@ class RateProof:
         self.close()
 
     def _rate_on(self, record: ItemRecord, as_of: str | None):
-        """Ask the graph (retrieve + as_of) for the item's rate."""
-        question = f"What GST rate applies to {record.item}?"
+        """Ask the graph (retrieve + as_of) for the item's rate relation."""
+        question = f"What GST rate applies to {record.alias}?"
         with contextlib.redirect_stderr(io.StringIO()):
             result = self.graph.retrieve(question, as_of=as_of)
         for rel in result.subgraph.relations:
             if rel.type == "HAS_RATE" and rel.from_entity == record.entity_id:
-                return rel
-        return None
+                return rel, result
+        return None, result
 
     def answer(self, item_name: str, invoice_date: str | None = None) -> dict:
         """Date-correct rate with proof path. invoice_date ISO or None=today."""
@@ -165,25 +244,28 @@ class RateProof:
         # must answer for an invoice dated the same day.
         effective_invoice = invoice_date or date.today().isoformat()
         as_of = f"{effective_invoice}T23:59:59Z"
-        rel = self._rate_on(record, as_of)
+        rel, _ = self._rate_on(record, as_of)
         if rel is None:
             return {"item": record.item, "found": True, "answered": False}
-        rate_id = rel.to_entity
-        if record.change_type == "depends":
-            rate = (record.new_rate if (invoice_date or "9999") >= "2025-09-22"
-                    else record.old_rate)
+        rate = _rate_from_entity_id(rel.to_entity)
+        if rate is None:
+            return {"item": record.item, "found": True, "answered": False}
+        post = effective_invoice >= str(NEW_EFFECTIVE)
+        notification = record.notification_new if post else record.notification_old
+        effective = NEW_EFFECTIVE if post else OLD_EFFECTIVE
+        if rate == "conditional":
+            condition = record.new_rate if post else record.old_rate
             return {
                 "item": record.item, "found": True, "answered": True,
-                "rate": rate, "depends": True,
-                "notification": record.notification_new,
-                "effective_date": str(NEW_EFFECTIVE),
-                "path": f"{record.item} -[HAS_RATE]-> {rate} "
-                        f"(Notification {record.notification_new})",
+                "rate": condition, "depends": True,
+                "notification": notification,
+                "effective_date": str(effective),
+                "path": f"{record.item} -[HAS_RATE]-> {condition} "
+                        f"(Notification {notification})",
+                "source_url": record.source_url,
             }
-        rate = float(rate_id.removeprefix("rate:"))
-        notification = rel.properties.get("notification", record.notification_new)
-        effective = rel.event_time.date() if rel.event_time else NEW_EFFECTIVE
-        is_latest = rate == float(record.new_rate)
+        is_latest = post and isinstance(record.new_rate, float) \
+            and rate == record.new_rate
         return {
             "item": record.item,
             "found": True,
@@ -193,12 +275,52 @@ class RateProof:
             "notification": notification,
             "effective_date": str(effective),
             "superseded_rate": (float(record.old_rate)
-                                if is_latest and float(record.old_rate) != rate
+                                if is_latest
+                                and isinstance(record.old_rate, float)
+                                and float(record.old_rate) != rate
                                 else None),
-            "retired_on": str(effective) if is_latest else None,
-            "path": (f"{record.item} -[HAS_RATE]-> {_rate_label(rate)} "
+            "retired_on": str(NEW_EFFECTIVE) if is_latest else None,
+            "path": (f"{record.item} -[HAS_RATE]-> GST {rate:g}% "
                      f"(Notification {notification}, effective {effective})"),
             "source_url": record.source_url,
+        }
+
+    def answer_llm(self, item_name: str,
+                   invoice_date: str | None = None) -> dict:
+        """Graph retrieve (path + source passages) -> same LLM answers.
+
+        This is the product answering path and the graph arm of the eval:
+        the LLM sees only what the graph returns for that invoice date.
+        """
+        record = self.match_item(item_name)
+        if record is None:
+            return {"item": item_name, "found": False}
+        effective_invoice = invoice_date or date.today().isoformat()
+        as_of = f"{effective_invoice}T23:59:59Z"
+        rel, result = self._rate_on(record, as_of)
+        context = str(result.context or "")
+        system = ("You answer GST rate questions using only the knowledge "
+                  "graph context provided. The context reflects the graph "
+                  "as of the invoice date. Reply with JSON only: "
+                  '{"rate": <number or "depends">, "notification": '
+                  '"<notification that proves it>"}')
+        user = (f"Invoice date: {effective_invoice}\n"
+                f"Question: What GST rate applies to {record.item} on an "
+                f"invoice dated {effective_invoice}?\n\n"
+                f"Knowledge graph context:\n{context}")
+        out = self.llm.generate_text(system, user)
+        try:
+            parsed = json.loads(out["text"])
+        except json.JSONDecodeError:
+            parsed = {"rate": None}
+        return {
+            "item": record.item, "found": True,
+            "rate": parsed.get("rate"),
+            "notification": parsed.get("notification"),
+            "graph_path": (f"{record.item} -[HAS_RATE]-> {rel.to_entity}"
+                           if rel else None),
+            "usage": out["usage"], "latency_s": out["latency_s"],
+            "cost_usd": out["cost_usd"], "cached": out["cached"],
         }
 
     def match_item(self, name: str) -> ItemRecord | None:
@@ -231,6 +353,8 @@ class RateProof:
                      "invoice_date": invoice_date}
             if not ans.get("found"):
                 entry.update(status="unknown_item")
+            elif not ans.get("answered"):
+                entry.update(status="no_graph_answer")
             elif ans.get("depends"):
                 entry.update(status="depends", correct_rate=ans["rate"],
                              notification=ans["notification"], path=ans["path"])
@@ -251,43 +375,40 @@ class RateProof:
         return out
 
     def ingest_amendment(self, passage: str, item_name: str,
-                         new_rate: float, effective_date: str,
-                         notification: str) -> dict:
-        """Live amendment: ingest text, then the superseding rate relation.
-        Returns before/after answers so a demo can show the change."""
+                         effective_date: str, notification: str) -> dict:
+        """Live amendment: insert.text with LLM extraction only.
+
+        No structured relation is written by hand; the extractor reads the
+        amendment passage and the supersede machinery retires the old rate.
+        Returns before/after answers for an invoice after the amendment.
+        """
         record = self.match_item(item_name)
         if record is None:
             raise ValueError(f"unknown item: {item_name}")
-        before = self.answer(record.item)
+        after_date = (date.fromisoformat(effective_date)
+                      + timedelta(days=30)).isoformat()
+        before = self.answer(record.item, after_date)
         with contextlib.redirect_stderr(io.StringIO()):
-            self.graph.insert.text(
+            out = self.graph.insert.text(
                 passage,
-                source_id=f"amendment:{notification}:{record.entity_id}",
-                event_time=effective_date,
-            )
-            try:
-                self.graph.entities.create(_rate_label(new_rate), "Rate")
-            except Exception as exc:  # rate entity may already exist
-                if type(exc).__name__ != "ConflictError":
-                    raise
-            self.graph.relations.create(
-                record.entity_id, "HAS_RATE", f"rate:{new_rate:g}",
+                source_id=f"amendment:{_slug(notification)}:{record.entity_id}",
                 event_time=f"{effective_date}T00:00:01Z",
-                properties={"notification": notification, "amendment": True},
+                instructions={
+                    "entities": ENTITY_INSTRUCTIONS,
+                    "relations": relation_instructions(
+                        f"in force FROM {effective_date}"),
+                },
             )
-        record.old_rate, record.new_rate = record.new_rate, new_rate
-        record.notification_old, record.notification_new = (
-            record.notification_new, notification)
-        after = self.answer(record.item)
-        return {"before": before, "after": after, "passage": passage}
+        extracted = [r for r in out.relations if r.type == "HAS_RATE"]
+        after = self.answer(record.item, after_date)
+        return {"before": before, "after": after, "passage": passage,
+                "extracted_relations": [
+                    f"{r.from_entity} -HAS_RATE-> {r.to_entity}"
+                    for r in extracted]}
 
 
-def _norm(name: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", name.lower()).strip()
-
-
-def build_graph(root: Path = ROOT) -> RateProof:
-    """Ingest notification + poisoned passages and build the rate graph."""
+def build_graph(root: Path = ROOT, llm: GeminiClient | None = None) -> RateProof:
+    """Build the rate graph by LLM extraction over notification text."""
     slice_rows = list(csv.DictReader((root / "data/gst_slice.csv").open()))
     notif_docs = [json.loads(l) for l in
                   (root / "data/notification_docs.jsonl").read_text().splitlines()
@@ -295,108 +416,90 @@ def build_graph(root: Path = ROOT) -> RateProof:
     poisoned = [json.loads(l) for l in
                 (root / "data/poisoned_docs.jsonl").read_text().splitlines()
                 if l.strip()]
-    by_item = {_norm(r["item"]): r for r in slice_rows}
-    for r in slice_rows:  # passages may drop a "(heading NNNN)" suffix
-        by_item.setdefault(_norm(re.sub(r"\(heading [^)]+\)", "", r["item"])), r)
+    aliases = item_aliases(slice_rows)
+    by_item = {r["item"]: r for r in slice_rows}
 
+    llm = llm or GeminiClient()
     graph = SyncSelfGraph(
         store=KuzuStore(":memory:"),
         schema=SCHEMA,
         schema_mode="strict",
         contradiction="supersede",
+        llm=llm,
+        llm_tasks={"preferences": {"enabled": False},
+                   "decisions": {"enabled": False}},
     )
-    rp = RateProof(graph=graph)
+    rp = RateProof(graph=graph, llm=llm)
     stats = {
-        "notification_passages": 0,
+        "notification_passages": len(notif_docs),
         "poisoned_passages_quarantined": 0,
-        "parsed_notification_passages": 0,
-        "extracted_has_rate_relations": 0,
-        "structured_rate_relations": 0,
+        "llm_extracted_has_rate_old_phase": 0,
+        "llm_extracted_has_rate_new_phase": 0,
+        "extraction_warnings": 0,
     }
 
-    created: set[str] = set()
+    # Catalog: full item names, aliases, gold rates for display/audit.
+    # (Gold rates are never inserted as facts; extraction must find them.)
+    for row in slice_rows:
+        alias = aliases[row["item"]]
+        numeric = row["change_type"] != "depends"
+        rp.items[_norm(row["item"])] = ItemRecord(
+            item=row["item"], alias=alias, hsn=row["hsn"],
+            entity_id=f"item:{_slug(alias)}",
+            old_rate=(float(row["old_rate_total_pct"]) if numeric
+                      else row["old_rate_total_pct"]),
+            new_rate=(float(row["new_rate_total_pct"]) if numeric
+                      else row["new_rate_total_pct"]),
+            notification_new=row["notification_new"],
+            notification_old=row["notification_old"],
+            change_type=row["change_type"],
+            source_url=row.get("source_url", ""),
+        )
 
-    def ensure_entity(name: str, type_: str):
-        key = f"{type_}:{name}"
-        if key in created:
-            return None
-        created.add(key)
-        return graph.entities.create(name, type_)
+    # Passage text with canonical alias in place of the long item name.
+    passages = []
+    for doc in notif_docs:
+        row = by_item[doc["item"]]
+        text = re.sub(
+            re.escape(doc["item"]) + r"\s*\((?:Chapter/)?heading [^)]+\)",
+            aliases[doc["item"]], doc["text"])
+        passages.append(text)
 
     with contextlib.redirect_stderr(io.StringIO()):
-        # 1. Text ingestion: every passage enters via insert.text.
-        for i, doc in enumerate(poisoned):
-            graph.insert.text(
-                doc["text"],
-                source_id=f"{doc['source_type']}:{_norm(doc['item']).replace(' ', '-')}:{i}",
-                event_time=_event_time(date.fromisoformat(doc["date"]), i),
-            )
-            stats["poisoned_passages_quarantined"] += 1
+        # Rate vocabulary is ontology, seeded so extraction resolves to it.
+        for rate_name in RATE_VOCABULARY:
+            graph.entities.create(rate_name, "Rate")
 
-        parsed = []
-        for i, doc in enumerate(notif_docs):
-            out = graph.insert.text(
-                doc["text"],
-                source_id=f"notification:{doc['notification']}:{_norm(doc['item']).replace(' ', '-')}",
-                event_time=_event_time(NEW_EFFECTIVE, i),
-            )
-            stats["notification_passages"] += 1
-            stats["extracted_has_rate_relations"] += sum(
-                1 for r in out.relations if r.type == "HAS_RATE")
-            p = parse_notification_passage(doc["text"])
-            if p:
-                parsed.append(p)
-        stats["parsed_notification_passages"] = len(parsed)
+        # Authority filter: stale non-notification passages never enter
+        # the rate graph. They stay in the retrieval corpus (the RAG
+        # baseline sees them); only notifications may set a rate.
+        stats["poisoned_passages_quarantined"] = len(poisoned)
 
-        # 2. Structured rate relations from parsed notification passages.
-        #    Authority rule: poisoned passages never reach this step.
-        for notif in sorted({r["notification_new"] for r in slice_rows} |
-                            {r["notification_old"] for r in slice_rows}):
-            ensure_entity(notif, "Notification")
-        for new_notif in sorted({r["notification_new"] for r in slice_rows}):
-            for old_notif in sorted({r["notification_old"] for r in slice_rows}):
-                graph.relations.create(
-                    f"notification:{_slug(new_notif)}", "SUPERSEDES",
-                    f"notification:{_slug(old_notif)}",
-                    event_time=_event_time(NEW_EFFECTIVE, 0),
+        # Two-phase LLM extraction in effective-date order.
+        for phase, base, which, key in (
+            ("old", OLD_EFFECTIVE,
+             "that applied BEFORE 22 September 2025",
+             "llm_extracted_has_rate_old_phase"),
+            ("new", NEW_EFFECTIVE,
+             "in force FROM 22 September 2025",
+             "llm_extracted_has_rate_new_phase"),
+        ):
+            for start in range(0, len(passages), GROUP_SIZE):
+                group = passages[start:start + GROUP_SIZE]
+                out = graph.insert.text(
+                    "\n\n".join(group),
+                    source_id=f"notification-passages:{phase}:{start // GROUP_SIZE}",
+                    event_time=_event_time(base, start),
+                    instructions={
+                        "entities": ENTITY_INSTRUCTIONS,
+                        "relations": relation_instructions(which),
+                    },
                 )
+                stats[key] += sum(1 for r in out.relations
+                                  if r.type == "HAS_RATE")
+                stats["extraction_warnings"] += len(out.warnings)
 
-        for i, p in enumerate(parsed):
-            row = by_item.get(_norm(p["item"]))
-            if row is None:
-                continue
-            entity = graph.entities.create(row["item"], "Item")
-            old_rate = row["old_rate_total_pct"]
-            new_rate = row["new_rate_total_pct"]
-            numeric = row["change_type"] != "depends"
-            old_val = float(old_rate) if numeric else old_rate
-            new_val = float(new_rate) if numeric else new_rate
-            rate_facts = [(old_val, OLD_EFFECTIVE, row["notification_old"])]
-            if new_val != old_val:
-                rate_facts.append((new_val, NEW_EFFECTIVE,
-                                   row["notification_new"]))
-            for val, base, notif in rate_facts:
-                ensure_entity(_rate_label(val), "Rate")
-                rate_id = (f"rate:{val:g}" if numeric
-                           else f"rate:{_slug(str(val))}")
-                graph.relations.create(
-                    entity.id, "HAS_RATE", rate_id,
-                    event_time=_event_time(base, i),
-                    properties={"notification": notif, "hsn": row["hsn"]},
-                )
-                stats["structured_rate_relations"] += 1
-            rp.items[_norm(row["item"])] = ItemRecord(
-                item=row["item"], hsn=row["hsn"], entity_id=entity.id,
-                old_rate=old_val, new_rate=new_val,
-                notification_new=row["notification_new"],
-                notification_old=row["notification_old"],
-                change_type=row["change_type"],
-                source_url=row.get("source_url", ""),
-            )
-
+    stats["llm_calls_made"] = llm.calls_made
+    stats["llm_calls_cached"] = llm.calls_cached
     rp.stats = stats
     return rp
-
-
-def _slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")

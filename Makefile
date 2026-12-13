@@ -12,7 +12,7 @@ eval:
 	$(PY) eval/run_eval.py
 
 audit:
-	$(PY) src/audit_cli.py data/demo_item_master.csv
+	$(PY) src/audit_cli.py data/demo_item_master.csv --explain
 
 demo:
 	$(PY) src/demo_amendment.py

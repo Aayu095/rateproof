@@ -26,11 +26,21 @@ def main() -> int:
     ap.add_argument("--date", default=None,
                     help="default invoice date (YYYY-MM-DD) for rows without one")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--explain", action="store_true",
+                    help="for flagged lines, also ask the graph+LLM "
+                         "answering path (retrieve as_of + Gemini)")
     args = ap.parse_args()
 
     rows = list(csv.DictReader(Path(args.csv_path).open()))
     with build_graph() as rp:
         results = rp.audit(rows, default_date=args.date)
+        if args.explain:
+            for r in results:
+                if r["status"] in ("mismatch", "depends"):
+                    ans = rp.answer_llm(r["item"], r.get("invoice_date"))
+                    r["llm_answer"] = {"rate": ans["rate"],
+                                       "notification": ans["notification"],
+                                       "graph_path": ans["graph_path"]}
 
     if args.json:
         print(json.dumps(results, indent=2))
@@ -51,6 +61,9 @@ def main() -> int:
                   f"{r['listed_rate']:g}%, correct {r['correct_rate']:g}%"
                   f"{struck}")
             print(f"             proof: {r['path']}")
+            if r.get("llm_answer"):
+                print(f"             graph+LLM: rate {r['llm_answer']['rate']} "
+                      f"({r['llm_answer']['notification']})")
         elif r["status"] == "depends":
             print(f"  line {r['line']:>2}  DEPENDS   {r['item']}: {r['correct_rate']}")
             print(f"             proof: {r['path']}")
