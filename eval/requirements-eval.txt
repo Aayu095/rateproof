@@ -1,0 +1,8 @@
+# Supersede-Bench baseline (eval/baseline_supersede.py), python 3.12
+rank-bm25==0.2.2
+fastembed==0.9.1
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
+# dataset download only (not needed to rerun the baseline on shipped data)
+huggingface-hub==2.7.0

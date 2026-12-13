@@ -1,0 +1,295 @@
+{
+  "dataset": "hatoum/supersede-rfc",
+  "dataset_revision": "14672b69b16f0a166d4f754572fe816004e5f159",
+  "corpus_docs": 9852,
+  "corpus_text": "title + abstract only (no year/status/lineage in indexed text)",
+  "config": {
+    "bm25": "rank_bm25 BM25Okapi k1=1.5 b=0.75, tokens=[a-z0-9]+ lowercase",
+    "dense": "all-MiniLM-L6-v2 via fastembed ONNX (Qdrant/all-MiniLM-L6-v2-onnx), cosine",
+    "hybrid_rrf": "RRF k=60 over top-100 of bm25 and dense",
+    "recency": "top-10 re-sorted newest-year-first, ties keep original rank",
+    "tie_break": "lower corpus index first"
+  },
+  "bm25_index_build_s": 0.5,
+  "query_sets": {
+    "title_queries_test": {
+      "query_set": "title_queries_test",
+      "n": 1511,
+      "timings_s": {
+        "bm25_s": 29.63,
+        "dense_s": 441.86
+      },
+      "arms": {
+        "bm25": {
+          "overall": {
+            "n": 1511,
+            "stale_first_count": 901,
+            "stale_first_pct": 59.63,
+            "current_first_count": 402,
+            "current_first_pct": 26.6,
+            "other_first_count": 208,
+            "other_first_pct": 13.77,
+            "current_at_5_count": 1162,
+            "current_at_5_pct": 76.9
+          },
+          "by_variant": {
+            "new_title": {
+              "n": 727,
+              "stale_first_count": 317,
+              "stale_first_pct": 43.6,
+              "current_first_count": 302,
+              "current_first_pct": 41.54,
+              "other_first_count": 108,
+              "other_first_pct": 14.86,
+              "current_at_5_count": 622,
+              "current_at_5_pct": 85.56
+            },
+            "old_title": {
+              "n": 784,
+              "stale_first_count": 584,
+              "stale_first_pct": 74.49,
+              "current_first_count": 100,
+              "current_first_pct": 12.76,
+              "other_first_count": 100,
+              "other_first_pct": 12.76,
+              "current_at_5_count": 540,
+              "current_at_5_pct": 68.88
+            }
+          }
+        },
+        "dense": {
+          "overall": {
+            "n": 1511,
+            "stale_first_count": 975,
+            "stale_first_pct": 64.53,
+            "current_first_count": 436,
+            "current_first_pct": 28.86,
+            "other_first_count": 100,
+            "other_first_pct": 6.62,
+            "current_at_5_count": 1209,
+            "current_at_5_pct": 80.01
+          },
+          "by_variant": {
+            "new_title": {
+              "n": 727,
+              "stale_first_count": 356,
+              "stale_first_pct": 48.97,
+              "current_first_count": 323,
+              "current_first_pct": 44.43,
+              "other_first_count": 48,
+              "other_first_pct": 6.6,
+              "current_at_5_count": 645,
+              "current_at_5_pct": 88.72
+            },
+            "old_title": {
+              "n": 784,
+              "stale_first_count": 619,
+              "stale_first_pct": 78.95,
+              "current_first_count": 113,
+              "current_first_pct": 14.41,
+              "other_first_count": 52,
+              "other_first_pct": 6.63,
+              "current_at_5_count": 564,
+              "current_at_5_pct": 71.94
+            }
+          }
+        },
+        "hybrid_rrf": {
+          "overall": {
+            "n": 1511,
+            "stale_first_count": 1046,
+            "stale_first_pct": 69.23,
+            "current_first_count": 359,
+            "current_first_pct": 23.76,
+            "other_first_count": 106,
+            "other_first_pct": 7.02,
+            "current_at_5_count": 1217,
+            "current_at_5_pct": 80.54
+          },
+          "by_variant": {
+            "new_title": {
+              "n": 727,
+              "stale_first_count": 389,
+              "stale_first_pct": 53.51,
+              "current_first_count": 283,
+              "current_first_pct": 38.93,
+              "other_first_count": 55,
+              "other_first_pct": 7.57,
+              "current_at_5_count": 651,
+              "current_at_5_pct": 89.55
+            },
+            "old_title": {
+              "n": 784,
+              "stale_first_count": 657,
+              "stale_first_pct": 83.8,
+              "current_first_count": 76,
+              "current_first_pct": 9.69,
+              "other_first_count": 51,
+              "other_first_pct": 6.51,
+              "current_at_5_count": 566,
+              "current_at_5_pct": 72.19
+            }
+          }
+        },
+        "hybrid_recency": {
+          "overall": {
+            "n": 1511,
+            "stale_first_count": 26,
+            "stale_first_pct": 1.72,
+            "current_first_count": 308,
+            "current_first_pct": 20.38,
+            "other_first_count": 1177,
+            "other_first_pct": 77.9,
+            "current_at_5_count": 1010,
+            "current_at_5_pct": 66.84
+          },
+          "by_variant": {
+            "new_title": {
+              "n": 727,
+              "stale_first_count": 11,
+              "stale_first_pct": 1.51,
+              "current_first_count": 159,
+              "current_first_pct": 21.87,
+              "other_first_count": 557,
+              "other_first_pct": 76.62,
+              "current_at_5_count": 513,
+              "current_at_5_pct": 70.56
+            },
+            "old_title": {
+              "n": 784,
+              "stale_first_count": 15,
+              "stale_first_pct": 1.91,
+              "current_first_count": 149,
+              "current_first_pct": 19.01,
+              "other_first_count": 620,
+              "other_first_pct": 79.08,
+              "current_at_5_count": 497,
+              "current_at_5_pct": 63.39
+            }
+          }
+        },
+        "bm25_recency": {
+          "overall": {
+            "n": 1511,
+            "stale_first_count": 18,
+            "stale_first_pct": 1.19,
+            "current_first_count": 270,
+            "current_first_pct": 17.87,
+            "other_first_count": 1223,
+            "other_first_pct": 80.94,
+            "current_at_5_count": 941,
+            "current_at_5_pct": 62.28
+          },
+          "by_variant": {
+            "new_title": {
+              "n": 727,
+              "stale_first_count": 6,
+              "stale_first_pct": 0.83,
+              "current_first_count": 134,
+              "current_first_pct": 18.43,
+              "other_first_count": 587,
+              "other_first_pct": 80.74,
+              "current_at_5_count": 490,
+              "current_at_5_pct": 67.4
+            },
+            "old_title": {
+              "n": 784,
+              "stale_first_count": 12,
+              "stale_first_pct": 1.53,
+              "current_first_count": 136,
+              "current_first_pct": 17.35,
+              "other_first_count": 636,
+              "other_first_pct": 81.12,
+              "current_at_5_count": 451,
+              "current_at_5_pct": 57.53
+            }
+          }
+        }
+      }
+    },
+    "change_aware_questions_test": {
+      "query_set": "change_aware_questions_test",
+      "n": 49,
+      "timings_s": {
+        "bm25_s": 3.47,
+        "dense_s": 0.75
+      },
+      "arms": {
+        "bm25": {
+          "overall": {
+            "n": 49,
+            "stale_first_count": 23,
+            "stale_first_pct": 46.94,
+            "current_first_count": 19,
+            "current_first_pct": 38.78,
+            "other_first_count": 7,
+            "other_first_pct": 14.29,
+            "current_at_5_count": 42,
+            "current_at_5_pct": 85.71
+          }
+        },
+        "dense": {
+          "overall": {
+            "n": 49,
+            "stale_first_count": 21,
+            "stale_first_pct": 42.86,
+            "current_first_count": 20,
+            "current_first_pct": 40.82,
+            "other_first_count": 8,
+            "other_first_pct": 16.33,
+            "current_at_5_count": 41,
+            "current_at_5_pct": 83.67
+          }
+        },
+        "hybrid_rrf": {
+          "overall": {
+            "n": 49,
+            "stale_first_count": 26,
+            "stale_first_pct": 53.06,
+            "current_first_count": 20,
+            "current_first_pct": 40.82,
+            "other_first_count": 3,
+            "other_first_pct": 6.12,
+            "current_at_5_count": 40,
+            "current_at_5_pct": 81.63
+          }
+        },
+        "hybrid_recency": {
+          "overall": {
+            "n": 49,
+            "stale_first_count": 1,
+            "stale_first_pct": 2.04,
+            "current_first_count": 16,
+            "current_first_pct": 32.65,
+            "other_first_count": 32,
+            "other_first_pct": 65.31,
+            "current_at_5_count": 38,
+            "current_at_5_pct": 77.55
+          }
+        },
+        "bm25_recency": {
+          "overall": {
+            "n": 49,
+            "stale_first_count": 1,
+            "stale_first_pct": 2.04,
+            "current_first_count": 15,
+            "current_first_pct": 30.61,
+            "other_first_count": 33,
+            "other_first_pct": 67.35,
+            "current_at_5_count": 37,
+            "current_at_5_pct": 75.51
+          }
+        }
+      }
+    }
+  },
+  "author_published_for_comparison": {
+    "source": "Carl Hatoum, 'Your RAG Is Citing the Obsolete Version', carlhatoum.github.io, published 2026-11-07, updated 2026-11-09",
+    "query_set": "change-aware questions (NOT title queries; denominator not stated on the page for the 65% figure; dataset ships 69 questions total, 49 test)",
+    "hybrid_obsolete_first_pct": 65,
+    "bm25_obsolete_first_pct": 57,
+    "dense_obsolete_first_pct": 55,
+    "note": "Single-author, not peer-reviewed. Do not conflate with title-query numbers."
+  },
+  "total_runtime_s": 476.8
+}
