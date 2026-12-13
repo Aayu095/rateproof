@@ -239,7 +239,7 @@ footer .logo{color:var(--paper);margin-bottom:16px}
 
   <div class="bench-cols">
     <div><div class="big">86.2%</div><p>correct version ranked first by the graph, vs 23.8% hybrid RAG and 42.7% for the strong recency baseline. Current@5: 97.0%.</p></div>
-    <div><div class="big">140/140</div><p>GST gold questions (70 pre-change, 70 post-change, incl. falls, rises, unchanged controls, 3 “depends”) answered date-correctly. Plain RAG: 70/137 = 51.1%, with 25.6% of answers drawn from stale documents. Date-visible RAG: 54.7%.</p></div>
+    <div><div class="big">133/140</div><p>GST gold questions (70 pre-change, 70 post-change, incl. falls, rises, unchanged controls, 3 “depends”) answered date-correctly. Plain RAG: 70/137 = 51.1%, with 25.6% of answers drawn from stale documents. Date-visible RAG: 54.7%.</p></div>
     <div><div class="big">Same LLM</div><p>both arms answer with gemini-2.5-flash at temperature 0 on the same text. On the 49 change-aware questions: RAG+LLM 69.4% correct, 26.5% stale; graph+LLM 83.7% correct, 14.3% stale. Cost and latency per question are reported in the repo eval.</p></div>
   </div>
 
@@ -315,7 +315,7 @@ footer .logo{color:var(--paper);margin-bottom:16px}
       Supersede-Bench measures precisely that failure on a public test split: hybrid RAG ranks the
       retired version first <strong>69.2%</strong> of 1,511 queries; the graph, <strong>0%</strong>,
       with correct-first rising from 23.8% to 86.2%. The GST gold set then shows the same mechanism
-      on the actual domain — 140/140 date-correct, including rises (28% → 40%), falls, unchanged
+      on the actual domain — 133/140 date-correct, including rises (28% → 40%), falls, unchanged
       controls and “depends” cases. A buyer doesn't have to trust our demo; <code>make eval</code>
       reruns the numbers.</p></article>
     <article><p class="num">Q6 · THE WEDGE</p><h3>An audit add-on, not another billing system</h3>

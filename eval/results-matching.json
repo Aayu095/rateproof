@@ -1,0 +1,41 @@
+{
+  "rows": 54,
+  "realistic_rows": 52,
+  "matched": 48,
+  "match_rate": 0.9231,
+  "statuses": {
+    "bad_date": 1,
+    "bad_rate": 1,
+    "mismatch": 38,
+    "no_graph_answer": 2,
+    "ok": 8,
+    "unknown_item": 4
+  },
+  "unmatched": [
+    {
+      "item": "0406",
+      "suggestion": null
+    },
+    {
+      "item": "paneerr",
+      "suggestion": null
+    },
+    {
+      "item": "shampo",
+      "suggestion": null
+    },
+    {
+      "item": "Unknown gadget xyz",
+      "suggestion": null
+    }
+  ],
+  "depends_boundary": {
+    "apparel_price_2500": 5.0,
+    "apparel_price_2501": 18.0,
+    "apparel_no_price_depends": true
+  },
+  "authority_router": {
+    "blog_status": "quarantined",
+    "cheese_rate_after_blog": 5.0
+  }
+}

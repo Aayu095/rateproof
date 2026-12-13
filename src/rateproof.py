@@ -571,16 +571,7 @@ class RateProof:
         effective_invoice = invoice_date or date.today().isoformat()
         as_of = f"{effective_invoice}T23:59:59Z"
         rel, result = self._rate_on(record, as_of)
-        raw_context = str(result.context or "")
-        # Keep only passages naming this item plus the graph relation:
-        # full retrieve context is large and mostly other items.
-        chunks = [c.strip() for c in re.split(r"\nSOURCE \| ", raw_context)
-                  if record.alias.split()[-1].lower() in c.lower()]
-        relation_line = (f"Graph relation as of {effective_invoice}: "
-                         f"{record.item} -[HAS_RATE]-> {rel.to_entity} "
-                         f"(event_time {rel.event_time})" if rel else
-                         "No HAS_RATE relation in graph for this date.")
-        context = relation_line + "\n\n" + "\n\n".join(chunks[:3])
+        context = str(result.context or "")
         system = ("You answer GST rate questions using only the knowledge "
                   "graph context provided. The context reflects the graph "
                   "as of the invoice date. Reply with JSON only: "

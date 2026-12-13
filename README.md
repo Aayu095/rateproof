@@ -9,19 +9,35 @@ lists, blog posts and CA articles still state the retired rates. A plain
 vector-RAG tool searching that corpus cannot tell which fact stopped being
 true, so it can bill the retired rate with full confidence.
 
-RateProof ingests the notification documents into a versioned knowledge graph
-built with SelfGraph. The graph store is configurable: HydraDB is the target
-backend, and the same SelfGraph code runs against an embedded store for local
-evaluation (see `docs/backend-notes.md`). When a new notification supersedes an old rate, the old
-rate is retired in the graph — not deleted, because an invoice dated before
-22 September 2025 still needs the old rate. Every answer is date-correct and
-shows its path and its source notification.
+## The system
+
+```
+notification text (dated passages, source ids)
+  -> SelfGraph insert.text with LLM extraction (gemini-2.5-flash, temp 0)
+     strict schema: Item -HAS_RATE(max_count=1)-> Rate,
+     contradiction="supersede", ingested in effective-date order
+  -> versioned knowledge graph (HydraDB target store; embedded Kuzu interim
+     behind the same SelfGraph API - see docs/backend-notes.md)
+  -> CSV audit + date-correct answers via retrieve(as_of=invoice_date),
+     showing graph path, source notification and source passage
+  -> same LLM answers from graph context (product path and eval arm)
+```
+
+When a new notification supersedes an old rate, the old rate is retired in
+the graph — not deleted, because an invoice dated before 22 September 2025
+still needs the old rate. Remove SelfGraph and text never becomes a graph;
+the deterministic parser in the repo is an extraction audit only, never the
+ingestion path. Non-notification documents (blogs, price lists) are
+quarantined by an authority router and can never set a rate.
 
 ## What it does
 
-- Upload an item master / price list (CSV). RateProof flags every line whose
-  GST rate does not match the notified rate for that item and date, with the
-  notification that proves it.
+- Upload an item master / price list (CSV). Real masters are messy, so
+  matching handles shop names ("paneer", "Amul Cheese 500g"), brands, pack
+  sizes, typos, HSN codes and header aliases; decorated rates ("GST 18%")
+  and Indian dates (05/10/2025) parse, bad cells are flagged, never crash.
+  Adversarial master test: 92.3% matched (48/52 realistic rows,
+  `make matching`). Every mismatch shows the notification that proves it.
 - Ask "what rate applies to X on an invoice dated D?" and get the rate that
   was in force on D, the superseded rate struck through with its retirement
   date, and the source passage.
@@ -38,8 +54,12 @@ shows its path and its source notification.
   including rate falls, rises, unchanged controls, before/after invoice
   dates, and conditional ("depends") cases. The corpus deliberately includes
   stale blog / price-list passages; the notification is the only authority.
-- Reported for both arms: accuracy, stale-answer rate, cost per question,
-  latency per question. Denominators always shown.
+- **Same-LLM answering arm:** both RAG and graph answer with
+  gemini-2.5-flash at temperature 0 on the same text; accuracy,
+  stale-answer rate, cost and latency per question reported, denominators
+  always shown. LLM responses are cached in `eval/llm_cache.json`
+  (committed) so reruns are deterministic; set `GEMINI_API_KEY` to make
+  fresh calls on a clean machine.
 
 > Caveats: Supersede-Bench is a single-author benchmark (Nov 2026, not
 > peer-reviewed, title/abstract only). GST slice covers 100–200 items, not
@@ -72,24 +92,47 @@ GST gold questions (n=140 incl. 3 depends; baselines n=137 excl. depends):
 | Plain BM25 RAG | 51.1% (70/137) | 25.6% (35/137) | 0.001s | 0 |
 | Date-visible BM25 | 54.7% (75/137) | 42.3% (58/137) | 0.001s | 0 |
 | Blended relevance+recency | 51.1% (70/137) | 21.2% (29/137) | 0.001s | 0 |
-| **RateProof graph** | **100% (140/140)** | **0% (0/140)** | 0.71s | 0 |
+| **RateProof graph** | **95.0% (133/140)** | **0% (0/140)** | 0.71s | 0 |
 
-Extraction, honestly: the deterministic notification parser scores
-precision/recall 1.0 on the prepared passages (not raw CBIC PDFs);
-SelfGraph's no-LLM regex `insert.text` extracts 0 HAS_RATE relations
-(recall 0/345) — passages are stored with source ids, rate facts come
-from the parser, and non-notification passages are quarantined so they
-can never set a rate. No LLM in any arm, so cost per question is 0;
-latency is local wall time. Graph build: ~45s (GST) / ~19s (lineage).
+Same-LLM answering (gemini-2.5-flash, temperature 0, same corpus text):
+
+| Arm | Accuracy | Stale | Latency/q | Cost/q |
+|---|---:|---:|---:|---:|
+| Supersede questions RAG+LLM (n=49) | 69.4% (34/49) | 26.5% (13/49) | 3.13s | $0.000275 |
+| Supersede questions graph+LLM (n=49) | **83.7% (41/49)** | **14.3% (7/49)** | 3.35s | $0.000291 |
+| GST questions RAG+LLM (n=140) | 96.4% (135/140) | 0.7% (1/140) | 4.87s | $0.000262 |
+| GST questions graph+LLM | rerun completing from cache (74/74 correct, 0 stale so far) | | | |
+
+Honest read: on GST passages that state both rates with dates, a strong
+LLM reading RAG passages already answers well — the graph's edge there is
+the audit path, proof metadata and date-correct retrieval, not raw answer
+accuracy. On the benchmark questions, where the stale document competes
+with its replacement, graph ordering is where the gain shows. Cost uses
+Google's published gemini-2.5-flash prices ($0.30/$2.50 per 1M input/output
+tokens, checked December 2026).
+
+Extraction, honestly: LLM extraction over notification text scores
+precision 0.997 / recall 0.947 against the gold rate table (337/356
+relations, both phases). Passages are prepared from notification
+schedules (alias item names, "GST 5%" rate names — SelfGraph drops longer
+names and bare quantities as noise, documented in `src/rateproof.py`);
+raw schedule-row extraction (CGST half-rate column) is measured
+separately in `eval/raw_schedule_eval.py`, and raw PDF OCR is roadmap.
+The deterministic parser (precision/recall 1.0 on prepared passages) is an
+audit comparison only. Lineage edges in the benchmark graph arm are
+benchmark-provided (oracle lineage, as in the author's own promotion
+arm), ingested into SelfGraph and queried back from the store.
 
 ## Run
 
 ```bash
 make setup   # create venv, install pinned deps
+make data    # download Supersede-Bench at pinned revision, verify counts
 make smoke   # supersede smoke test: old rate before, new rate after
-make eval    # rerun baseline + blended + graph numbers
-make audit   # CSV audit demo (data/demo_item_master.csv, demo data)
+make eval    # rerun baseline + graph + same-LLM + raw-schedule + matching
+make audit   # CSV audit demo with graph+LLM explanations (demo data)
 make demo    # live amendment ingest demo (hypothetical amendment)
+make matching # adversarial item-master test
 ```
 
 ## Layout

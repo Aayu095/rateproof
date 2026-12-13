@@ -42,7 +42,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 
 from baseline_gst import BM25 as GSTBM25, load_jsonl  # noqa: E402
 from llm_client import GeminiClient, MODEL, PRICE_SOURCE  # noqa: E402
-from rateproof import build_graph, parse_notification_passage  # noqa: E402
+from rateproof import build_graph, parse_notification_passage, parse_rate  # noqa: E402
 
 GST_SYSTEM = ("You answer GST rate questions using only the context "
               "provided. Reply with JSON only: "
@@ -112,14 +112,15 @@ def gst_rag_arm(llm: GeminiClient, questions: list[dict]) -> dict:
         t0 = time.time()
         out = llm.generate_text(GST_SYSTEM, user)
         latency = out["latency_s"] if out["cached"] else time.time() - t0
-        rate = parse_json(out["text"]).get("rate")
+        raw_rate = parse_json(out["text"]).get("rate")
+        rate = parse_rate(raw_rate)
         if q["change_type"] == "depends":
-            correct = str(rate).lower() == "depends"
+            correct = str(raw_rate).lower() == "depends"
             stale = False
         else:
             gold = float(q["gold_rate"])
-            correct = isinstance(rate, (int, float)) and float(rate) == gold
-            stale = isinstance(rate, (int, float)) and float(rate) != gold
+            correct = rate is not None and rate == gold
+            stale = rate is not None and rate != gold
         return {"correct": correct, "stale": stale, "latency_s": latency,
                 "cost_usd": out["cost_usd"], "usage": out["usage"]}
 
@@ -134,14 +135,15 @@ def gst_graph_arm(rp, questions: list[dict]) -> dict:
         t0 = time.time()
         ans = rp.answer_llm(q["item"], q["invoice_date"])
         latency = ans["latency_s"] if ans["cached"] else time.time() - t0
-        rate = ans["rate"]
+        raw_rate = ans["rate"]
+        rate = parse_rate(raw_rate)
         if q["change_type"] == "depends":
-            correct = str(rate).lower() == "depends"
+            correct = str(raw_rate).lower() == "depends"
             stale = False
         else:
             gold = float(q["gold_rate"])
-            correct = isinstance(rate, (int, float)) and float(rate) == gold
-            stale = isinstance(rate, (int, float)) and float(rate) != gold
+            correct = rate is not None and rate == gold
+            stale = rate is not None and rate != gold
         rows.append({"correct": correct, "stale": stale,
                      "latency_s": latency, "cost_usd": ans["cost_usd"],
                      "usage": ans["usage"]})
