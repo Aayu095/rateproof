@@ -1,9 +1,12 @@
 PY := .venv/bin/python
 
-.PHONY: setup smoke eval audit demo
+.PHONY: setup data smoke eval audit demo matching
 setup:
 	python3 -m venv .venv
 	.venv/bin/pip install -r requirements.txt -r eval/requirements-eval.txt
+
+data:
+	$(PY) eval/download_data.py
 
 smoke:
 	$(PY) src/smoke_test.py
@@ -16,3 +19,6 @@ audit:
 
 demo:
 	$(PY) src/demo_amendment.py
+
+matching:
+	$(PY) eval/matching_eval.py

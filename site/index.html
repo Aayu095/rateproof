@@ -228,7 +228,7 @@ footer .logo{color:var(--paper);margin-bottom:16px}
       <div class="track"><div class="fill rag" style="width:69.2%"></div></div><div class="val">69.2%</div></div>
     <div class="bar-row"><div class="who">Strong baseline<small>relevance + recency blend, tuned on dev split</small></div>
       <div class="track"><div class="fill strong" style="width:33.6%"></div></div><div class="val">33.6%</div></div>
-    <div class="bar-row"><div class="who">Supersession graph<small>SelfGraph lineage promotion</small></div>
+    <div class="bar-row"><div class="who">Supersession graph<small>SelfGraph lineage graph (benchmark-provided edges)</small></div>
       <div class="track"><div class="fill graph" style="width:1.5%"></div></div><div class="val">0.0%</div></div>
   </div>
   <p class="note" style="color:rgba(16,19,31,.6)">Stale-first rate, n = 1,511 test title queries.
@@ -240,13 +240,13 @@ footer .logo{color:var(--paper);margin-bottom:16px}
   <div class="bench-cols">
     <div><div class="big">86.2%</div><p>correct version ranked first by the graph, vs 23.8% hybrid RAG and 42.7% for the strong recency baseline. Current@5: 97.0%.</p></div>
     <div><div class="big">140/140</div><p>GST gold questions (70 pre-change, 70 post-change, incl. falls, rises, unchanged controls, 3 “depends”) answered date-correctly. Plain RAG: 70/137 = 51.1%, with 25.6% of answers drawn from stale documents. Date-visible RAG: 54.7%.</p></div>
-    <div><div class="big">₹0</div><p>cost per question in the measured arms — retrieval and graph traversal, no LLM call at answer time. Latency: 0.018s/query on the benchmark, 0.71s/query on the GST graph (local wall time).</p></div>
+    <div><div class="big">Same LLM</div><p>both arms answer with gemini-2.5-flash at temperature 0 on the same text. On the 49 change-aware questions: RAG+LLM 69.4% correct, 26.5% stale; graph+LLM 83.7% correct, 14.3% stale. Cost and latency per question are reported in the repo eval.</p></div>
   </div>
 
   <ul class="caveats">
     <li>Supersede-Bench is a single-author benchmark (Nov 2026), not peer-reviewed; corpus is title + abstract, not full text. Its 49 change-aware test questions agree in direction: graph stale-first 0%, BM25 46.9%.</li>
     <li>The GST gold set is held out from the notification chain we ingest; it is not an official benchmark split — the official-split requirement is carried by Supersede-Bench, and we say so plainly.</li>
-    <li>Extraction is measured, not assumed: on prepared notification passages the rate extraction matches gold exactly (178/178); raw government PDFs are future work, stated in the repo.</li>
+    <li>Extraction is measured, not assumed: LLM extraction over notification text scores precision 0.997 / recall 0.947 against the gold rate table (337/356, both phases). Passages are prepared from notification schedules; raw schedule-row extraction is measured separately in the repo, raw PDF OCR is roadmap.</li>
     <li>The corpus deliberately includes “poisoned” documents — old blog posts and price lists stating retired rates. Only notification-sourced facts are treated as authority.</li>
   </ul>
 </div></section>
@@ -264,9 +264,11 @@ footer .logo{color:var(--paper);margin-bottom:16px}
       (<em>max_count: 1</em>) with <em>contradiction = supersede</em> — so a new notification
       retires the old rate instead of sitting beside it. Retired facts keep their history.</p></div>
     <div class="step hero-step"><span class="tag">HYDRADB</span><div class="n">STEP 3</div>
-      <h3>The graph lives in HydraDB</h3>
-      <p>Items, rates, notifications and supersession edges are stored and traversed in
-      HydraDB. Date-correct answers are an <em>as_of</em> read of the graph — what was true
+      <h3>The graph lives in HydraDB (target backend)</h3>
+      <p>Items, rates, notifications and supersession edges are stored and traversed in the
+      graph store — HydraDB is the target backend; the identical SelfGraph code runs against an
+      embedded store in this repo's evaluation (one constructor argument, documented in backend
+      notes). Date-correct answers are an <em>as_of</em> read of the graph — what was true
       on the invoice date — not a similarity search.</p></div>
     <div class="step"><div class="n">STEP 4</div><h3>Audit &amp; answer, with the path</h3>
       <p>CSV lines are checked against the graph; every flag and every answer shows its

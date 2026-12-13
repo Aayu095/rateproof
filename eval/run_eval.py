@@ -1,8 +1,8 @@
 """make eval entry point: reruns every reported number.
 
-Currently reruns the Supersede-Bench baseline arms. GST arm and graph arm
-are added here as they land; nothing is reported that this script cannot
-reproduce.
+Reruns baseline arms, graph retrieval arms, and the same-LLM answering
+arms (cached LLM responses in eval/llm_cache.json). Nothing is reported
+that this script cannot reproduce.
 """
 
 import subprocess
@@ -25,6 +25,9 @@ def main() -> int:
     code = run("eval/baseline_supersede.py")
     code |= run("eval/baseline_gst.py")
     code |= run("eval/graph_eval.py")
+    code |= run("eval/llm_eval.py")
+    code |= run("eval/raw_schedule_eval.py")
+    code |= run("eval/matching_eval.py")
     return code
 
 

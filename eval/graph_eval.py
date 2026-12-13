@@ -5,18 +5,23 @@ Supersede-Bench (test split, title queries n=1,511 + questions n=49):
   bm25            plain BM25 top-100 (recomputed; matches baseline script)
   blended         BM25 score (max-normalised) + alpha * recency(year),
                   alpha chosen on the DEV title queries, never on test
-  graph_promotion BM25 ranking re-ordered by the supersede graph: when a
-                  hit has a REPLACED_BY relation in SelfGraph, its current
-                  version is promoted just above it (stale doc stays below,
-                  marked replaced). Lineage ingested from lineage/test.jsonl.
+  graph_promotion BM25 ranking re-ordered by querying the supersede
+                  graph in SelfGraph: when a hit has a REPLACED_BY
+                  relation, its current version is promoted just above it
+                  (stale doc stays below, marked replaced). Lineage edges
+                  are benchmark-provided (oracle lineage, as in the
+                  benchmark author's own promotion arm) and ingested into
+                  SelfGraph; promotion reads relations back out of the
+                  store, never from a Python-side copy.
 
 GST (gold questions n=140 incl. 3 depends):
   blended         BM25 over notification+poisoned docs, score blended with
                   document-date recency at the same alpha
   graph           RateProof graph answer via retrieve(as_of=invoice_date)
 
-No LLM anywhere: cost per question is 0 (local compute only), latency is
-measured wall time per question. Caveats: Supersede-Bench is single-author,
+Retrieval arms only (no LLM answering): cost per question is 0 for these
+arms; the same-LLM answering comparison lives in eval/llm_eval.py. The
+GST graph itself is built by LLM extraction over notification text. Caveats: Supersede-Bench is single-author,
 not peer-reviewed, title/abstract only; GST gold set is held-out questions
 from the notification chain, not an official benchmark split.
 """
@@ -136,7 +141,6 @@ def supersede_arms() -> dict:
         }],
     }
     t0 = time.time()
-    replaced_by: dict[str, str] = {}
     with contextlib.redirect_stderr(io.StringIO()):
         graph = SyncSelfGraph(store=KuzuStore(":memory:"), schema=schema,
                               schema_mode="strict", contradiction="supersede")
@@ -153,8 +157,16 @@ def supersede_arms() -> dict:
                 f"document:{edge['new'].lower()}",
                 event_time=f"{year}-01-01T00:{i // 60 % 60:02d}:{i % 60:02d}Z",
             )
-            replaced_by[edge["old"]] = edge["new"]
+        # Promotion reads REPLACED_BY relations back out of SelfGraph.
+        # The lineage edges themselves are benchmark-provided (oracle
+        # lineage); what is measured is graph-ordered retrieval.
+        facts = graph.export_facts()
         graph.close()
+    replaced_by = {}
+    for rel in facts["relations"]:
+        if rel["type"] == "REPLACED_BY":
+            replaced_by[rel["from_entity"].removeprefix("document:").upper()] = \
+                rel["to_entity"].removeprefix("document:").upper()
     graph_build_s = round(time.time() - t0, 2)
 
     def current_of(doc_id: str) -> str:
@@ -184,7 +196,9 @@ def supersede_arms() -> dict:
 
     results = {"alpha": alpha, "alpha_sweep_dev": sweep,
                "graph_build_s": graph_build_s,
-               "lineage_edges_ingested": len(lineage)}
+               "lineage_edges_ingested": len(lineage),
+               "lineage_source": "benchmark-provided edges (oracle lineage), "
+               "queried back from SelfGraph export_facts"}
     for name, queries in (("title_queries_test", test_queries),
                           ("change_aware_questions_test", test_questions)):
         t0 = time.time()
@@ -310,45 +324,36 @@ def gst_eval(alpha: float) -> dict:
     print(f"[gst] graph: accuracy {correct}/{n} = {correct/n:.1%}, "
           f"stale {stale}/{n}, depends {depends_correct}/3, build {build_s}s")
 
-    # Extraction precision/recall.
-    notif_docs = load_jsonl(ROOT / "data/notification_docs.jsonl")
-    gold_new = {r["item"]: r["new_rate_total_pct"] for r in slice_rows}
-    for r in slice_rows:
-        gold_new.setdefault(
-            re.sub(r"\(heading [^)]+\)", "", r["item"]).strip(),
-            r["new_rate_total_pct"])
+    # Extraction precision/recall: LLM-extracted HAS_RATE vs gold table.
+    # (Full both-phase measurement + parser audit: eval/llm_eval.py.)
     predicted = correct_pred = 0
-    for doc in notif_docs:
-        p = parse_notification_passage(doc["text"])
-        if p is None:
+    for row in slice_rows:
+        ans = rp.answer(row["item"], "2025-10-01")
+        if not ans.get("answered"):
             continue
         predicted += 1
-        gold = gold_new.get(p["item"])
-        if gold is not None and str(p["new_rate"]) == str(gold) or (
-                gold is not None and _is_float(gold)
-                and _is_float(p["new_rate"]) and float(gold) == float(p["new_rate"])):
-            correct_pred += 1
+        if row["change_type"] == "depends":
+            correct_pred += bool(ans.get("depends"))
+        else:
+            correct_pred += (not ans.get("depends")
+                             and ans["rate"] == float(row["new_rate_total_pct"]))
     gold_n = len(slice_rows)
     results["extraction"] = {
-        "deterministic_parser": {
+        "llm_extraction_new_phase": {
             "predicted_new_rate_relations": predicted,
             "gold_new_rate_relations": gold_n,
             "correct": correct_pred,
             "precision": round(correct_pred / predicted, 4) if predicted else None,
             "recall": round(correct_pred / gold_n, 4),
         },
-        "selfgraph_regex_insert_text": {
-            "extracted_has_rate_relations": rp.stats["extracted_has_rate_relations"],
-            "gold_rate_relations": rp.stats["structured_rate_relations"],
-            "recall": 0.0,
-            "note": "no-LLM regex extraction yields no HAS_RATE relations; "
-                    "passages are stored, rate facts come from the parser",
-        },
         "ingestion": rp.stats,
+        "note": "ingestion is SelfGraph insert.text with LLM extraction "
+                "over notification passages; deterministic parser is an "
+                "audit comparison in eval/llm_eval.py only",
     }
-    print(f"[gst] extraction parser P={results['extraction']['deterministic_parser']['precision']} "
-          f"R={results['extraction']['deterministic_parser']['recall']}; "
-          f"selfgraph regex HAS_RATE recall 0")
+    print(f"[gst] LLM extraction new-phase P="
+          f"{results['extraction']['llm_extraction_new_phase']['precision']} "
+          f"R={results['extraction']['llm_extraction_new_phase']['recall']}")
     rp.close()
     return results
 
@@ -368,7 +373,8 @@ def main() -> int:
         "Supersede-Bench: single-author, not peer-reviewed, title/abstract only",
         "GST gold questions are held out from the notification chain, "
         "not an official benchmark split",
-        "No LLM in any arm: cost per question 0, latency is local wall time",
+        "Retrieval arms: no LLM answering, cost per question 0; "
+        "same-LLM answering arms in eval/results-llm.json",
         "Graph backend is embedded Kuzu behind the SelfGraph API; "
         "HydraDB backend status in docs/backend-notes.md",
     ]

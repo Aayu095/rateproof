@@ -87,7 +87,7 @@ class GeminiClient:
             },
         }).encode()
         last_err = None
-        for attempt in range(5):
+        for attempt in range(8):
             req = urllib.request.Request(url, data=body, method="POST")
             req.add_header("Content-Type", "application/json")
             api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
@@ -123,7 +123,7 @@ class GeminiClient:
                     raise last_err from e
             except Exception as e:  # network hiccup: retry
                 last_err = GeminiError(f"Gemini call failed: {e}")
-            time.sleep(min(2 ** attempt * 2, 30))
+            time.sleep(min(2 ** attempt * 5, 90))
         raise last_err
 
     # -- public sync API -------------------------------------------------
