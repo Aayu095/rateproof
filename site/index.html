@@ -185,6 +185,36 @@ footer .caveats b{color:var(--ink)}
 footer .foot-brand{font-weight:900;font-size:20px}
 footer .foot-brand i{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green)}
 footer .foot-meta{font:400 11px/1.8 var(--mono);color:var(--dim);margin-top:var(--s2)}
+
+/* consumer bill checker: the receipt you actually get */
+.bill{margin:var(--s6) 0 0;display:grid;grid-template-columns:1fr 380px;gap:var(--s6);align-items:start}
+.bill h2{font-size:clamp(38px,5.5vw,64px);font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
+.bill h2 .serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--green);margin-left:.14em}
+.bill .lede{font-size:19px;line-height:1.55;color:var(--dim);max-width:44ch;margin:var(--s4) 0}
+.bill .lede b{color:var(--ink)}
+.places{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s4)}
+.places button{font:700 12px var(--mono);padding:var(--s2) var(--s3);border:1px solid var(--ink);border-radius:99px;background:transparent;cursor:pointer;color:var(--ink)}
+.places button.on{background:var(--ink);color:var(--paper)}
+.bill-form{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);max-width:560px}
+.bill-form label{font:700 11px var(--mono);letter-spacing:.12em;color:var(--dim);display:block}
+.bill-form input,.bill-form select{width:100%;margin-top:var(--s2);padding:var(--s3);font:700 20px var(--mono);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.bill-form .wide{grid-column:1/-1}
+#billCheck{margin-top:var(--s4);font:700 14px var(--mono);letter-spacing:.08em;background:var(--green);color:#fff;border:0;border-radius:99px;padding:var(--s3) var(--s5);cursor:pointer}
+.bill-note{font:400 11px/1.7 var(--mono);color:var(--dim);margin-top:var(--s3);max-width:56ch}
+.receipt{background:#fffdf6;color:#1c1913;font-family:var(--mono);padding:var(--s5) var(--s4) var(--s4);transform:rotate(-1.2deg);box-shadow:0 24px 54px rgba(22,19,14,.18);position:relative;
+clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),97% 100%,94% calc(100% - 8px),91% 100%,88% calc(100% - 8px),85% 100%,82% calc(100% - 8px),79% 100%,76% calc(100% - 8px),73% 100%,70% calc(100% - 8px),67% 100%,64% calc(100% - 8px),61% 100%,58% calc(100% - 8px),55% 100%,52% calc(100% - 8px),49% 100%,46% calc(100% - 8px),43% 100%,40% calc(100% - 8px),37% 100%,34% calc(100% - 8px),31% 100%,28% calc(100% - 8px),25% 100%,22% calc(100% - 8px),19% 100%,16% calc(100% - 8px),13% 100%,10% calc(100% - 8px),7% 100%,4% calc(100% - 8px),0 100%)}
+.receipt h3{text-align:center;font-size:15px;letter-spacing:.22em}
+.receipt .rsub{text-align:center;font-size:11px;color:#6b6455;margin:var(--s1) 0 var(--s4)}
+.rline{display:flex;justify-content:space-between;gap:var(--s3);font-size:14px;padding:6px 0}
+.rline.dash{border-top:1px dashed #b9b09a;margin-top:var(--s2);padding-top:var(--s3)}
+.rline.bad{background:#fbe3de;color:var(--red);font-weight:700;margin:0 calc(-1*var(--s2));padding-left:var(--s2);padding-right:var(--s2);border-radius:6px;animation:badpulse 1.6s ease-in-out infinite}
+@keyframes badpulse{0%,100%{background:#fbe3de}50%{background:#f6c9c0}}
+.rline.good{color:var(--green);font-weight:700}
+.rverdict{margin-top:var(--s4);border:2px solid var(--red);color:var(--red);font-weight:700;text-align:center;padding:var(--s3);transform:rotate(-2deg);font-size:17px;line-height:1.35}
+.rverdict.ok{border-color:var(--green);color:var(--green)}
+.rwhy{font-size:12px;line-height:1.65;color:#4c4638;margin-top:var(--s3)}
+@media(max-width:860px){.bill{grid-template-columns:1fr}.bill-form{grid-template-columns:1fr 1fr}}
+
 @media(max-width:860px){
 .proofcard{display:none}.step h3{min-height:0}
 .hero-grid,.who,.bigrow,.steps,.gtm,footer{grid-template-columns:1fr}
@@ -196,15 +226,15 @@ nav .tag{display:none} .stamp{right:var(--s4)}
 }
 </style></head><body><div class="wrap">
 <nav><div class="logo">RATE<i>proof</i></div><div class="tag">GST SLABS CHANGED · 22 SEP 2025</div>
-<a class="cta" href="#audit">AUDIT MY LIST</a></nav>
+<a class="cta" href="#bill">CHECK YOUR BILL</a></nav>
 
 <header class="hero">
-<p class="kicker">GST RATE-COMPLIANCE, WITH PROOF</p>
-<h1>Your list<br>is <span class="lie">lying</span><br>about <span class="serif">GST.</span></h1>
+<p class="kicker">FOR EVERYONE WHO PAYS A BILL · AND EVERY BUSINESS THAT MAKES ONE</p>
+<h1>Your bill<br>may be <span class="lie">lying</span><br>about <span class="serif">GST.</span></h1>
 <aside class="proofcard"><span class="pc-k">NOTIFICATION 9/2025 · PROOF</span><div class="pc-r">Cheese <s>12%</s> → 5%</div><p>HSN 0406 · old slab retired 22 Sep 2025 · every flag carries its source</p></aside>
 <div class="hero-grid">
-<p class="sub">Rates changed on 22 September 2025. Old lists, blogs and price sheets didn't.
-<b>Drop your item list in — every wrong rate flagged, with the government notification that proves it.</b></p>
+<p class="sub">Cafe mein khana ₹1,000 ka, GST ke naam par ₹180 extra? Sahi GST sirf ₹50 hai.
+<b>Check your bill in 5 seconds — free. Businesses: audit your whole item list below.</b></p>
 <div class="hero-stats">
 <div class="hstat"><div class="n red">69.2%</div><p>VECTOR RAG RANKS A RETIRED VERSION FIRST</p></div>
 <div class="hstat"><div class="n green">0%</div><p>STALE-FIRST, RATEPROOF GRAPH</p></div>
@@ -223,6 +253,38 @@ nav .tag{display:none} .stamp{right:var(--s4)}
 <p class="scrub-hint">drag the date — watch the old rate retire, and every verdict below flip with it.</p></div>
 </section>
 </header>
+
+
+<!-- consumer mode: check your bill (rules verified 14 Dec 2026, see docs/consumer-gst-rules.md) -->
+<section class="bill" id="bill" aria-label="Check your bill">
+<div>
+<p class="kicker">CHECK YOUR BILL · FREE · NO GST KNOWLEDGE NEEDED</p>
+<h2>Extra paisa<br>to nahi <span class="serif">diya?</span></h2>
+<p class="lede">Accounts jaanne wala bill mein extra pakad leta hai. Baaki sab GST ke naam par chup-chaap de dete hain.
+<b>Apna bill daalo — hum batayenge sahi GST kitna tha, aur extra kitna liya gaya.</b></p>
+<div class="places" id="places">
+<button data-place="cafe" class="on">CAFE / RESTAURANT</button>
+<button data-place="hotel">HOTEL RESTAURANT</button>
+<button data-place="mrp">PACKAGED ITEM (MRP)</button>
+<button data-place="goods">SHOP ITEM</button>
+</div>
+<div class="bill-form">
+<label>BILL AMOUNT (BEFORE GST) ₹<input id="bSub" type="number" min="0" value="1000"></label>
+<label>GST CHARGED ON BILL ₹<input id="bGst" type="number" min="0" value="180"></label>
+<label class="wide" id="goodsWrap" hidden>ITEM<select id="bItem">
+<option value="5">Cheese / butter / namkeen — 5%</option>
+<option value="0">UHT milk / paneer (packaged) — 0%</option>
+<option value="18">Mobile phone / AC / TV — 18%</option>
+<option value="40">Cold drink (aerated) — 40%</option>
+<option value="5">Hair oil / shampoo — 5%</option>
+</select></label>
+<label class="wide">SERVICE CHARGE ON BILL ₹ (IF ANY)<input id="bSvc" type="number" min="0" value="0"></label>
+</div>
+<button id="billCheck">CHECK MY BILL →</button>
+<p class="bill-note">Cafe/restaurant GST is 5% (2.5% CGST + 2.5% SGST). 18% applies only inside specified hotel premises. MRP already includes GST — extra GST on MRP is wrong. Service charge is voluntary by law (CCPA 2022, upheld Delhi HC 2025). Not tax advice.</p>
+</div>
+<div class="receipt" id="receipt" aria-live="polite"></div>
+</section>
 
 <section class="console" id="audit">
 <div class="console-head"><h2>Audit your list</h2><p>178 REAL ITEMS · RUNS IN YOUR BROWSER</p>
@@ -243,11 +305,11 @@ nav .tag{display:none} .stamp{right:var(--s4)}
 
 <section class="chapter">
 <div class="chapter-head"><span class="no">01</span><h2>Why it <span class="serif">matters</span></h2></div>
-<div class="chain">Wrong rate <span class="arr">→</span> wrong bill <span class="arr">→</span> <b>tax notice</b></div>
+<div class="chain">Wrong rate <span class="arr">→</span> wrong bill <span class="arr">→</span> <b>your money gone / tax notice</b></div>
 <div class="who">
-<article><span class="who-no">WHO · 01</span><h3>Shop billing</h3><p>Your billing software still charges September's retired slab. Every bill, every day.</p></article>
-<article><span class="who-no">WHO · 02</span><h3>CA firms</h3><p>Client item masters checked line by line — each flag carries its notification proof.</p></article>
-<article><span class="who-no">WHO · 03</span><h3>D2C finance</h3><p>Price lists and catalogues audited before ITC mismatch becomes a notice.</p></article>
+<article><span class="who-no">WHO · 01 · FREE</span><h3>Aam aadmi</h3><p>Cafe, restaurant, dukaan — bill par GST ke naam par extra to nahi liya? 5 second mein pata karo.</p></article>
+<article><span class="who-no">WHO · 02 · PAYS</span><h3>Shop billing + CA firms</h3><p>Item list audit, har galat rate notification ke saboot ke saath. Notice se pehle pakdo.</p></article>
+<article><span class="who-no">WHO · 03 · PAYS</span><h3>D2C finance</h3><p>Price lists and catalogues audited before ITC mismatch becomes a notice.</p></article>
 </div></section>
 
 <section class="chapter">
@@ -276,13 +338,13 @@ nav .tag{display:none} .stamp{right:var(--s4)}
 <section class="chapter">
 <div class="chapter-head"><span class="no">04</span><h2>Who pays, <span class="serif">why</span></h2></div>
 <div class="gtm">
-<div><b>Who exactly</b><span>CA firms + billing software serving MSMEs first; D2C finance teams second.</span></div>
-<div><b>How painful</b><span>Wrong slab = wrong invoice = ITC mismatch = notice risk. It repeats on every bill.</span></div>
-<div><b>Workflow</b><span>Export item master → audit → fix flagged lines with proof → re-audit on every amendment.</span></div>
-<div><b>How they find it</b><span>CA communities and billing-platform partnerships, where rate changes already hurt.</span></div>
-<div><b>Why the benchmark proves it</b><span>69.2% stale-first is the exact failure billing hits when old documents outrank new law.</span></div>
-<div><b>Wedge</b><span>Audit add-on beside existing billing — no rip-and-replace.</span></div>
-<div><b>Pricing</b><span>₹499–999/month assumption, anchored to Zoho Books / ClearTax / Tally price points (aggregator-reported).</span></div>
+<div><b>Who exactly</b><span>Two audiences: everyone who pays a bill (free check) + CA firms, billing software and D2C finance (paid audit).</span></div>
+<div><b>How painful</b><span>Consumer: ₹130 extra on a ₹1,000 cafe bill, silently. Business: wrong slab = ITC mismatch = notice risk, on every bill.</span></div>
+<div><b>Workflow</b><span>Consumer: enter bill, get verdict. Business: export item master → audit → fix flagged lines with proof → re-audit on every amendment.</span></div>
+<div><b>How they find it</b><span>Free bill-check spreads by word of mouth and shares; businesses arrive via CA communities and billing-platform partnerships.</span></div>
+<div><b>Why the benchmark proves it</b><span>69.2% stale-first is the exact failure behind wrong rates — old documents outranking new law.</span></div>
+<div><b>Wedge</b><span>Free consumer checker is the wedge; paid audit add-on beside existing billing — no rip-and-replace.</span></div>
+<div><b>Pricing</b><span>Consumer check free. Business ₹499–999/month assumption, anchored to Zoho Books / ClearTax / Tally price points (aggregator-reported).</span></div>
 <div><b>Run it yourself</b><span>Every number on this page reruns from the repo.</span></div>
 </div>
 <code>make data        # pinned benchmark download
@@ -395,6 +457,57 @@ drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");readFile(e.data
 file.onchange=()=>readFile(file.files[0]);
 function readFile(f){if(!f)return;f.text().then(t=>{document.getElementById("paste").value=t;const lines=parseList(t);if(lines.length)play(lines);});}
 setWhen("post");
+
+/* ---- consumer bill checker ----
+Rules verified 14 Dec 2026 (docs/consumer-gst-rules.md):
+standalone cafe/restaurant 5% no ITC; specified hotel premises 18%;
+MRP inclusive of GST; service charge voluntary (CCPA 2022). */
+function checkBill(place,subtotal,gstCharged,serviceCharge,goodsRate){
+  var rate = place==="cafe"?5 : place==="hotel"?18 : place==="mrp"?0 : goodsRate;
+  var correct = Math.round(subtotal*rate)/100;
+  var extra = Math.round((gstCharged-correct)*100)/100;
+  return {rate:rate,correct:correct,extra:extra,
+    svcExtra: serviceCharge>0?serviceCharge:0,
+    ok: extra<=0.5 && !(serviceCharge>0)};
+}
+var place="cafe";
+function rs(n){return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});}
+function renderBill(){
+  var sub=parseFloat(document.getElementById("bSub").value)||0;
+  var gst=parseFloat(document.getElementById("bGst").value)||0;
+  var svc=parseFloat(document.getElementById("bSvc").value)||0;
+  var gr=parseFloat(document.getElementById("bItem").value)||0;
+  var r=checkBill(place,sub,gst,svc,gr);
+  var names={cafe:"CAFE / RESTAURANT",hotel:"HOTEL RESTAURANT",mrp:"PACKAGED ITEM · MRP",goods:"SHOP ITEM"};
+  var why={cafe:"Cafe aur restaurant par GST sirf 5% hota hai (2.5% CGST + 2.5% SGST). 18% sirf bade hotel ke andar lagta hai.",
+    hotel:"Hotel restaurant mein 18% tabhi sahi hai jab hotel specified premises ho (pichhle saal koi room ₹7,500/day se upar gaya ho). Warna 5%.",
+    mrp:"MRP mein GST pehle se shamil hota hai. MRP ke upar alag se GST lena galat hai.",
+    goods:"Is item par sahi GST rate "+r.rate+"% hai (Notification 9/2025, 22 Sep 2025 se)."};
+  var verdict,cls="";
+  if(r.extra>0.5){verdict="₹"+r.extra.toLocaleString("en-IN")+" EXTRA LIYA GAYA";}
+  else if(r.svcExtra>0){verdict="SERVICE CHARGE ZABARDASTI? YE VOLUNTARY HAI";}
+  else{verdict="BILL SAHI HAI ✓";cls=" ok";}
+  var h="<h3>RATEPROOF</h3><p class='rsub'>"+names[place]+" · BILL CHECK</p>";
+  h+="<div class='rline'><span>Bill amount</span><span>"+rs(sub)+"</span></div>";
+  h+="<div class='rline"+(r.extra>0.5?" bad":"")+"'><span>GST charged</span><span>"+rs(gst)+"</span></div>";
+  if(svc>0)h+="<div class='rline bad'><span>Service charge</span><span>"+rs(svc)+"</span></div>";
+  h+="<div class='rline dash good'><span>Sahi GST ("+r.rate+"%)</span><span>"+rs(r.correct)+"</span></div>";
+  if(r.extra>0.5)h+="<div class='rline bad'><span>Extra liya gaya</span><span>"+rs(r.extra)+"</span></div>";
+  h+="<div class='rverdict"+cls+"'>"+verdict+"</div>";
+  h+="<p class='rwhy'>"+why[place]+(svc>0?" Service charge dena ya na dena aapki marzi hai — zabardasti nahi le sakte.":"")+"</p>";
+  document.getElementById("receipt").innerHTML=h;
+}
+document.getElementById("places").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  place=e.target.dataset.place;
+  document.querySelectorAll("#places button").forEach(function(b){b.classList.toggle("on",b===e.target);});
+  document.getElementById("goodsWrap").hidden = place!=="goods";
+  renderBill();
+});
+document.getElementById("billCheck").addEventListener("click",renderBill);
+["bSub","bGst","bSvc","bItem"].forEach(function(id){document.getElementById(id).addEventListener("input",renderBill);});
+renderBill(); /* sample auto-plays: Rs1,000 cafe bill, 18% charged, 5% correct, Rs130 extra */
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target);}}),{threshold:.4});
 document.querySelectorAll(".fill").forEach(f=>io.observe(f));
 </script></body></html>

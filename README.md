@@ -44,7 +44,19 @@ the unknown-item verdict (`docs/demo-amendment-output.txt`).
 
 ## What it does
 
-- Upload an item master / price list (CSV). Real masters are messy, so
+Two audiences, one graph:
+
+- **Everyone who pays a bill (free): "Check your bill" on the site.**
+  Cafe/restaurant GST is 5% — a ₹1,000 bill charged 18% GST means ₹130
+  extra taken in GST's name. Enter the bill, get a plain-language
+  verdict: sahi hai, or exactly how much extra was charged. Covers
+  cafe/restaurant (5%), specified hotel premises (18%), packaged MRP
+  items (GST already inside MRP), shop items from the rate graph, and
+  service charge (voluntary by law, CCPA 2022). Rules verified and
+  sourced in `docs/consumer-gst-rules.md`. This is the wedge: free,
+  shareable, no GST knowledge needed.
+- **Businesses that make bills (paid): item-list audit.** Upload an
+  item master / price list (CSV). Real masters are messy, so
   matching handles shop names ("paneer", "Amul Cheese 500g"), brands, pack
   sizes, typos, HSN codes and header aliases; decorated rates ("GST 18%")
   and Indian dates (05/10/2025) parse, bad cells are flagged, never crash.
