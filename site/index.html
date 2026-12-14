@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RateProof — ₹130 extra, chup-chaap. Check your bill.</title>
+<title>RateProof — One GST engine. Every bill, every list, every change.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -305,13 +305,57 @@ footer .caveats{color:#c9dbf8;font-size:13.5px}
 .foot-stamp{display:inline-block;margin-top:var(--s3);border:3px solid var(--red);color:#ff6a5c;
 font:700 12px var(--mono);letter-spacing:.16em;padding:var(--s2) var(--s3);transform:rotate(-4deg)}
 @media(max-width:900px){.bill{grid-template-columns:1fr}.places{grid-template-columns:1fr 1fr}#billCheck{width:100%}}
+
+/* ===== wholesome system: one engine, three faces ===== */
+.system{margin-top:var(--s6);border:2px dashed var(--line);padding:var(--s5);background:rgba(2,8,26,.55)}
+.system h2{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase;color:#fff}
+.system h2 .serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--sky);margin-left:.14em}
+.system .sys-sub{color:var(--dim);font-size:16px;line-height:1.55;max-width:64ch;margin-top:var(--s3)}
+.engine{margin-top:var(--s5);border:3px solid #fff;padding:var(--s4);display:grid;grid-template-columns:auto 1fr auto;gap:var(--s4);align-items:center;background:linear-gradient(90deg,rgba(18,183,106,.14),rgba(10,47,110,.35))}
+.engine .eng-k{font:700 11px var(--mono);letter-spacing:.18em;color:#2ee59d}
+.engine h3{font-size:26px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.engine p{color:var(--dim);font-size:14px;line-height:1.55;margin-top:var(--s1)}
+.engine .eng-flow{font:700 12px/2 var(--mono);color:var(--ice);text-align:right}
+.engine .eng-flow b{color:#2ee59d}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s3)}
+.face{border-top:3px solid #fff;padding:var(--s4) var(--s3);background:rgba(219,233,255,.05);text-decoration:none;display:block;transition:.2s}
+.face:hover{background:rgba(219,233,255,.11);transform:translateY(-3px)}
+.face .f-no{font:700 11px var(--mono);letter-spacing:.16em;color:var(--sky)}
+.face h3{font-size:24px;font-weight:900;color:#fff;margin:var(--s2) 0}
+.face p{color:var(--dim);font-size:14px;line-height:1.55}
+.face .f-who{font:700 11px var(--mono);letter-spacing:.12em;margin-top:var(--s3);color:#2ee59d}
+.face .f-who.pays{color:var(--amber)}
+.proof-layer{margin-top:var(--s3);border:1.5px dashed var(--line);padding:var(--s4);display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:center}
+.proof-layer h3{font-size:20px;font-weight:900;color:#fff}
+.proof-layer p{color:var(--dim);font-size:14px;line-height:1.55;margin-top:var(--s1)}
+.proof-layer code{margin-top:0;font-size:12.5px}
+.face-tag{font:700 11px var(--mono);letter-spacing:.18em;color:#2ee59d}
+.watch{margin-top:var(--s6);background:linear-gradient(180deg,#ffffff,#edf3ff);color:var(--ink);padding:var(--s5);box-shadow:0 34px 74px rgba(0,0,0,.5);transform:rotate(-.3deg)}
+.watch-head{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.watch-head h2{font-size:30px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;word-spacing:.14em}
+.watch-head p{font:400 12px/1.6 var(--mono);color:#54688c}
+.watch-grid{display:grid;grid-template-columns:1fr 360px;gap:var(--s5);margin-top:var(--s4);align-items:start}
+.notif{border:2px dashed #a9bede;padding:var(--s4);font:400 13px/1.7 var(--mono);color:#3d5178;background:#f4f8ff}
+.notif b{color:var(--ink)}
+.watch-actions{display:flex;gap:var(--s2);margin-top:var(--s3)}
+.watch-actions button{flex:1;font:900 14px var(--disp);padding:var(--s3);cursor:pointer;border:2px solid var(--deep);border-radius:4px}
+#ingestBtn{background:var(--red);border-color:var(--red);color:#fff}
+#ingestBtn:disabled{background:#8aa0c2;border-color:#8aa0c2;cursor:default}
+#watchReset{background:transparent;color:#54688c;border-color:#a9bede}
+.alert{border:4px solid var(--red);color:#c81e10;padding:var(--s4);transform:rotate(-2deg);background:rgba(255,46,31,.06)}
+.alert h3{font:900 24px var(--disp);letter-spacing:-.01em}
+.alert p{font:400 13px/1.7 var(--mono);color:#3d5178;margin-top:var(--s2)}
+.alert.calm{border-color:var(--green);color:#0a7a4b;background:rgba(18,183,106,.06);transform:none}
+.wrow{display:grid;grid-template-columns:1fr 84px 110px 132px;gap:var(--s3);align-items:center;padding:var(--s3);border-bottom:1px dashed #c3d3ef}
+.wrow .item{font-weight:700;font-size:16px}.wrow .item small{display:block;font:400 11px var(--mono);color:#54688c;margin-top:2px}
+@media(max-width:900px){.faces,.proof-layer,.watch-grid,.engine{grid-template-columns:1fr}.engine .eng-flow{text-align:left}.wrow{grid-template-columns:1fr 64px 92px}.wrow .verdict{display:none}}
 </style></head><body><div class="wrap">
-<nav><div class="logo">RATE<i>proof</i></div><div class="tag">GST SLABS CHANGED · 22 SEP 2025</div>
+<nav><div class="logo">RATE<i>proof</i></div><div class="tag">ONE GST ENGINE · BILL · LIST · WATCH</div>
 <a class="cta" href="#bill">CHECK YOUR BILL</a></nav>
 
 <header class="hero bill" id="bill" aria-label="Check your bill">
 <div>
-<p class="kicker">CHECK YOUR BILL · FREE · NO GST KNOWLEDGE NEEDED</p>
+<p class="kicker">FACE 01 · BILL CHECK · FREE · NO GST KNOWLEDGE NEEDED</p>
 <h1>Your bill<br>may be <span class="lie">lying</span><br>about <span class="serif">GST.</span></h1>
 <p class="sub" style="margin:var(--s4) 0">Cafe mein khana ₹1,000 ka. GST ke naam par ₹180 kata. Sahi GST sirf ₹50 tha — <b>Extra paisa, chup-chaap.</b>
 <b>Apna bill daalo — 5 second mein pata chalega extra kitna liya gaya.</b></p>
@@ -338,6 +382,36 @@ font:700 12px var(--mono);letter-spacing:.16em;padding:var(--s2) var(--s3);trans
 </div>
 <div class="receipt-wrap"><div class="receipt" id="receipt" aria-live="polite"></div></div>
 </header>
+
+<section class="system" aria-label="One GST engine, three faces">
+<p class="face-tag">THE SYSTEM · NOT THREE TOOLS — ONE ENGINE</p>
+<h2 style="margin-top:var(--s3)">One GST engine.<br>Every bill, every list,<br>every <span class="serif">change.</span></h2>
+<p class="sys-sub">GST ki duniya mein ek hi sach hai — sarkar ka notification. RateProof usi ko ek engine mein badalta hai: har rate versioned, purana rate retired (mitaya nahi), har jawab ke saath saboot. Ussi ek engine ke teen chehre hain — aam aadmi ke liye, business ke liye, aur kal ke badlav ke liye.</p>
+<div class="engine">
+<div><p class="eng-k">THE ENGINE</p><h3>Notification graph</h3>
+<p>SelfGraph turns notification text into versioned facts; HydraDB holds them. New rate retires the old — an old bill still gets its old rate, correctly.</p></div>
+<div></div>
+<p class="eng-flow">notification text → <b>SelfGraph</b><br>versioned graph → <b>HydraDB</b><br>date-correct verdict + <b>proof</b></p>
+</div>
+<div class="faces">
+<a class="face" href="#bill"><span class="f-no">FACE 01</span><h3>Bill Check</h3>
+<p>Cafe ka bill, MRP wala packet, dukaan ki parchi — GST ke naam par extra to nahi liya? Paanch second mein faisla, bina GST padhe.</p>
+<p class="f-who">AAM AADMI · FREE</p></a>
+<a class="face" href="#audit"><span class="f-no">FACE 02</span><h3>List Audit</h3>
+<p>Poori item list ek saath — har galat rate flag, sahi rate aur notification ka saboot saath. Notice se pehle pakdo.</p>
+<p class="f-who pays">SHOP · COMPANY · CA · PAID</p></a>
+<a class="face" href="#watch"><span class="f-no">FACE 03</span><h3>Rate Watch</h3>
+<p>Kal naya notification aaya to? Engine badlav pakadta hai, tumhari list mein jo items phanse hain unpar alert — bill galat banne se pehle.</p>
+<p class="f-who pays">BUSINESS · PAID</p></a>
+</div>
+<div class="proof-layer">
+<div><h3>Proof layer — billing software ke andar</h3>
+<p>Har verdict machine-readable hai: rate, retirement date, notification, source passage. Billing software bill banate waqt hi jaanch sakta hai — galat slab counter par hi rukega.</p></div>
+<code>make audit   # CSV in → flagged lines + proof
+# verdict: {item, listed, correct,
+#   verdict, notification, retired_on}</code>
+</div>
+</section>
 <div class="hero-stats" style="margin-top:var(--s6)">
 <div class="hstat"><div class="n red">69.2%</div><p>VECTOR RAG RANKS A RETIRED VERSION FIRST</p></div>
 <div class="hstat"><div class="n green">0%</div><p>STALE-FIRST, RATEPROOF GRAPH</p></div>
@@ -359,6 +433,7 @@ font:700 12px var(--mono);letter-spacing:.16em;padding:var(--s2) var(--s3);trans
 
 
 <section class="console" id="audit">
+<p class="face-tag" style="color:#0a7a4b;margin-bottom:var(--s2)">FACE 02 · LIST AUDIT · SHOP / COMPANY / CA</p>
 <div class="console-head"><h2>Audit your list</h2><p>178 REAL ITEMS · RUNS IN YOUR BROWSER</p>
 <div class="dial" id="dial"><button data-d="pre">BILL: 10 SEP 2025</button><button data-d="post" class="on">BILL: TODAY</button></div></div>
 <div class="colhead"><span>ITEM · PROOF</span><span>LISTED</span><span>CORRECT</span><span style="text-align:right">VERDICT</span></div>
@@ -373,6 +448,27 @@ font:700 12px var(--mono);letter-spacing:.16em;padding:var(--s2) var(--s3);trans
 <button class="ghost" id="replay">REPLAY</button></div>
 <p class="summary" id="summary"></p>
 <p class="hint">Matching runs against 178 real GST items from Notification 9/2025-Central Tax (Rate). The full product audits the whole item master via CSV.</p>
+</section>
+
+
+<section class="watch" id="watch" aria-label="Rate Watch demo">
+<p class="face-tag" style="color:#0a7a4b">FACE 03 · RATE WATCH · BADLAV AANE PAR ALERT</p>
+<div class="watch-head" style="margin-top:var(--s2)"><h2>Rate Watch</h2>
+<p>DEMO — hypothetical amendment, labelled. Same engine, same list: watch what flips.</p></div>
+<div class="watch-grid">
+<div>
+<div class="colhead" style="grid-template-columns:1fr 84px 110px 132px"><span>WATCHED ITEM</span><span>YOUR LIST</span><span>ENGINE</span><span style="text-align:right">STATUS</span></div>
+<div id="watchRows"></div>
+<div class="notif" style="margin-top:var(--s4)"><b>Notification No. 3/2027-Central Tax (Rate)</b> [demo] — effective 1 April 2027: 0406 Cheese attracts <b>18%</b> total GST. Before 1 April 2027 it attracted 5% under Notification 9/2025.</div>
+<div class="watch-actions">
+<button id="ingestBtn">INGEST DEMO NOTIFICATION →</button>
+<button id="watchReset">RESET</button>
+</div>
+<p class="hint">In the product this ingest is SelfGraph <i>insert.text</i> over the real notification, with a <i>diff()</i> audit trail — run it: <b>make demo</b>. Old invoices keep their old rate; only future bills flip.</p>
+</div>
+<div class="alert calm" id="watchAlert"><h3>All quiet.</h3>
+<p>Your list matches the engine. Jab notification badlega, yahin alert aayega — kaunsi line, kitna farq, kis notification se.</p></div>
+</div>
 </section>
 
 <section class="chapter">
@@ -410,13 +506,13 @@ font:700 12px var(--mono);letter-spacing:.16em;padding:var(--s2) var(--s3);trans
 <section class="chapter">
 <div class="chapter-head"><span class="no">04</span><h2>Who pays, <span class="serif">why</span></h2></div>
 <div class="gtm">
-<div><b>Who exactly</b><span>Two audiences: everyone who pays a bill (free check) + CA firms, billing software and D2C finance (paid audit).</span></div>
+<div><b>Who exactly</b><span>One engine, three faces: everyone who pays a bill (free Bill Check) + shop/company/CA list audit and Rate Watch (paid) + billing software on the proof layer.</span></div>
 <div><b>How painful</b><span>Consumer: ₹130 extra on a ₹1,000 cafe bill, silently. Business: wrong slab = ITC mismatch = notice risk, on every bill.</span></div>
-<div><b>Workflow</b><span>Consumer: enter bill, get verdict. Business: export item master → audit → fix flagged lines with proof → re-audit on every amendment.</span></div>
+<div><b>Workflow</b><span>Consumer: enter bill, get verdict. Business: audit the list once, then Rate Watch flags every future amendment against that same list — no re-audit by hand.</span></div>
 <div><b>How they find it</b><span>Free bill-check spreads by word of mouth and shares; businesses arrive via CA communities and billing-platform partnerships.</span></div>
 <div><b>Why the benchmark proves it</b><span>69.2% stale-first is the exact failure behind wrong rates — old documents outranking new law.</span></div>
-<div><b>Wedge</b><span>Free consumer checker is the wedge; paid audit add-on beside existing billing — no rip-and-replace.</span></div>
-<div><b>Pricing</b><span>Consumer check free. Business ₹499–999/month assumption, anchored to Zoho Books / ClearTax / Tally price points (aggregator-reported).</span></div>
+<div><b>Wedge</b><span>Free Bill Check is the wedge everyone shares; List Audit + Rate Watch are the paid system beside existing billing — no rip-and-replace.</span></div>
+<div><b>Pricing</b><span>Bill Check free forever. Business system (audit + watch) ₹499–999/month assumption, anchored to Zoho Books / ClearTax / Tally price points (aggregator-reported). Proof-layer API priced per billing platform — assumption.</span></div>
 <div><b>Run it yourself</b><span>Every number on this page reruns from the repo.</span></div>
 </div>
 <code>make data        # pinned benchmark download
@@ -579,6 +675,46 @@ document.getElementById("places").addEventListener("click",function(e){
 document.getElementById("billCheck").addEventListener("click",renderBill);
 ["bSub","bGst","bSvc","bItem"].forEach(function(id){document.getElementById(id).addEventListener("input",renderBill);});
 renderBill(); /* sample auto-plays: Rs1,000 cafe bill, 18% charged, 5% correct, Rs130 extra */
+
+
+/* ---- Face 03: Rate Watch (demo amendment, labelled) ----
+Same slice + same matching as List Audit. Demo notification moves
+Cheese 5% -> 18% effective 1 Apr 2027 (mirrors src/demo_amendment.py,
+make demo). Client-side simulation of the engine's diff: only future
+bills flip, old invoices keep the old rate. */
+const WATCH=[["Cheese",5],["Butter, ghee, butter oil and dairy spreads",5],["Hair oil and shampoo",5],["Mobile phones and smartphones",18]];
+let watchIngested=false;
+function renderWatch(){
+  const box=document.getElementById("watchRows");box.innerHTML="";
+  let flagged=0;
+  WATCH.forEach(function(w){
+    const s=matchItem(w[0]);const listed=w[1];
+    let engine=s?s[3]:null, status, cls;
+    if(watchIngested && s && norm(s[0])==="cheese") engine=18;
+    if(engine===null){status="UNKNOWN";cls="v-dep";}
+    else if(listed===engine){status="✓ IN SYNC";cls="v-ok";}
+    else{status="⚠ RATE MOVED";cls="v-bad";flagged++;}
+    const d=document.createElement("div");d.className="wrow";
+    d.innerHTML='<div class="item">'+(s?s[0]:w[0])+'<small>HSN '+(s?s[1]:"—")+(watchIngested&&s&&norm(s[0])==="cheese"?" · 3/2027-Central Tax (Rate) [demo]":" · "+(s?s[4]:""))+'</small></div>'
+      +'<div class="cell listed'+(cls==="v-bad"?" struck":"")+'">'+listed+'%</div>'
+      +'<div class="cell correct">'+(engine===null?"—":engine+"%")+'</div>'
+      +'<span class="verdict '+cls+'">'+status+'</span>';
+    box.appendChild(d);
+  });
+  const alert=document.getElementById("watchAlert");
+  if(watchIngested){
+    alert.className="alert";
+    alert.innerHTML="<h3>1 line phansi hai.</h3><p>Cheese 5% → <b>18%</b> from 1 Apr 2027 [demo notification]. Tumhari list abhi bhi 5% par hai — April ke baad har cheese bill galat banega. Baaki "+(WATCH.length-flagged)+" lines in sync. Purane bill? Unpar purana rate hi sahi rahega.</p>";
+  }else{
+    alert.className="alert calm";
+    alert.innerHTML="<h3>All quiet.</h3><p>Your list matches the engine. Jab notification badlega, yahin alert aayega — kaunsi line, kitna farq, kis notification se.</p>";
+  }
+  document.getElementById("ingestBtn").disabled=watchIngested;
+  document.getElementById("ingestBtn").textContent=watchIngested?"NOTIFICATION INGESTED ✓":"INGEST DEMO NOTIFICATION →";
+}
+document.getElementById("ingestBtn").addEventListener("click",function(){watchIngested=true;renderWatch();});
+document.getElementById("watchReset").addEventListener("click",function(){watchIngested=false;renderWatch();});
+renderWatch();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target);}}),{threshold:.4});
 document.querySelectorAll(".fill").forEach(f=>io.observe(f));
