@@ -1,6 +1,6 @@
 # RateProof
 
-**Notice aaya hai? 50 clients, 25,000 lines — RateProof flags every wrong rate with its notification proof, in minutes.**
+**The notice has arrived. 50 clients, 25,000 lines — RateProof flags every wrong rate with its notification proof, in minutes.**
 
 Built for CA firms: one person, one moment (rate change or tax notice), one pain — thousands of lines plus date-specific proof that search cannot give. Search gives today's rate; a notice asks why that rate was right on that date.
 

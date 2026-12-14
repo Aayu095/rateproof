@@ -389,6 +389,71 @@ border-bottom:2px solid var(--green);animation:scan 3.6s ease-in-out infinite;po
 text-align:center;padding:var(--s3);transform:rotate(-3deg);animation:verdictslam .45s 3.6s cubic-bezier(.2,1.8,.4,1) both}
 @media(max-width:900px){.notice-hero{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+
+/* ===== CASE FILE — CA dossier identity ===== */
+:root{--paper:#f7f0dd;--ink:#191510;--dim:#5c5342;--line:rgba(25,21,16,.28);--red:#c02718;--green:#0a7a4b;--amber:#9a6a06;--sky:#8a2f23}
+body{color:var(--ink);background:radial-gradient(900px 500px at 85% -5%,rgba(192,39,24,.08),transparent 60%),linear-gradient(180deg,#f3ead8,#eadfc6 55%,#e2d3b4)}
+body::before{background-image:radial-gradient(rgba(25,21,16,.07) 1px,transparent 1.4px)}
+body::after{content:"CASE FILE · GST NOTICE";color:rgba(192,39,24,.35)}
+nav{border-bottom:3px double var(--ink)}
+.logo{color:var(--ink);text-shadow:none}.logo i{color:var(--red)}
+nav .tag{color:var(--dim)} nav .cta{background:var(--red);box-shadow:3px 3px 0 var(--ink)}
+.kicker{color:var(--red)} h1{color:var(--ink);font-size:clamp(40px,5vw,66px)}
+h1 .serif{color:var(--red)} .sub{color:#3d362a}.sub b{color:var(--ink)}
+.notice-hero{padding:var(--s5) 0 var(--s4);gap:var(--s5);align-items:start}
+.steps3 div{border-top:3px solid var(--ink);position:relative}
+.steps3 div:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:34px;font:700 20px var(--mono);color:var(--red)}
+.steps3 span{color:var(--red);-webkit-text-stroke:0}
+.steps3 b{color:var(--ink)} .steps3 p{color:var(--dim);min-height:38px}
+.hero-cta{box-shadow:4px 4px 0 var(--ink)}
+.bill-note{color:var(--dim)}
+.notice{background:linear-gradient(180deg,#fffdf6,#f7f0dd);border:1.5px solid #cbbd9c;box-shadow:8px 8px 0 rgba(25,21,16,.18);padding:var(--s4);transform:rotate(1deg)}
+.notice::after{content:"";position:absolute;left:14px;top:0;bottom:0;width:14px;background:radial-gradient(circle at 7px 60px,#e2d3b4 6px,transparent 7px),radial-gradient(circle at 7px 50%,#e2d3b4 6px,transparent 7px),radial-gradient(circle at 7px calc(100% - 60px),#e2d3b4 6px,transparent 7px)}
+.notice>*{margin-left:22px}
+.sline{padding:5px 8px;font-size:13.5px}
+.scanbar{animation:scanonce 3.6s ease-in-out 1 forwards}
+@keyframes scanonce{0%{transform:translateY(-40px);opacity:1}80%{transform:translateY(215px);opacity:1}100%{transform:translateY(215px);opacity:0}}
+.n-stamp{margin-top:var(--s3);padding:10px}
+.hero-counters{grid-column:1/-1;margin-top:0;border-top:2px dashed var(--line);padding-top:var(--s3);text-align:left}
+.hero-counters b{color:var(--ink)} .hero-counters span{color:var(--dim)}
+.stats-label{font:700 11px var(--mono);letter-spacing:.18em;color:var(--red);margin-top:var(--s5)}
+.hero-stats{margin-top:var(--s3)!important}
+.hstat{border-top:3px solid var(--ink)} .hstat .n{color:var(--ink)} .hstat .n.red{color:var(--red)} .hstat .n.green{color:var(--green)} .hstat p{color:var(--dim)}
+.console,.watch{background:linear-gradient(180deg,#fffdf6,#f7f0dd);border:1.5px solid #cbbd9c;box-shadow:8px 8px 0 rgba(25,21,16,.16);transform:none;position:relative}
+.face-tag{display:inline-block;background:var(--ink);color:#f7f0dd!important;padding:6px 14px 6px 10px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
+.cell.listed.struck::after{height:2px;top:56%}
+.cell.correct.dep{font-size:20px;font-family:var(--disp);white-space:nowrap}
+.verdict{width:140px}
+.drop{padding:var(--s4);border-color:var(--red);background:rgba(192,39,24,.05)}
+.drop:hover,.drop.over{background:rgba(192,39,24,.11)}
+.paste-label{display:block;font:700 11px var(--mono);letter-spacing:.14em;color:#5c5342;margin-top:var(--s4)}
+textarea{background:#fffdf6;border-color:#cbbd9c} textarea::placeholder{color:#a2937a;font-style:italic}
+.summary{margin:var(--s4) 0 var(--s2)}
+.stage{background:#191510;border:2px solid #191510;box-shadow:8px 8px 0 rgba(25,21,16,.25);margin-top:var(--s6);padding:var(--s5)}
+.stage::before{font-size:64px;bottom:auto;top:12px;right:20px;-webkit-text-stroke:1px rgba(247,240,221,.22)}
+.scrub-hint{color:#cbbd9c}
+.system{background:rgba(255,253,246,.55);border:1.5px solid #cbbd9c}
+.system h2,.chapter-head h2,.chain,.who h3,.big .n,.step h3{color:var(--ink)}
+.system h2 .serif,.chapter-head h2 .serif,.chain .arr{color:var(--red)}
+.system .sys-sub,.engine p,.face p,.proof-layer p,.who p,.big p,.step p,.gtm span{color:#3d362a}
+.engine{border-color:var(--ink);grid-template-columns:1fr auto;background:linear-gradient(90deg,rgba(10,122,75,.12),rgba(192,39,24,.07))}
+.engine h3,.face h3,.proof-layer h3{color:var(--ink)} .engine .eng-flow{color:var(--ink)}
+.face{border-top:3px solid var(--ink);background:rgba(255,253,246,.7)} .face:hover{background:#fffdf6}
+.face .f-no,.who .who-no,.gtm b,.chapter-head .no{color:var(--red)}
+.proof-layer{border-color:#cbbd9c} .proof-layer code,code{background:#191510;color:#7ee2b8;max-width:none}
+.watch{padding:var(--s5)} #watchReset{flex:.45}
+.chapter-head{border-bottom:3px double var(--ink)}
+.chain{background:rgba(192,39,24,.07);border-color:rgba(192,39,24,.5)}
+.who article,.big,.step{border-top:3px solid var(--ink)}
+.bar label{color:var(--dim)} .bar .val{color:var(--ink)} .track{background:rgba(25,21,16,.14);position:relative}
+.f-graph{background:var(--green)} .big .n.green{color:var(--green)}
+.step .no{color:var(--red);-webkit-text-stroke:0} .step h3{min-height:64px}
+.gtm div{border-bottom:1px dashed var(--line)}
+footer{border-top:3px double var(--ink)} footer .caveats{color:#3d362a} footer .caveats b{color:var(--ink)}
+footer .foot-brand{color:var(--ink)} footer .foot-brand i{color:var(--red)} footer .foot-meta{color:var(--dim)}
+footer a{color:var(--red);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.foot-stamp{color:var(--red);border-color:var(--red)}
+@media(max-width:900px){.steps3 div:not(:last-child)::after{display:none}.step h3{min-height:0}}
 </style></head><body><div class="wrap">
 <nav><div class="logo">RATE<i>proof</i></div><div class="tag">FOR CA FIRMS · LIST AUDIT · NOTICE PROOF</div>
 <a class="cta" href="#audit">AUDIT A LIST →</a></nav>
@@ -396,9 +461,9 @@ text-align:center;padding:var(--s3);transform:rotate(-3deg);animation:verdictsla
 <header class="hero notice-hero" aria-label="GST notice moment">
 <div>
 <p class="kicker">FOR CA FIRMS · GST RATE CHANGED 22 SEP 2025</p>
-<h1>Notice<br>aaya <span class="serif">hai.</span></h1>
-<p class="sub" style="margin:var(--s4) 0"><b>50 clients. 25,000 lines.</b> Rate badal gaya — kaun si linein galat hain, sahi rate kya hai, aur saboot kahan hai?
-Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p>
+<h1>The notice<br>has <span class="serif">arrived.</span></h1>
+<p class="sub" style="margin:var(--s4) 0"><b>50 clients. 25,000 lines.</b> Rates changed — which lines are now wrong, what is correct, and where is the proof?
+Search gives today's rate. <b>A notice asks for proof for that date.</b></p>
 <div class="steps3">
 <div><span>1</span><b>Upload list</b><p>Client item master, CSV</p></div>
 <div><span>2</span><b>Flags + proof</b><p>Wrong lines, notification attached</p></div>
@@ -419,35 +484,37 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 <div class="sline"><span>UHT milk · HSN 0401</span><b>5%</b><i class="flag">⚠</i></div>
 <div class="scanbar"></div>
 </div>
-<div class="n-count"><div><b data-count="50">0</b><span>CLIENTS</span></div>
 <div><b data-count="25000">0</b><span>LINES</span></div>
 <div><b>1</b><span>PROOF PACK</span></div></div>
 <div class="n-stamp">PROOF ATTACHED ✓</div>
 </div></div>
+<div class="n-count hero-counters"><div><b data-count="50">0</b><span>CLIENTS</span></div>
 </header>
-<div class="hero-stats" style="margin-top:var(--s6)">
+<p class="stats-label">BENCHMARK EVIDENCE — OFFICIAL TEST SPLIT, RERUNNABLE WITH make eval</p>
+<div class="hero-stats">
 <div class="hstat"><div class="n red">69.2%</div><p>VECTOR RAG RANKS A RETIRED VERSION FIRST</p></div>
 <div class="hstat"><div class="n green">0%</div><p>STALE-FIRST, RATEPROOF GRAPH</p></div>
 <div class="hstat"><div class="n">133/140</div><p>GST ANSWERS DATE-CORRECT, 0 STALE</p></div>
 </div>
 
 <section class="console" id="audit">
-<p class="face-tag" style="color:#0a7a4b;margin-bottom:var(--s2)">STEP 01–02 · LIST AUDIT → NOTICE PROOF PACK</p>
+<p class="face-tag" style="color:#0a7a4b;margin-bottom:var(--s2)">STEPS 1–2 · LIST AUDIT → NOTICE PROOF PACK</p>
 <div class="console-head"><h2>Audit a client list</h2><p>178 REAL ITEMS IN THIS DEMO · RUNS IN YOUR BROWSER</p>
 <div class="dial" id="dial"><button data-d="pre">BILL: 10 SEP 2025</button><button data-d="post" class="on">BILL: TODAY</button></div></div>
 <div class="colhead"><span>ITEM · PROOF</span><span>LISTED</span><span>CORRECT</span><span style="text-align:right">VERDICT</span></div>
 <div class="rows" id="rows"></div>
-<div class="drop" id="drop"><b>Drop your item list here</b>
+<div class="drop" id="drop"><b>⬆ Drop your item list here</b>
 <span>CSV — item, rate, date · or click to choose · nothing leaves your browser</span>
 <input type="file" id="file" accept=".csv,text/csv,text/plain" hidden></div>
-<textarea id="paste" placeholder="…or paste your list, one line each:&#10;Cheese, 12&#10;Amul Cheese 500g, 12%&#10;Hair oil, 18, 2025-10-05&#10;Yachts, 28"></textarea>
+<label class="paste-label" for="paste">OR PASTE YOUR LIST — ONE LINE EACH (EXAMPLE BELOW)</label>
+<textarea id="paste" placeholder="Example:&#10;Cheese, 12&#10;Amul Cheese 500g, 12%&#10;Hair oil, 18, 2025-10-05&#10;Yachts, 28"></textarea>
 <div class="actions">
 <button class="primary" id="check">AUDIT MY LIST →</button>
 <button class="ghost" id="sample">SAMPLE LIST</button>
-<button class="ghost" id="replay">REPLAY</button></div>
+<button class="ghost" id="replay" title="Replay the sample audit animation">REPLAY DEMO</button></div>
+<p class="summary" id="summary"></p>
 <div class="actions"><button class="primary" id="proofPack" style="background:var(--red);border-color:var(--red)">⬇ DOWNLOAD NOTICE PROOF PACK</button></div>
 <p class="hint">Proof pack = printable file with every flagged line: listed rate, correct rate, notification, effective date. Ready to attach to a notice reply.</p>
-<p class="summary" id="summary"></p>
 <p class="hint">Matching runs against 178 real GST items from Notification 9/2025-Central Tax (Rate). The full product audits the whole item master via CSV.</p>
 </section>
 
@@ -461,7 +528,7 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 <span class="rate" id="rateNew">5<small>%</small></span><div class="stamp" id="stamp">RETIRED · 22 SEP 2025</div></div>
 <div class="scrub"><input type="range" id="scrub" min="0" max="100" value="100" aria-label="Bill date">
 <div class="scrub-labels"><span>10 SEP 2025 · <b>OLD RATE CORRECT</b></span><span><b>22 SEP 2025</b> · SLABS CHANGE</span><span>TODAY · <b>NEW RATE ONLY</b></span></div>
-<p class="scrub-hint">drag the date — watch the old rate retire, and every verdict below flip with it.</p></div>
+<p class="scrub-hint">drag the date — watch the old rate retire, and every verdict in the audit above flip with it.</p></div>
 </section>
 
 
@@ -477,26 +544,26 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 <p class="eng-flow">notification text → <b>SelfGraph</b><br>versioned graph → <b>HydraDB</b><br>date-correct verdict + <b>proof</b></p>
 </div>
 <div class="faces">
-<a class="face" href="#audit"><span class="f-no">STEP 01</span><h3>List Audit</h3>
+<a class="face" href="#audit"><span class="f-no">STEP 1</span><h3>List Audit</h3>
 <p>Upload a client item master. Every wrong line flagged in minutes — correct rate and notification attached.</p>
 <p class="f-who pays">CA FIRM · CORE</p></a>
-<a class="face" href="#audit"><span class="f-no">STEP 02</span><h3>Notice Proof Pack</h3>
+<a class="face" href="#audit"><span class="f-no">STEP 2</span><h3>Notice Proof Pack</h3>
 <p>One click: a printable pack for the reply — each flagged line, listed vs correct rate, notification, effective date.</p>
 <p class="f-who pays">NOTICE REPLY · CORE</p></a>
-<a class="face" href="#watch"><span class="f-no">STEP 03</span><h3>Rate Watch</h3>
+<a class="face" href="#watch"><span class="f-no">STEP 3</span><h3>Rate Watch</h3>
 <p>Next notification lands, the same list is rechecked. You hear which lines moved before the first wrong bill.</p>
 <p class="f-who pays">EVERY CHANGE · PAID</p></a>
 </div>
 <div class="proof-layer">
-<div><h3>Proof layer — billing software ke andar</h3>
-<p>Har verdict machine-readable hai: rate, retirement date, notification, source passage. Billing software bill banate waqt hi jaanch sakta hai — galat slab counter par hi rukega.</p></div>
+<div><h3>Proof layer — inside billing software</h3>
+<p>Every verdict is machine-readable: rate, retirement date, notification, source passage. Billing software can check the slab as the bill is made — the wrong rate stops at the counter.</p></div>
 <code>make audit   # CSV in → flagged lines + proof
 # verdict: {item, listed, correct,
 #   verdict, notification, retired_on}</code>
 </div>
 </section>
 <section class="watch" id="watch" aria-label="Rate Watch demo">
-<p class="face-tag" style="color:#0a7a4b">STEP 03 · RATE WATCH · BADLAV AANE PAR ALERT</p>
+<p class="face-tag" style="color:#0a7a4b">STEP 3 · RATE WATCH · ALERT ON EVERY CHANGE</p>
 <div class="watch-head" style="margin-top:var(--s2)"><h2>Rate Watch</h2>
 <p>DEMO — hypothetical amendment, labelled. Same engine, same list: watch what flips.</p></div>
 <div class="watch-grid">
@@ -511,26 +578,26 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 <p class="hint">In the product this ingest is SelfGraph <i>insert.text</i> over the real notification, with a <i>diff()</i> audit trail — run it: <b>make demo</b>. Old invoices keep their old rate; only future bills flip.</p>
 </div>
 <div class="alert calm" id="watchAlert"><h3>All quiet.</h3>
-<p>Your list matches the engine. Jab notification badlega, yahin alert aayega — kaunsi line, kitna farq, kis notification se.</p></div>
+<p>Your list matches the engine. When a notification changes, the alert appears here — which line, how much, and under which notification.</p></div>
 </div>
 </section>
 
 <section class="chapter">
-<div class="chapter-head"><span class="no">01</span><h2>Why it <span class="serif">matters</span></h2></div>
+<div class="chapter-head"><span class="no">SECTION 01</span><h2>Why it <span class="serif">matters</span></h2></div>
 <div class="chain">Rate changed <span class="arr">→</span> list outdated <span class="arr">→</span> <b>tax notice</b></div>
 <div class="who">
-<article><span class="who-no">WHO · 01 · PAYS</span><h3>CA firm staffer</h3><p>50 clients, 25,000 lines. Notice aaya to har line ka date-wise saboot chahiye — haath se nahi hota.</p></article>
-<article><span class="who-no">WHO · 02 · PAYS</span><h3>Company finance</h3><p>Item master ek baar audit, phir Rate Watch har badlav par alert. Galat slab bill mein jaane se pehle rukta hai.</p></article>
-<article><span class="who-no">WHO · 03 · PARTNER</span><h3>Billing software</h3><p>Proof layer API: bill bante waqt slab jaanch, notification ke saboot ke saath.</p></article>
+<article><span class="who-no">WHO · 01 · PAYS</span><h3>CA firm staffer</h3><p>50 clients, 25,000 lines. A notice needs date-wise proof for every line — impossible by hand.</p></article>
+<article><span class="who-no">WHO · 02 · PAYS</span><h3>Company finance</h3><p>Audit the item master once, then Rate Watch alerts on every change. The wrong slab stops before it reaches a bill.</p></article>
+<article><span class="who-no">WHO · 03 · PARTNER</span><h3>Billing software</h3><p>Proof layer API: slab checked as the bill is made, with notification proof attached.</p></article>
 </div></section>
 
 <section class="chapter">
-<div class="chapter-head"><span class="no">02</span><h2>Search guesses.<br>Graph <span class="serif">knows.</span></h2></div>
+<div class="chapter-head"><span class="no">SECTION 02</span><h2>Search guesses.<br>Graph <span class="serif">knows.</span></h2></div>
 <div class="bar"><label>VECTOR RAG — RETIRED VERSION RANKED FIRST</label>
 <div class="track"><div class="fill f-rag" data-w="69.2"></div></div><div class="val red">69.2%</div></div>
 <div class="bar"><label>STRONG BASELINE — RELEVANCE + RECENCY</label>
 <div class="track"><div class="fill f-strong" data-w="33.6"></div></div><div class="val amber">33.6%</div></div>
-<div class="bar"><label>RATEPROOF GRAPH</label>
+<div class="bar"><label>RATEPROOF GRAPH — NO STALE-FIRST ANSWERS</label>
 <div class="track"><div class="fill f-graph" data-w="0"></div></div><div class="val green">0.0%</div></div>
 <div class="bigrow">
 <div class="big"><div class="n green">86.2%</div><p>current version first, graph — vs 23.8% for hybrid RAG. 1,511 official test queries.</p></div>
@@ -539,7 +606,7 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 </div></section>
 
 <section class="chapter">
-<div class="chapter-head"><span class="no">03</span><h2>How it <span class="serif">works</span></h2></div>
+<div class="chapter-head"><span class="no">SECTION 03</span><h2>How it <span class="serif">works</span></h2></div>
 <div class="steps">
 <div class="step"><div class="no">1</div><h3>Notification text in</h3><p>Government rate notifications, dated. Blogs and old price lists are quarantined — never authority.</p></div>
 <div class="step"><div class="no">2</div><h3>SelfGraph builds the graph<span class="hero-tag">HERO</span></h3><p>LLM extraction turns text into versioned facts under a strict schema. A new rate retires the old one — never deletes it. Every amendment leaves a diff audit trail.</p></div>
@@ -548,7 +615,7 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 </div></section>
 
 <section class="chapter">
-<div class="chapter-head"><span class="no">04</span><h2>Who pays, <span class="serif">why</span></h2></div>
+<div class="chapter-head"><span class="no">SECTION 04</span><h2>Who pays, <span class="serif">why</span></h2></div>
 <div class="gtm">
 <div><b>Who exactly</b><span>CA firm staffers handling many clients' item masters. One person, one moment: rate change or tax notice.</span></div>
 <div><b>How painful</b><span>25,000 lines to recheck by hand, plus date-specific notification proof for the reply. Search gives today's rate — not proof for that date.</span></div>
@@ -571,7 +638,7 @@ make hydra-smoke # graph on a real HydraDB node</code>
 <footer>
 <p class="caveats"><b>Caveats, plainly.</b> Supersede-Bench is single-author (Nov 2026, not peer-reviewed), title/abstract only. The GST gold set is ours from public notifications — a 178-item slice, not an official split. Extraction precision 0.997 / recall 0.947 on prepared notification passages; raw schedule rows 1.0 / 0.76–0.81. GST RAG+LLM is already strong (135/140); graph+LLM is 137/140 with 3 stale — the graph's edge is audit, proof and date-correct retrieval. HydraDB runs as a local open-source node; retrieval there is slower (~1.9s/q) than embedded. <b>Not tax advice.</b></p>
 <div><div class="foot-brand">RATE<i>proof</i></div>
-<p class="foot-meta">github.com/Aayu095/rateproof<br>Notification 9/2025-Central Tax (Rate)<br>Slabs changed 22 Sep 2025</p><div class="foot-stamp">PROOF ATTACHED ✓</div></div>
+<p class="foot-meta"><a href="https://github.com/Aayu095/rateproof">github.com/Aayu095/rateproof ↗</a><br>Notification 9/2025-Central Tax (Rate)<br>Slabs changed 22 Sep 2025</p><div class="foot-stamp">PROOF ATTACHED ✓</div></div>
 </footer>
 </div>
 <script id="proofpack-lib">
@@ -632,7 +699,7 @@ const rows=document.getElementById("rows");
 function verdict(s,listed,dateStr){
   const pre=dateStr?dateStr<"2025-09-22":when==="pre";
   const correct=pre?s[2]:s[3];
-  if(correct===null) return {cls:"dep",v:"v-dep",label:"DEPENDS",tile:pre?"5% ≤ ₹1,000 · 12% above":"5% ≤ ₹2,500 · 18% above",proof:s[4]+" · threshold moved 22 Sep 2025"};
+  if(correct===null) return {cls:"dep",v:"v-dep",label:"DEPENDS",tile:pre?"5% / 12%":"5% / 18%",proof:s[4]+" · by value: "+(pre?"5% up to ₹1,000/piece, 12% above":"5% up to ₹2,500/piece, 18% above")};
   if(listed===correct) return {cls:"ok",v:"v-ok",label:"✓ CORRECT",tile:correct+"%",proof:pre?"old rate was right then":"matches notified rate"};
   return {cls:"new",v:"v-bad",label:"⚠ WRONG RATE",tile:correct+"%",proof:s[4]+" · retired 22 Sep 2025"};
 }
@@ -653,7 +720,7 @@ function addRow(name,listed,delay,dateStr){
 }
 function summarize(){
   const r=[...rows.children];const bad=r.filter(x=>x.dataset.v==="bad").length,ok=r.filter(x=>x.dataset.v==="ok").length,dep=r.filter(x=>x.dataset.v==="dep").length,unk=r.filter(x=>x.dataset.v==="unknown").length;
-  document.getElementById("summary").innerHTML=r.length?("Checked <i>"+r.length+" lines</i> · <b>"+bad+" wrong rate</b> · "+ok+" correct"+(dep?" · "+dep+" depends":"")+(unk?" · "+unk+" unknown":"")):"";
+  document.getElementById("summary").innerHTML=r.length?("Demo result — checked <i>"+r.length+" lines</i> · <b>"+bad+" wrong rate</b> · "+ok+" correct"+(dep?" · "+dep+" depends":"")+(unk?" · "+unk+" unknown":"")):"";
 }
 function play(lines){lastLines=lines||lastLines;lastResults=[];rows.innerHTML="";lastLines.forEach((s,i)=>addRow(s[0],s[1],250+i*320,s[2]));setTimeout(summarize,300+lastLines.length*320);}
 function parseList(text){
@@ -736,10 +803,10 @@ function renderWatch(){
   const alert=document.getElementById("watchAlert");
   if(watchIngested){
     alert.className="alert";
-    alert.innerHTML="<h3>1 line phansi hai.</h3><p>Cheese 5% → <b>18%</b> from 1 Apr 2027 [demo notification]. Tumhari list abhi bhi 5% par hai — April ke baad har cheese bill galat banega. Baaki "+(WATCH.length-flagged)+" lines in sync. Purane bill? Unpar purana rate hi sahi rahega.</p>";
+    alert.innerHTML="<h3>1 line is affected.</h3><p>Cheese 5% → <b>18%</b> from 1 Apr 2027 [demo notification]. Your list still says 5% — after April, every cheese bill will be wrong. The other "+(WATCH.length-flagged)+" lines are in sync. Old invoices keep their old rate, correctly.</p>";
   }else{
     alert.className="alert calm";
-    alert.innerHTML="<h3>All quiet.</h3><p>Your list matches the engine. Jab notification badlega, yahin alert aayega — kaunsi line, kitna farq, kis notification se.</p>";
+    alert.innerHTML="<h3>All quiet.</h3><p>Your list matches the engine. When a notification changes, the alert appears here — which line, how much, and under which notification.</p>";
   }
   document.getElementById("ingestBtn").disabled=watchIngested;
   document.getElementById("ingestBtn").textContent=watchIngested?"NOTIFICATION INGESTED ✓":"INGEST DEMO NOTIFICATION →";
