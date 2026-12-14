@@ -130,6 +130,7 @@ h1 .serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transf
 .dial button.on{background:#141210;color:#fff}
 .colhead,.row{display:grid;grid-template-columns:minmax(240px,1fr) 96px 210px 150px;gap:20px;align-items:center}
 .colhead{font:700 10px var(--mono);letter-spacing:.18em;color:#5a554b;padding:0 14px 12px;border-bottom:2px dashed #b9b0a0}
+.rows{max-height:560px;overflow-y:auto;scrollbar-width:thin}
 .colhead span:nth-child(2),.colhead span:nth-child(3){text-align:right}
 .row{padding:16px 14px;border-bottom:1px dashed #c9c1b0;opacity:0;transform:translateX(-24px)}
 .row.in{opacity:1;transform:none;transition:.55s cubic-bezier(.2,1.1,.3,1)}
@@ -596,7 +597,7 @@ function summarize(){
   const r=[...rows.children];const bad=r.filter(x=>x.dataset.v==="bad").length,ok=r.filter(x=>x.dataset.v==="ok").length,dep=r.filter(x=>x.dataset.v==="dep").length,unk=r.filter(x=>x.dataset.v==="unknown").length;
   document.getElementById("summary").innerHTML=r.length?("Demo result — checked <i>"+r.length+" lines</i> · <b>"+bad+" wrong rate</b> · "+ok+" correct"+(dep?" · "+dep+" depends":"")+(unk?" · "+unk+" unknown":"")):"";
 }
-function play(lines){lastLines=lines||lastLines;lastResults=[];rows.innerHTML="";lastLines.forEach((s,i)=>addRow(s[0],s[1],250+i*320,s[2]));setTimeout(summarize,300+lastLines.length*320);}
+function play(lines){lastLines=lines||lastLines;lastResults=[];rows.innerHTML="";const step=lastLines.length>30?0:Math.min(320,1200/Math.max(1,lastLines.length));lastLines.forEach((s,i)=>addRow(s[0],s[1],step?250+i*step:0,s[2]));summarize();}
 function parseList(text){
   const out=[];
   for(const line of text.split(/\r?\n/)){
