@@ -637,7 +637,10 @@ document.getElementById("scrub").addEventListener("input",e=>{
   const w=+e.target.value<50?"pre":"post";
   if(w!==when)setWhen(w);});
 document.getElementById("replay").onclick=()=>play();
-document.getElementById("sample").onclick=()=>play(SAMPLE);
+document.getElementById("sample").onclick=()=>{
+  document.getElementById("paste").value=SAMPLE.map(s=>s[0]+", "+s[1]).join("\n");
+  play(SAMPLE);};
+
 document.getElementById("check").onclick=()=>{
   const lines=parseList(document.getElementById("paste").value);
   if(lines.length)play(lines);else document.getElementById("summary").textContent="Paste at least one line like: Cheese, 12";};
@@ -692,12 +695,40 @@ renderWatch();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target);}}),{threshold:.4});
 document.querySelectorAll(".fill").forEach(f=>io.observe(f));
 
+function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function buildProofPack(results,opts){
+  var rows=(results&&results.length?results:[]).map(function(r){
+    return "<tr><td>"+escHtml(r.item)+"</td><td>"+escHtml(r.hsn||"—")+"</td><td>"+escHtml(r.listed)+"%</td><td>"+escHtml(r.correct)+"</td><td>"+escHtml(r.verdict)+"</td><td>"+escHtml(r.notification||"—")+"</td><td>"+escHtml(r.effective||"—")+"</td></tr>";
+  }).join("");
+  var flagged=(results||[]).filter(function(r){return /WRONG/i.test(r.verdict);}).length;
+  return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+    +"<title>RateProof — Notice Proof Pack</title>"
+    +"<style>body{font-family:Georgia,serif;margin:48px;color:#14120e}h1{font-size:32px;margin:0 0 8px}"
+    +"p{color:#444}table{border-collapse:collapse;width:100%;margin-top:24px;font-family:Arial,sans-serif;font-size:14px}"
+    +"th,td{border:1px solid #999;padding:8px 10px;text-align:left}th{background:#14120e;color:#fff}"
+    +".stamp{display:inline-block;border:3px solid #1a7f37;color:#1a7f37;padding:6px 14px;font-weight:bold;transform:rotate(-3deg);margin-top:28px}"
+    +"@media print{body{margin:24px}}</style></head><body>"
+    +"<h1>Notice Proof Pack</h1>"
+    +"<p>Prepared "+escHtml(opts&&opts.date?opts.date:"")+" · "+(results?results.length:0)+" lines checked · "+flagged+" wrong rate</p>"
+    +"<p>Each line below shows the listed rate, the correct notified rate, and the notification it comes from. Attach this pack to the notice reply.</p>"
+    +"<table><thead><tr><th>Item</th><th>HSN</th><th>Listed</th><th>Correct</th><th>Verdict</th><th>Notification</th><th>Effective</th></tr></thead>"
+    +"<tbody>"+rows+"</tbody></table>"
+    +"<p>Source: Notification 9/2025-Central Tax (Rate) and related GST rate notifications; slabs changed 22 Sep 2025. Demo slice: 178 items. Not tax advice.</p>"
+    +"<span class=\"stamp\">PROOF ATTACHED ✓</span>"
+    +"</body></html>";
+}
 document.getElementById("proofPack").addEventListener("click",function(){
+  var btn=this;
+  if(!lastResults.length)play(lastLines&&lastLines.length?lastLines:SAMPLE);
   var html=buildProofPack(lastResults,{date:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})});
-  var blob=new Blob([html],{type:"text/html"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="rateproof-notice-proof-pack.html";document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download="notice-proof-pack.html";a.rel="noopener";a.style.display="none";
+  document.body.appendChild(a);
+  a.click();
+  var label=btn.textContent;btn.textContent="⬇ PROOF PACK DOWNLOADED ✓";
+  setTimeout(function(){btn.textContent=label;URL.revokeObjectURL(url);a.remove();},4000);
 });
 document.querySelectorAll("[data-count]").forEach(function(el){
   var target=+el.dataset.count,start=null;
