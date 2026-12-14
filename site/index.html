@@ -237,6 +237,74 @@ footer .foot-meta{font:400 11px/1.8 var(--mono);color:var(--dim);margin-top:var(
 .stage{padding:var(--s5) var(--s4)}.console{padding:var(--s4)}
 nav .tag{display:none}body::after{display:none}
 }
+
+/* v5 polish — spacing scale, receipt feel, alignment */
+body::after{content:"₹130";opacity:.5}
+nav{padding:var(--s3) 0}
+.logo{font-size:24px;text-shadow:0 2px 14px rgba(125,180,255,.45)}
+.logo i{color:#a8ccff}
+nav .tag{color:#c9dbf8}
+.hero{padding:var(--s4) 0 var(--s3)}
+.kicker{margin-bottom:var(--s3)}
+h1{font-size:clamp(44px,5.6vw,74px);line-height:.92}
+h1 .serif{transform:none;vertical-align:baseline}
+h1 .lie::after{top:52%;left:0;right:0;transform:rotate(-1.5deg) scaleX(0)}
+@keyframes strike{to{transform:rotate(-1.5deg) scaleX(1)}}
+.bill{grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5)}
+.sub{font-size:17px;line-height:1.5;max-width:44ch;text-wrap:balance}
+.places{display:grid;grid-template-columns:1fr 1fr;max-width:560px}
+.places button{padding:10px var(--s3);text-align:center}
+.places button.on{transform:none;box-shadow:inset 0 -3px 0 var(--red)}
+.bill-form{max-width:560px}
+.bill-form input,.bill-form select{padding:10px var(--s3);font-size:18px;background:#0a2f6e;border:1.5px solid var(--sky)}
+.bill-form label{color:#c9dbf8}
+#billCheck{width:560px;max-width:100%;margin-top:var(--s3);padding:14px var(--s4);transform:none}
+.bill-note{max-width:560px;margin-top:var(--s2)}
+.receipt{padding:var(--s5) var(--s4) var(--s4);transform:rotate(-1.2deg);
+background:
+ radial-gradient(180px 90px at 82% 12%,rgba(255,176,32,.16),transparent 70%),
+ radial-gradient(140px 80px at 8% 78%,rgba(10,47,110,.08),transparent 70%),
+ repeating-linear-gradient(180deg,transparent 0 27px,rgba(10,23,48,.045) 27px 28px),
+ linear-gradient(180deg,#ffffff,#e9f1ff)}
+.receipt h3{font-size:19px}
+.receipt .rsub{margin:var(--s1) 0 var(--s4)}
+.rline{font-size:15px;padding:5px 0}
+.rline.dash{padding-top:var(--s3)}
+.rline.bad{margin:3px 0;padding:8px 10px}
+.rline.good{font-size:16px}
+.rverdict{position:relative;z-index:2;margin:-20px -6px 0;font-size:31px;transform:rotate(-6deg);
+background:rgba(255,255,255,.55);text-shadow:0 1px 0 rgba(255,46,31,.35)}
+@keyframes verdictslam{from{transform:rotate(-6deg) scale(1.7);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+.rwhy{margin-top:var(--s3)}
+.receipt::after{height:28px;margin-top:var(--s4)}
+.hero-stats{margin-top:var(--s5)!important}
+.stage{margin-top:var(--s6);padding:var(--s5)}
+.stage::before{font-size:82px;top:auto;bottom:72px;right:24px;-webkit-text-stroke:1px rgba(125,180,255,.18)}
+.scrub input{width:calc(100% - 28px);margin:0 14px;display:block}
+.scrub-labels span:nth-child(2)::before{height:12px;width:3px}
+.console{margin-top:var(--s5);padding:var(--s5)}
+.colhead,.row{grid-template-columns:minmax(240px,1fr) 84px 196px 132px;gap:var(--s3)}
+.row .item{max-width:none}
+.row .item small{color:#3d5178}
+.cell.listed.struck::after{left:2px;right:2px}
+.cell.correct.dep{font-size:13.5px;max-width:196px}
+.verdict{width:132px;text-align:center}
+.drop{padding:var(--s4);margin-top:var(--s4)}
+textarea{min-height:138px;padding:var(--s3) var(--s4);line-height:1.6}
+.chapter{padding-top:var(--s6)}
+.chapter-head{margin-bottom:var(--s4)}
+.chain{width:100%;justify-content:space-between;background:rgba(255,46,31,.1);border:1.5px dashed rgba(255,90,77,.55);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
+.bar label{max-width:30ch;text-wrap:balance}
+.bigrow{margin-top:var(--s5)}
+.step h3{min-height:88px}
+.gtm{gap:0 var(--s5)}
+.gtm div{grid-template-columns:138px 1fr;gap:var(--s2);padding:14px 0;align-items:baseline}
+code{max-width:none;margin-top:var(--s4)}
+footer{margin-top:var(--s6)}
+footer .caveats{color:#c9dbf8;font-size:13.5px}
+.foot-stamp{display:inline-block;margin-top:var(--s3);border:3px solid var(--red);color:#ff6a5c;
+font:700 12px var(--mono);letter-spacing:.16em;padding:var(--s2) var(--s3);transform:rotate(-4deg)}
+@media(max-width:900px){.bill{grid-template-columns:1fr}.places{grid-template-columns:1fr 1fr}#billCheck{width:100%}}
 </style></head><body><div class="wrap">
 <nav><div class="logo">RATE<i>proof</i></div><div class="tag">GST SLABS CHANGED · 22 SEP 2025</div>
 <a class="cta" href="#bill">CHECK YOUR BILL</a></nav>
@@ -245,7 +313,7 @@ nav .tag{display:none}body::after{display:none}
 <div>
 <p class="kicker">CHECK YOUR BILL · FREE · NO GST KNOWLEDGE NEEDED</p>
 <h1>Your bill<br>may be <span class="lie">lying</span><br>about <span class="serif">GST.</span></h1>
-<p class="sub" style="margin:var(--s4) 0">Cafe mein khana ₹1,000 ka. GST ke naam par ₹180 kata. Sahi GST sirf ₹50 tha — <b style="color:#ff5a4d">₹130 extra, chup-chaap.</b>
+<p class="sub" style="margin:var(--s4) 0">Cafe mein khana ₹1,000 ka. GST ke naam par ₹180 kata. Sahi GST sirf ₹50 tha — <b>Extra paisa, chup-chaap.</b>
 <b>Apna bill daalo — 5 second mein pata chalega extra kitna liya gaya.</b></p>
 <div class="places" id="places">
 <button data-place="cafe" class="on">CAFE / RESTAURANT</button>
@@ -263,7 +331,7 @@ nav .tag{display:none}body::after{display:none}
 <option value="40">Cold drink (aerated) — 40%</option>
 <option value="5">Hair oil / shampoo — 5%</option>
 </select></label>
-<label class="wide">SERVICE CHARGE ON BILL ₹ (IF ANY)<input id="bSvc" type="number" min="0" value="0"></label>
+<label>SERVICE CHARGE ON BILL ₹ (IF ANY)<input id="bSvc" type="number" min="0" value="0"></label>
 </div>
 <button id="billCheck">CHECK MY BILL →</button>
 <p class="bill-note">Cafe/restaurant GST is 5% (2.5% CGST + 2.5% SGST). 18% applies only inside specified hotel premises. MRP already includes GST — extra GST on MRP is wrong. Service charge is voluntary by law (CCPA 2022, upheld Delhi HC 2025). Not tax advice.</p>
@@ -323,7 +391,7 @@ nav .tag{display:none}body::after{display:none}
 <div class="bar"><label>STRONG BASELINE — RELEVANCE + RECENCY</label>
 <div class="track"><div class="fill f-strong" data-w="33.6"></div></div><div class="val amber">33.6%</div></div>
 <div class="bar"><label>RATEPROOF GRAPH</label>
-<div class="track"><div class="fill f-graph" data-w="1.5"></div></div><div class="val green">0.0%</div></div>
+<div class="track"><div class="fill f-graph" data-w="0"></div></div><div class="val green">0.0%</div></div>
 <div class="bigrow">
 <div class="big"><div class="n green">86.2%</div><p>current version first, graph — vs 23.8% for hybrid RAG. 1,511 official test queries.</p></div>
 <div class="big"><div class="n">133/140</div><p>GST questions answered date-correct, 0 stale. Plain RAG: 51% correct.</p></div>
@@ -361,7 +429,7 @@ make hydra-smoke # graph on a real HydraDB node</code>
 <footer>
 <p class="caveats"><b>Caveats, plainly.</b> Supersede-Bench is single-author (Nov 2026, not peer-reviewed), title/abstract only. The GST gold set is ours from public notifications — a 178-item slice, not an official split. Extraction precision 0.997 / recall 0.947 on prepared notification passages; raw schedule rows 1.0 / 0.76–0.81. GST RAG+LLM is already strong (135/140); graph+LLM is 137/140 with 3 stale — the graph's edge is audit, proof and date-correct retrieval. HydraDB runs as a local open-source node; retrieval there is slower (~1.9s/q) than embedded. <b>Not tax advice.</b></p>
 <div><div class="foot-brand">RATE<i>proof</i></div>
-<p class="foot-meta">github.com/Aayu095/rateproof<br>Notification 9/2025-Central Tax (Rate)<br>Slabs changed 22 Sep 2025</p></div>
+<p class="foot-meta">github.com/Aayu095/rateproof<br>Notification 9/2025-Central Tax (Rate)<br>Slabs changed 22 Sep 2025</p><div class="foot-stamp">BILL CHECKED ✓</div></div>
 </footer>
 </div>
 <script>
