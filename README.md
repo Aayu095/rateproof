@@ -1,8 +1,8 @@
 # RateProof
 
-**One GST engine. Every bill, every list, every change.**
+**Notice aaya hai? 50 clients, 25,000 lines — RateProof flags every wrong rate with its notification proof, in minutes.**
 
-Your billing software knows the rate. We prove it's still the rate.
+Built for CA firms: one person, one moment (rate change or tax notice), one pain — thousands of lines plus date-specific proof that search cannot give. Search gives today's rate; a notice asks why that rate was right on that date.
 
 GST rates changed on 22 September 2025 — the 12% and 28% slabs were folded
 into 5% / 18%, with 40% for de-merit goods (Notification 9/2025-Central Tax
@@ -44,48 +44,43 @@ a guessed rate. The benchmark arm additionally reads lineage back via
 `export_facts()`. Live proof: `make demo` prints the diff audit trail and
 the unknown-item verdict (`docs/demo-amendment-output.txt`).
 
-## What it does — one engine, three faces
+## What it does — narrow, crucial, one user
 
-RateProof is not three tools. It is one system revolving around GST:
-a single notification graph (the engine above) with three faces and a
-proof layer. Every face reads the same versioned rates, the same
-retirements, the same proof — so the answer a consumer sees on a cafe
-bill and the answer a CA sees on an item list can never disagree.
+**One person:** a CA firm staffer with many clients. **One moment:** a
+rate change, or a tax notice. **One pain:** thousands of item-master
+lines to recheck, and date-specific notification proof for the reply —
+search gives today's rate, never proof for that date.
 
-**Face 01 — Bill Check (aam aadmi, free).** Cafe/restaurant GST is 5% —
-a ₹1,000 bill charged 18% GST means ₹130 extra taken in GST's name.
-Enter the bill, get a plain-language verdict: sahi hai, or exactly how
-much extra was charged. Covers cafe/restaurant (5%), specified hotel
-premises (18%), packaged MRP items (GST already inside MRP), shop items
-from the rate graph, and service charge (voluntary by law, CCPA 2022).
-Rules verified and sourced in `docs/consumer-gst-rules.md`. This is the
-wedge: free, shareable, no GST knowledge needed.
-
-**Face 02 — List Audit (shop / company / CA, paid).** Upload an item
-master / price list (CSV). Real masters are messy, so matching handles
-shop names ("paneer", "Amul Cheese 500g"), brands, pack sizes, typos,
-HSN codes and header aliases; decorated rates ("GST 18%") and Indian
-dates (05/10/2025) parse, bad cells are flagged, never crash.
-Adversarial master test: 92.3% matched (48/52 realistic rows,
-`make matching`). Every mismatch shows the notification that proves it,
-and "what rate applies to X on an invoice dated D?" answers with the
-rate in force on D, the superseded rate struck through with its
-retirement date, and the source passage.
-
-**Face 03 — Rate Watch (business, paid).** Rates will change again.
-When a new notification is ingested, the engine's `diff()` audit trail
-says exactly which rates moved; Rate Watch checks that diff against
-your audited list and alerts on the lines that would bill wrong from
-the effective date — before the first wrong bill, not after the notice.
-Old invoices keep their old rate. Live demo: `make demo` ingests a
-labelled hypothetical amendment (Cheese 5% → 18%, 1 Apr 2027) and the
-answer flips for future invoices only; the site's Rate Watch section
-shows the same flip against a watched list.
+1. **List Audit (core).** Upload a client item master (CSV). Real
+   masters are messy, so matching handles shop names ("paneer", "Amul
+   Cheese 500g"), brands, pack sizes, typos, HSN codes and header
+   aliases; decorated rates ("GST 18%") and Indian dates (05/10/2025)
+   parse, bad cells are flagged, never crash. Adversarial master test:
+   92.3% matched (48/52 realistic rows, `make matching`). Every
+   mismatch shows the correct rate, the notification that proves it,
+   and the retirement date; old invoices keep their old rate, correctly.
+2. **Notice Proof Pack (core).** One click on the site downloads a
+   printable pack: every flagged line with listed rate, correct rate,
+   notification and effective date — ready to attach to a notice reply.
+3. **Rate Watch (paid).** When a new notification is ingested, the
+   engine's `diff()` audit trail says which rates moved; Rate Watch
+   rechecks the same list and alerts before the first wrong bill.
+   Live demo: `make demo` ingests a labelled hypothetical amendment
+   (Cheese 5% → 18%, 1 Apr 2027); future invoices flip, old ones don't.
 
 **Proof layer — billing software.** Every verdict is machine-readable
 (item, listed, correct, verdict, notification, retirement date), so a
-billing platform can check the slab at bill time and stop a wrong rate
-at the counter. `make audit` is the CLI surface today.
+billing platform can check the slab at bill time. `make audit` is the
+CLI surface today.
+
+**Small doorway — free Bill Check.** The same engine also checks a
+cafe/restaurant bill (5% GST; 18% only in specified hotel premises;
+MRP includes GST; service charge voluntary — rules sourced in
+`docs/consumer-gst-rules.md`). It is a public doorway, not the
+product: the payer is the CA firm.
+
+Pricing assumption (labelled): ₹499–999/month per firm, anchored to
+Zoho Books / ClearTax / Tally price points (aggregator-reported).
 
 ## Proof, not claims
 
