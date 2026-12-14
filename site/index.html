@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RateProof — GST notice proof for CA firms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
 --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:96px;
@@ -454,6 +454,134 @@ footer .foot-brand{color:var(--ink)} footer .foot-brand i{color:var(--red)} foot
 footer a{color:var(--red);text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .foot-stamp{color:var(--red);border-color:var(--red)}
 @media(max-width:900px){.steps3 div:not(:last-child)::after{display:none}.step h3{min-height:0}}
+
+/* ===== layout repair: single-column flow, counters, stamp, holes ===== */
+html,body{overflow-x:hidden}
+.wrap{width:100%}
+.wrap>section,.wrap>.stats-label{display:block;width:100%;max-width:100%}
+.wrap>footer,.wrap>.hero-stats{width:100%;max-width:100%}
+.notice{padding-left:var(--s5)}
+.notice::after{left:8px;width:14px;z-index:0}
+.notice>*{margin-left:26px;position:relative;z-index:1}
+.n-count{margin-top:var(--s4);padding-top:var(--s3);border-top:2px dashed #cbbd9c;text-align:center}
+.n-count b{font-size:27px;white-space:nowrap}
+.n-count span{display:block;margin-top:2px;white-space:nowrap}
+.notice h3{font-size:26px}
+.sline{padding:4px 8px}
+.n-count{margin-top:var(--s3);padding-top:var(--s2)}
+.n-stamp{width:max-content;max-width:100%;margin:var(--s3) auto 0;font-size:15px;padding:7px 16px;white-space:nowrap;animation-delay:0s}
+.notice>.n-stamp{margin-left:auto;margin-right:auto}
+.stats-label{margin-top:var(--s5)}
+.hero-stats{display:grid}
+.stage::before{top:auto;bottom:14px;right:18px;font-size:46px;opacity:.8}
+.stage-head,.bigflip,.scrub{position:relative;z-index:1}
+.engine .eng-flow{font-size:12px;line-height:2}
+.engine .eng-flow b{font-size:12px}
+.gtm div{min-width:0}.gtm span{min-width:0;overflow-wrap:break-word}
+.chapter-head h2{min-width:0}
+.bar label,.bar .val{min-width:0}
+@media(max-width:900px){
+.notice{padding:var(--s4) var(--s3)}
+.notice>*{margin-left:22px}
+.n-count b{font-size:21px}
+.n-stamp{font-size:14px}
+.colhead,.row{grid-template-columns:minmax(0,1fr) 56px 84px}
+.wrow{grid-template-columns:minmax(0,1fr) 56px 84px}
+.watch-grid,.faces,.proof-layer,.engine,.who,.bigrow,.steps,.gtm,footer{grid-template-columns:minmax(0,1fr)}
+.bar{grid-template-columns:minmax(0,1fr) 76px}
+.stage::before{font-size:32px}
+.notice>.n-stamp{margin-left:auto;margin-right:auto}
+.stamp{font-size:11px;letter-spacing:.1em;padding:6px 8px}
+.rate{font-size:64px}
+}
+
+/* ===== MIDNIGHT COURTROOM — final identity ===== */
+:root{--paper:#fbf7ee;--ink:#17130c;--dim:#b8ad97;--line:rgba(201,162,39,.28);--red:#d92b1f;--green:#0a7a4b;--amber:#c9a227;--sky:#c9a227;--gold:#c9a227;--gold2:#e8c766;--disp:'Inter',sans-serif;--serif:'Playfair Display',serif}
+body{color:#ece5d3;background:radial-gradient(1000px 560px at 78% -8%,rgba(201,162,39,.20),transparent 58%),radial-gradient(800px 600px at 8% 30%,rgba(120,90,20,.14),transparent 60%),linear-gradient(180deg,#14110c 0%,#0b0906 45%,#060504 100%)}
+body::before{background-image:radial-gradient(rgba(232,199,102,.10) 1px,transparent 1.4px);background-size:30px 30px;opacity:.5}
+body::after{content:"PROOF · DATE · NOTIFICATION";color:rgba(201,162,39,.30)}
+::selection{background:var(--gold);color:#14110c}
+nav{border-bottom:1px solid var(--line)}
+.logo{color:#f3ead2;font-family:var(--serif);font-weight:900;letter-spacing:.01em}
+.logo i{color:var(--gold2)}
+nav .tag{color:var(--dim)}
+nav .cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130c;box-shadow:0 10px 28px rgba(201,162,39,.35);transform:none;border-radius:2px}
+.kicker{color:var(--gold2)}
+h1{font-family:var(--serif);font-weight:900;text-transform:none;letter-spacing:-.015em;color:#f7f0dc;font-size:clamp(54px,6.4vw,88px);line-height:.98}
+h1 .serif{color:var(--gold2);font-style:italic}
+.sub{color:#cfc4a8}.sub b{color:#fff6dd}
+.steps3 div{border-top:1px solid var(--gold)}
+.steps3 span{font-family:var(--serif);color:var(--gold2);-webkit-text-stroke:0}
+.steps3 b{color:#f7f0dc}.steps3 p{color:var(--dim)}
+.steps3 div:not(:last-child)::after{color:var(--gold)}
+.hero-cta{background:linear-gradient(180deg,#e0382a,#b91f14);box-shadow:0 16px 38px rgba(217,43,31,.38);transform:none;border-radius:2px}
+.bill-note{color:var(--dim)}
+.notice-wrap{filter:drop-shadow(0 44px 70px rgba(0,0,0,.75))}
+.notice{background:linear-gradient(180deg,#fffdf6,#f3ead2);border:1px solid rgba(201,162,39,.65);box-shadow:0 0 0 6px rgba(201,162,39,.08),0 34px 70px rgba(0,0,0,.65);transform:rotate(.6deg)}
+.notice::after{display:none}
+.notice>*{margin-left:0}
+.notice h3{font-family:var(--serif);text-transform:none;font-size:32px}
+.scanbar{background:linear-gradient(180deg,transparent,rgba(232,199,102,.45),transparent);border-bottom:2px solid var(--gold)}
+.n-count b{color:var(--gold);font-family:var(--serif)}
+.n-stamp{border:3px double var(--gold);color:#8a6d14;background:radial-gradient(circle,rgba(232,199,102,.28),rgba(232,199,102,.08));box-shadow:inset 0 0 0 2px rgba(201,162,39,.35),0 8px 22px rgba(201,162,39,.30);letter-spacing:.08em}
+.stats-label{color:var(--gold2)}
+.hstat{border-top:1px solid var(--gold)}
+.hstat .n{color:#f7f0dc;font-family:var(--serif)}
+.hstat .n.red{color:#ff6a5c}.hstat .n.green{color:var(--gold2)}
+.hstat p{color:var(--dim)}
+.console,.watch{background:linear-gradient(180deg,#fffdf6,#f3ead2);color:var(--ink);border:1px solid rgba(201,162,39,.6);box-shadow:0 36px 80px rgba(0,0,0,.65)}
+.console-head h2,.watch-head h2{font-family:var(--serif);text-transform:none;letter-spacing:0}
+.face-tag{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130c!important}
+.dial{background:#e9dec2}.dial button.on{background:#17130c;color:var(--gold2)}
+.actions .primary{background:#17130c;color:#f7f0dc;border-color:#17130c}
+.actions .primary:hover{background:var(--red);border-color:var(--red)}
+#proofPack{background:linear-gradient(180deg,#e0382a,#b91f14)!important;border-color:#b91f14!important}
+.stage{background:linear-gradient(180deg,#1a160f,#0d0b07);border:1px solid var(--line);box-shadow:0 36px 80px rgba(0,0,0,.6)}
+.stage::before{-webkit-text-stroke:1px rgba(232,199,102,.30)}
+.stage-head .live{color:var(--gold2);border-color:rgba(201,162,39,.55)}
+.rate{font-family:var(--serif);color:#f7f0dc}
+.rate.current{color:var(--gold2)}
+.rate.retired{color:#6f6450}
+.arrow{color:var(--gold2)}
+.stamp{border-color:var(--gold);color:var(--gold2)}
+.scrub input::-webkit-slider-thumb{border-color:var(--gold);background:#17130c}
+.scrub-labels{color:var(--dim)}.scrub-labels b{color:#f7f0dc}
+.scrub-labels span:nth-child(2)::before{background:var(--gold)}
+.scrub-hint{color:#cfc4a8}
+.system{background:rgba(255,253,246,.04);border:1px solid var(--line)}
+.system h2,.chapter-head h2{font-family:var(--serif);text-transform:none;color:#f7f0dc;letter-spacing:-.01em}
+.system h2 .serif,.chapter-head h2 .serif,.chain .arr{color:var(--gold2)}
+.system .sys-sub,.engine p,.face p,.proof-layer p,.who p,.big p,.step p,.gtm span{color:#cfc4a8}
+.engine{border-color:var(--gold);background:linear-gradient(90deg,rgba(201,162,39,.14),rgba(217,43,31,.06))}
+.engine h3,.face h3,.proof-layer h3,.who h3,.step h3{color:#f7f0dc;font-family:var(--serif)}
+.engine .eng-flow{color:#ece5d3}
+.face{border-top:1px solid var(--gold);background:rgba(255,253,246,.04)}
+.face:hover{background:rgba(255,253,246,.08)}
+.face .f-no,.who .who-no,.gtm b,.chapter-head .no{color:var(--gold2)}
+.proof-layer{border-color:var(--line)}
+.proof-layer code,code{background:#0d0b07;color:var(--gold2);border:1px solid var(--line)}
+.chapter-head{border-bottom:1px solid var(--line)}
+.chain{color:#f7f0dc;background:rgba(201,162,39,.07);border-color:rgba(201,162,39,.45);font-family:var(--serif);text-transform:none}
+.who article,.big,.step{border-top:1px solid var(--gold)}
+.bar label{color:var(--dim)}
+.bar .val{color:#f7f0dc;font-family:var(--serif)}
+.bar .val.green{color:var(--gold2)}
+.track{background:rgba(232,199,102,.14)}
+.f-graph{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.big .n{color:#f7f0dc;font-family:var(--serif)}
+.big .n.green{color:var(--gold2)}
+.step .no{color:var(--gold2);font-family:var(--serif);-webkit-text-stroke:0}
+.hero-tag{background:var(--red)}
+.gtm div{border-bottom:1px solid rgba(201,162,39,.20)}
+footer{border-top:1px solid var(--line)}
+footer .caveats{color:#cfc4a8}footer .caveats b{color:#f7f0dc}
+footer .foot-brand{color:#f7f0dc;font-family:var(--serif)}
+footer .foot-brand i{color:var(--gold2)}
+footer .foot-meta{color:var(--dim)}
+footer a{color:var(--gold2)}
+.foot-stamp{color:var(--gold2);border-color:var(--gold)}
+.alert.calm{border-color:var(--gold);color:#8a6d14;background:rgba(201,162,39,.10)}
+@media(max-width:900px){h1{font-size:52px}.notice h3{font-size:28px}}
 </style></head><body><div class="wrap">
 <nav><div class="logo">RATE<i>proof</i></div><div class="tag">FOR CA FIRMS · LIST AUDIT · NOTICE PROOF</div>
 <a class="cta" href="#audit">AUDIT A LIST →</a></nav>
@@ -484,11 +612,13 @@ Search gives today's rate. <b>A notice asks for proof for that date.</b></p>
 <div class="sline"><span>UHT milk · HSN 0401</span><b>5%</b><i class="flag">⚠</i></div>
 <div class="scanbar"></div>
 </div>
+<div class="n-count">
+<div><b data-count="50">0</b><span>CLIENTS</span></div>
 <div><b data-count="25000">0</b><span>LINES</span></div>
-<div><b>1</b><span>PROOF PACK</span></div></div>
+<div><b>1</b><span>PROOF PACK</span></div>
+</div>
 <div class="n-stamp">PROOF ATTACHED ✓</div>
 </div></div>
-<div class="n-count hero-counters"><div><b data-count="50">0</b><span>CLIENTS</span></div>
 </header>
 <p class="stats-label">BENCHMARK EVIDENCE — OFFICIAL TEST SPLIT, RERUNNABLE WITH make eval</p>
 <div class="hero-stats">
