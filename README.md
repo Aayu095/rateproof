@@ -73,12 +73,6 @@ search gives today's rate, never proof for that date.
 billing platform can check the slab at bill time. `make audit` is the
 CLI surface today.
 
-**Small doorway — free Bill Check.** The same engine also checks a
-cafe/restaurant bill (5% GST; 18% only in specified hotel premises;
-MRP includes GST; service charge voluntary — rules sourced in
-`docs/consumer-gst-rules.md`). It is a public doorway, not the
-product: the payer is the CA firm.
-
 Pricing assumption (labelled): ₹499–999/month per firm, anchored to
 Zoho Books / ClearTax / Tally price points (aggregator-reported).
 

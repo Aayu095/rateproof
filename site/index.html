@@ -387,7 +387,6 @@ border-bottom:2px solid var(--green);animation:scan 3.6s ease-in-out infinite;po
 .n-count span{font:700 10px var(--mono);letter-spacing:.16em;color:#54688c}
 .n-stamp{margin-top:var(--s3);border:4px solid var(--green);color:#0a7a4b;font:900 20px var(--disp);
 text-align:center;padding:var(--s3);transform:rotate(-3deg);animation:verdictslam .45s 3.6s cubic-bezier(.2,1.8,.4,1) both}
-.doorway{opacity:.92}
 @media(max-width:900px){.notice-hero{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style></head><body><div class="wrap">
@@ -554,7 +553,7 @@ Search aaj ka rate deta hai. <b>Notice purani date ka saboot maangta hai.</b></p
 <div><b>Who exactly</b><span>CA firm staffers handling many clients' item masters. One person, one moment: rate change or tax notice.</span></div>
 <div><b>How painful</b><span>25,000 lines to recheck by hand, plus date-specific notification proof for the reply. Search gives today's rate — not proof for that date.</span></div>
 <div><b>Workflow</b><span>Upload client list → flagged lines with proof in minutes → download Notice Proof Pack → attach to reply. Then Rate Watch guards the same list.</span></div>
-<div><b>How they find it</b><span>CA communities, notice-season word of mouth, billing-platform partnerships. Free bill-check is a small public doorway, not the product.</span></div>
+<div><b>How they find it</b><span>CA communities, notice-season word of mouth, billing-platform partnerships.</span></div>
 <div><b>Why the benchmark proves it</b><span>69.2% stale-first is the exact failure behind wrong rates — old documents outranking new law.</span></div>
 <div><b>Wedge</b><span>Notice Proof Pack first: the one deliverable a CA needs this week. Audit + Watch beside existing billing — no rip-and-replace.</span></div>
 <div><b>Pricing</b><span>₹499–999/month per firm assumption, anchored to Zoho Books / ClearTax / Tally price points (aggregator-reported). Proof-layer API per billing platform — assumption.</span></div>
@@ -567,41 +566,12 @@ make demo        # live amendment changes the answer
 make hydra-smoke # graph on a real HydraDB node</code>
 </section>
 
-<section class="chapter doorway" id="bill" aria-label="Check your bill">
-<div>
-<p class="kicker">SMALL DOORWAY · FREE BILL CHECK</p>
-<h1 style="font-size:clamp(36px,4.5vw,56px)">Your bill<br>may be <span class="lie">lying</span><br>about <span class="serif">GST.</span></h1>
-<p class="sub" style="margin:var(--s4) 0">Cafe mein khana ₹1,000 ka. GST ke naam par ₹180 kata. Sahi GST sirf ₹50 tha — <b>Extra paisa, chup-chaap.</b>
-<b>Apna bill daalo — 5 second mein pata chalega extra kitna liya gaya.</b></p>
-<div class="places" id="places">
-<button data-place="cafe" class="on">CAFE / RESTAURANT</button>
-<button data-place="hotel">HOTEL RESTAURANT</button>
-<button data-place="mrp">PACKAGED ITEM (MRP)</button>
-<button data-place="goods">SHOP ITEM</button>
-</div>
-<div class="bill-form">
-<label>BILL AMOUNT (BEFORE GST) ₹<input id="bSub" type="number" min="0" value="1000"></label>
-<label>GST CHARGED ON BILL ₹<input id="bGst" type="number" min="0" value="180"></label>
-<label class="wide" id="goodsWrap" hidden>ITEM<select id="bItem">
-<option value="5">Cheese / butter / namkeen — 5%</option>
-<option value="0">UHT milk / paneer (packaged) — 0%</option>
-<option value="18">Mobile phone / AC / TV — 18%</option>
-<option value="40">Cold drink (aerated) — 40%</option>
-<option value="5">Hair oil / shampoo — 5%</option>
-</select></label>
-<label>SERVICE CHARGE ON BILL ₹ (IF ANY)<input id="bSvc" type="number" min="0" value="0"></label>
-</div>
-<button id="billCheck">CHECK MY BILL →</button>
-<p class="bill-note">Cafe/restaurant GST is 5% (2.5% CGST + 2.5% SGST). 18% applies only inside specified hotel premises. MRP already includes GST — extra GST on MRP is wrong. Service charge is voluntary by law (CCPA 2022, upheld Delhi HC 2025). Not tax advice.</p>
-</div>
-<div class="receipt-wrap"><div class="receipt" id="receipt" aria-live="polite"></div></div>
-</section>
 
 
 <footer>
 <p class="caveats"><b>Caveats, plainly.</b> Supersede-Bench is single-author (Nov 2026, not peer-reviewed), title/abstract only. The GST gold set is ours from public notifications — a 178-item slice, not an official split. Extraction precision 0.997 / recall 0.947 on prepared notification passages; raw schedule rows 1.0 / 0.76–0.81. GST RAG+LLM is already strong (135/140); graph+LLM is 137/140 with 3 stale — the graph's edge is audit, proof and date-correct retrieval. HydraDB runs as a local open-source node; retrieval there is slower (~1.9s/q) than embedded. <b>Not tax advice.</b></p>
 <div><div class="foot-brand">RATE<i>proof</i></div>
-<p class="foot-meta">github.com/Aayu095/rateproof<br>Notification 9/2025-Central Tax (Rate)<br>Slabs changed 22 Sep 2025</p><div class="foot-stamp">BILL CHECKED ✓</div></div>
+<p class="foot-meta">github.com/Aayu095/rateproof<br>Notification 9/2025-Central Tax (Rate)<br>Slabs changed 22 Sep 2025</p><div class="foot-stamp">PROOF ATTACHED ✓</div></div>
 </footer>
 </div>
 <script id="proofpack-lib">
@@ -739,58 +709,7 @@ file.onchange=()=>readFile(file.files[0]);
 function readFile(f){if(!f)return;f.text().then(t=>{document.getElementById("paste").value=t;const lines=parseList(t);if(lines.length)play(lines);});}
 setWhen("post");
 
-/* ---- consumer bill checker ----
-Rules verified 14 Dec 2026 (docs/consumer-gst-rules.md):
-standalone cafe/restaurant 5% no ITC; specified hotel premises 18%;
-MRP inclusive of GST; service charge voluntary (CCPA 2022). */
-function checkBill(place,subtotal,gstCharged,serviceCharge,goodsRate){
-  var rate = place==="cafe"?5 : place==="hotel"?18 : place==="mrp"?0 : goodsRate;
-  var correct = Math.round(subtotal*rate)/100;
-  var extra = Math.round((gstCharged-correct)*100)/100;
-  return {rate:rate,correct:correct,extra:extra,
-    svcExtra: serviceCharge>0?serviceCharge:0,
-    ok: extra<=0.5 && !(serviceCharge>0)};
-}
-var place="cafe";
-function rs(n){return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});}
-function renderBill(){
-  var sub=parseFloat(document.getElementById("bSub").value)||0;
-  var gst=parseFloat(document.getElementById("bGst").value)||0;
-  var svc=parseFloat(document.getElementById("bSvc").value)||0;
-  var gr=parseFloat(document.getElementById("bItem").value)||0;
-  var r=checkBill(place,sub,gst,svc,gr);
-  var names={cafe:"CAFE / RESTAURANT",hotel:"HOTEL RESTAURANT",mrp:"PACKAGED ITEM · MRP",goods:"SHOP ITEM"};
-  var why={cafe:"Cafe aur restaurant par GST sirf 5% hota hai (2.5% CGST + 2.5% SGST). 18% sirf bade hotel ke andar lagta hai.",
-    hotel:"Hotel restaurant mein 18% tabhi sahi hai jab hotel specified premises ho (pichhle saal koi room ₹7,500/day se upar gaya ho). Warna 5%.",
-    mrp:"MRP mein GST pehle se shamil hota hai. MRP ke upar alag se GST lena galat hai.",
-    goods:"Is item par sahi GST rate "+r.rate+"% hai (Notification 9/2025, 22 Sep 2025 se)."};
-  var verdict,cls="";
-  if(r.extra>0.5){verdict="₹"+r.extra.toLocaleString("en-IN")+" EXTRA LIYA GAYA";}
-  else if(r.svcExtra>0){verdict="SERVICE CHARGE ZABARDASTI? YE VOLUNTARY HAI";}
-  else{verdict="BILL SAHI HAI ✓";cls=" ok";}
-  var h="<h3>RATEPROOF</h3><p class='rsub'>"+names[place]+" · BILL CHECK</p>";
-  h+="<div class='rline'><span>Bill amount</span><span>"+rs(sub)+"</span></div>";
-  h+="<div class='rline"+(r.extra>0.5?" bad":"")+"'><span>GST charged</span><span>"+rs(gst)+"</span></div>";
-  if(svc>0)h+="<div class='rline bad'><span>Service charge</span><span>"+rs(svc)+"</span></div>";
-  h+="<div class='rline dash good'><span>Sahi GST ("+r.rate+"%)</span><span>"+rs(r.correct)+"</span></div>";
-  if(r.extra>0.5)h+="<div class='rline bad'><span>Extra liya gaya</span><span>"+rs(r.extra)+"</span></div>";
-  h+="<div class='rverdict"+cls+"'>"+verdict+"</div>";
-  h+="<p class='rwhy'>"+why[place]+(svc>0?" Service charge dena ya na dena aapki marzi hai — zabardasti nahi le sakte.":"")+"</p>";
-  document.getElementById("receipt").innerHTML=h;
-}
-document.getElementById("places").addEventListener("click",function(e){
-  if(e.target.tagName!=="BUTTON")return;
-  place=e.target.dataset.place;
-  document.querySelectorAll("#places button").forEach(function(b){b.classList.toggle("on",b===e.target);});
-  document.getElementById("goodsWrap").hidden = place!=="goods";
-  renderBill();
-});
-document.getElementById("billCheck").addEventListener("click",renderBill);
-["bSub","bGst","bSvc","bItem"].forEach(function(id){document.getElementById(id).addEventListener("input",renderBill);});
-renderBill(); /* sample auto-plays: Rs1,000 cafe bill, 18% charged, 5% correct, Rs130 extra */
-
-
-/* ---- Face 03: Rate Watch (demo amendment, labelled) ----
+/* ---- Rate Watch: Rate Watch (demo amendment, labelled) ----
 Same slice + same matching as List Audit. Demo notification moves
 Cheese 5% -> 18% effective 1 Apr 2027 (mirrors src/demo_amendment.py,
 make demo). Client-side simulation of the engine's diff: only future
