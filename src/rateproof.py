@@ -489,7 +489,8 @@ class RateProof:
         if record is None:
             suggestion = self.suggest_item(item_name)
             return {"item": item_name, "found": False,
-                    "suggestion": suggestion.item if suggestion else None}
+                    "suggestion": suggestion.item if suggestion else None,
+                    "graph_verdict": self.can_answer(item_name)}
         effective_invoice = invoice_date or date.today().isoformat()
         as_of = f"{effective_invoice}T23:59:59Z"
         rel, result = self._rate_on(record, as_of)
@@ -560,6 +561,38 @@ class RateProof:
             "source_passage": passage,
             "source_url": record.source_url,
         }
+
+    def can_answer(self, item_name: str) -> dict:
+        """SelfGraph check_answerable: does the graph hold this item at all?
+
+        No LLM involved - term coverage against graph entities. Unknown
+        items get the graph's own not_answerable verdict instead of a
+        guessed rate; known items return answerable with the entity id.
+        """
+        record = self.match_item(item_name)
+        term = record.alias if record else _clean_master_name(item_name)
+        with contextlib.redirect_stderr(io.StringIO()):
+            report = self.graph.check_answerable(
+                f"What GST rate applies to {item_name}?", terms=[term])
+        return {"verdict": report.verdict,
+                "missing": list(report.missing),
+                "matched_entities": [m for t in report.terms
+                                     for m in t.matches]}
+
+    def changes_since(self, mark: str, entity: str | None = None) -> dict:
+        """SelfGraph diff: audit trail of what an ingest changed.
+
+        diff() reads the known-time window, so mark is captured just
+        before ingesting; added/retired relations come back with the
+        invalidated_by link that proves which fact retired which.
+        """
+        with contextlib.redirect_stderr(io.StringIO()):
+            diff = self.graph.diff(mark, entity=entity)
+        fmt = lambda r: (f"{r.from_entity} -{r.type}-> {r.to_entity}"
+                         + (f" (retired by {r.invalidated_by})"
+                            if r.invalidated_by else ""))
+        return {"added": [fmt(r) for r in diff.relations_added],
+                "retired": [fmt(r) for r in diff.relations_retired]}
 
     def answer_llm(self, item_name: str,
                    invoice_date: str | None = None) -> dict:
@@ -726,7 +759,8 @@ class RateProof:
                               hsn=row.get("hsn"))
             if not ans.get("found"):
                 entry.update(status="unknown_item",
-                             suggestion=ans.get("suggestion"))
+                             suggestion=ans.get("suggestion"),
+                             graph_verdict=ans.get("graph_verdict"))
             elif not ans.get("answered"):
                 entry.update(status="no_graph_answer",
                              matched_item=ans["item"])
@@ -768,6 +802,7 @@ class RateProof:
         after_date = (date.fromisoformat(effective_date)
                       + timedelta(days=30)).isoformat()
         before = self.answer(record.item, after_date)
+        mark = datetime.now(timezone.utc).isoformat()
         with contextlib.redirect_stderr(io.StringIO()):
             out = self.graph.insert.text(
                 passage,
@@ -786,6 +821,8 @@ class RateProof:
         })
         after = self.answer(record.item, after_date)
         return {"before": before, "after": after, "passage": passage,
+                "audit_trail": self.changes_since(
+                    mark, entity=record.entity_id),
                 "extracted_relations": [
                     f"{r.from_entity} -HAS_RATE-> {r.to_entity}"
                     for r in extracted]}

@@ -1,6 +1,8 @@
-Live amendment demo on HydraDB backend — 14 Dec 2026 (IST)
-RATEPROOF_STORE=hydradb .venv/bin/python src/demo_amendment.py
-(hypothetical demo amendment, labelled as such in the passage)
+Live amendment demo — 14 Dec 2026 (IST)
+.venv/bin/python src/demo_amendment.py
+(embedded store; same code path proven on a HydraDB node in
+docs/hydradb-smoke-output.txt. Hypothetical demo amendment, labelled
+as such in the passage.)
 
 == before amendment ==
 invoice 2027-05-01: Cheese -> 5% (Notification 9/2025-Central Tax (Rate), effective 2025-09-22)
@@ -9,6 +11,8 @@ invoice 2025-09-10: Cheese -> 12% (Notification 01/2017-Central Tax (Rate), effe
 == ingesting amendment passage (insert.text, LLM extraction) ==
 Notification No. 3/2027-Central Tax (Rate) dated 20 March 2027, effective 1 April 2027: 0406 Cheese attracts 18% total GST from 1 April 2027. Before 1 April 2027 it attracted 5% total GST under Notification No. 9/2025-Central Tax (Rate). [Demo amendment passage - hypothetical, for demonstration only.]
 extracted: ['item:0406-cheese -HAS_RATE-> rate:gst-18']
+audit trail (SelfGraph diff): {'added': ['item:0406-cheese -HAS_RATE-> rate:gst-18'], 'retired': ['item:0406-cheese -HAS_RATE-> rate:gst-5 (retired by relation:5e014c913cb02c56dd07e457)']}
+unknown item guard (check_answerable): {'verdict': 'not_answerable', 'missing': ['rocket fuel'], 'matched_entities': []}
 
 == after amendment ==
 invoice 2027-05-01: Cheese -> 18% (Notification 3/2027-Central Tax (Rate) [demo], effective 2027-04-01)

@@ -45,6 +45,9 @@ def main() -> int:
             notification="3/2027-Central Tax (Rate) [demo]",
         )
         print("extracted:", result["extracted_relations"])
+        print("audit trail (SelfGraph diff):", result["audit_trail"])
+        print("unknown item guard (check_answerable):",
+              rp.can_answer("rocket fuel"))
 
         print("\n== after amendment ==")
         show("invoice 2027-05-01", rp.answer("Cheese", "2027-05-01"))

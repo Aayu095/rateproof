@@ -31,6 +31,17 @@ the deterministic parser in the repo is an extraction audit only, never the
 ingestion path. Non-notification documents (blogs, price lists) are
 quarantined by an authority router and can never set a rate.
 
+SelfGraph features the product actually runs on: `insert.text` LLM
+extraction under a strict ontology schema (`Item -HAS_RATE(max_count=1)->
+Rate`), `contradiction="supersede"` retirement with `invalidated_by`
+links, `retrieve(as_of=invoice_date)` with source passages for proof,
+`diff()` as the amendment audit trail (what was added, what it retired),
+and `check_answerable()` as the unknown-item guard — an item the graph
+does not hold returns the graph's own `not_answerable` verdict instead of
+a guessed rate. The benchmark arm additionally reads lineage back via
+`export_facts()`. Live proof: `make demo` prints the diff audit trail and
+the unknown-item verdict (`docs/demo-amendment-output.txt`).
+
 ## What it does
 
 - Upload an item master / price list (CSV). Real masters are messy, so
@@ -47,11 +58,13 @@ quarantined by an authority router and can never set a rate.
 
 `make eval` reruns every number in this README:
 
-- **Public benchmark arm:** Supersede-Bench test split
+- **Public benchmark arm:** Supersede-Bench official test split
   (`hatoum/supersede-rfc`, RFC documents with official dev/test lineages) —
   stale-first retrieval rate for vector RAG vs the supersede graph, same
-  corpus, same queries.
-- **GST arm:** held-out gold questions built from the notification chain,
+  corpus, same queries. The test split is held sacred: the one tuned
+  parameter (blend alpha) was chosen on dev, never on test.
+- **GST arm:** our own held-out gold questions (labelled as such, not an
+  official split) built from the notification chain,
   including rate falls, rises, unchanged controls, before/after invoice
   dates, and conditional ("depends") cases. The corpus deliberately includes
   stale blog / price-list passages; the notification is the only authority.
