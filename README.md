@@ -127,12 +127,14 @@ Same-LLM answering (gemini-2.5-flash, temperature 0, same corpus text):
 | Supersede questions RAG+LLM (n=49) | 69.4% (34/49) | 26.5% (13/49) | 3.13s | $0.000275 |
 | Supersede questions graph+LLM (n=49) | **83.7% (41/49)** | **14.3% (7/49)** | 3.35s | $0.000291 |
 | GST questions RAG+LLM (n=140) | 96.4% (135/140) | 0.7% (1/140) | 4.87s | $0.000262 |
-| GST questions graph+LLM | rerun completing from cache (74/74 correct, 0 stale so far) | | | |
+| GST questions graph+LLM (n=140) | **97.9% (137/140)** | 2.1% (3/140) | 8.90s | $0.001459 |
 
 Honest read: on GST passages that state both rates with dates, a strong
-LLM reading RAG passages already answers well — the graph's edge there is
-the audit path, proof metadata and date-correct retrieval, not raw answer
-accuracy. On the benchmark questions, where the stale document competes
+LLM reading RAG passages already answers well (135/140); graph+LLM edges
+it on accuracy (137/140) but with more stale answers (3 vs 1) and higher
+latency/cost per question, because the graph context is larger. The
+graph's edge there is the audit path, proof metadata and date-correct
+retrieval, not raw answer accuracy. On the benchmark questions, where the stale document competes
 with its replacement, graph ordering is where the gain shows. Cost uses
 Google's published gemini-2.5-flash prices ($0.30/$2.50 per 1M input/output
 tokens, checked December 2026).

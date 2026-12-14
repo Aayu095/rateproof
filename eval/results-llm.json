@@ -1,0 +1,103 @@
+{
+  "model": "gemini-2.5-flash",
+  "temperature": 0,
+  "price_source": "Google Gemini API pricing page (ai.google.dev/gemini-api/docs/pricing), standard tier, checked December 2026",
+  "graph_build_s": 13.5,
+  "extraction": {
+    "llm_extraction": {
+      "per_phase": {
+        "old": {
+          "predicted": 169,
+          "gold": 178,
+          "correct": 169,
+          "precision": 1.0,
+          "recall": 0.9494
+        },
+        "new": {
+          "predicted": 169,
+          "gold": 178,
+          "correct": 168,
+          "precision": 0.9941,
+          "recall": 0.9438
+        }
+      },
+      "predicted": 338,
+      "gold": 356,
+      "correct": 337,
+      "precision": 0.997,
+      "recall": 0.9466,
+      "ingestion_stats": {
+        "notification_passages": 178,
+        "poisoned_passages_quarantined": 40,
+        "llm_extracted_has_rate_old_phase": 176,
+        "llm_extracted_has_rate_new_phase": 176,
+        "extraction_warnings": 393,
+        "llm_calls_made": 0,
+        "llm_calls_cached": 180
+      }
+    },
+    "deterministic_parser_audit_only": {
+      "predicted_new_rate": 178,
+      "gold_new_rate": 178,
+      "correct": 178,
+      "precision": 1.0,
+      "recall": 1.0,
+      "note": "audit comparison only; ingestion is LLM extraction over notification text via SelfGraph insert.text"
+    }
+  },
+  "gst": {
+    "rag_llm": {
+      "n": 140,
+      "correct": 135,
+      "accuracy": 0.9643,
+      "stale_answers": 1,
+      "stale_rate": 0.0071,
+      "avg_latency_s_per_question": 4.872,
+      "avg_cost_usd_per_question": 0.000262,
+      "total_input_tokens": 75464,
+      "total_output_tokens": 5601
+    },
+    "graph_llm": {
+      "n": 140,
+      "correct": 137,
+      "accuracy": 0.9786,
+      "stale_answers": 3,
+      "stale_rate": 0.0214,
+      "avg_latency_s_per_question": 8.897,
+      "avg_cost_usd_per_question": 0.001459,
+      "total_input_tokens": 628987,
+      "total_output_tokens": 6235
+    }
+  },
+  "supersede_questions": {
+    "rag_llm": {
+      "n": 49,
+      "correct": 34,
+      "accuracy": 0.6939,
+      "stale_answers": 13,
+      "stale_rate": 0.2653,
+      "avg_latency_s_per_question": 3.127,
+      "avg_cost_usd_per_question": 0.000275,
+      "total_input_tokens": 33741,
+      "total_output_tokens": 1347
+    },
+    "graph_llm": {
+      "n": 49,
+      "correct": 41,
+      "accuracy": 0.8367,
+      "stale_answers": 7,
+      "stale_rate": 0.1429,
+      "avg_latency_s_per_question": 3.346,
+      "avg_cost_usd_per_question": 0.000291,
+      "total_input_tokens": 35854,
+      "total_output_tokens": 1395
+    }
+  },
+  "caveats": [
+    "Same LLM (gemini-2.5-flash, temperature 0) and same corpus text in both arms; responses cached in eval/llm_cache.json",
+    "Supersede-Bench: single-author, not peer-reviewed, title/abstract only; answer scoring by token-overlap F1 against current vs stale gold answers, no LLM judge",
+    "Supersede lineage edges are benchmark-provided (oracle lineage, as in the author's promotion arm), ingested into SelfGraph and queried back from the store",
+    "GST gold questions held out from the notification chain, not an official benchmark split; extraction measured on prepared notification passages, not raw CBIC PDFs",
+    "Eval reruns use embedded Kuzu behind the SelfGraph API so no server is needed; the identical code runs on a local HydraDB node (RATEPROOF_STORE=hydradb) with identical GST numbers \u2014 see docs/backend-notes.md"
+  ]
+}
